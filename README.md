@@ -55,8 +55,12 @@ pnpm --filter @neutex/playground dev
 WebGPU evidence tests need headless Chrome with SwiftShader Vulkan:
 
 ```bash
-pnpm test:webgpu
+pnpm -s test:webgpu
 ```
+
+The first line of that log is `# NEUTEX_EVIDENCE_META commit=<sha> dirty=<true|false>`. Use `pnpm -s` (or `node scripts/run-webgpu-tests.mjs`) so pnpm's script banner does not precede the header.
+
+Playground screenshots written by that command go to a temp directory unless `UPDATE_SCREENSHOTS=1` is set (then they update `docs/delivery/t5-screenshots/`).
 
 Launch flags (do **not** use `--use-angle=swiftshader`):
 

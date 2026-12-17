@@ -1,7 +1,4 @@
-
-> neutex@0.0.0 test:webgpu /agent/repos/neutex
-> vitest run --config vitest.webgpu.config.ts
-
+# NEUTEX_EVIDENCE_META commit=de859c02a0515276c05b4600fee761552da6cb26 dirty=true
 
  RUN  v3.2.7 /agent/repos/neutex
 
@@ -9,17 +6,28 @@ stdout | packages/webgpu/test/playground.webgpu.test.ts > playground WebGPURende
 PLAYGROUND_STATUS_TEST1 test1.tsnc layers=3 out=9 adapter=google/swiftshader software=true bc=true no pageerror/device.lost
 
 stdout | packages/webgpu/test/playground.webgpu.test.ts > playground WebGPURenderer > renders test1 and test2 comparison views without blank canvases or page errors
+CANVAS_PIXELS {"label":"test1 #view-bc1","width":488,"height":367,"background":{"r":7,"g":11,"b":22},"channelDelta":16,"pixelCount":179096,"nonBackgroundCount":80594,"nonBackgroundRatio":0.4500044668780989}
+CANVAS_PIXELS {"label":"test1 #view-soft","width":488,"height":367,"background":{"r":7,"g":11,"b":22},"channelDelta":16,"pixelCount":179096,"nonBackgroundCount":80594,"nonBackgroundRatio":0.4500044668780989}
+
+stdout | packages/webgpu/test/playground.webgpu.test.ts > playground WebGPURenderer > renders test1 and test2 comparison views without blank canvases or page errors
 PLAYGROUND_DEBUG_TEST1 {"lost":[],"pageErrors":[],"bc1Error":"","softError":"","bc1CompiledLen":6752,"softCompiledLen":8851,"bc1Calls":1,"softCalls":1,"bc1Snippet":"// Three.js r187 - Node System\n\n// global\ndiagnostic( off, derivative_uniformity );\n\n\n// directives\n\n\n// structs\n\nstruct OutputStruct {\n\t@location( 0 ) color: vec4<f32>\n};\nvar<private> output : OutputStruct;\n\n// uniforms\n@binding( 0 ) @group( 1 ) var nodeUniform0_sampler : sampler;\n@binding( 1 ) @group( 1 ) var nodeUniform0 : texture_2d<f32>;\n@binding( 2 ) @group( 1 ) var nodeUniform1_sampler : sa","consoleErrors":[]}
+
+stdout | packages/webgpu/test/playground.webgpu.test.ts > playground WebGPURenderer > renders test1 and test2 comparison views without blank canvases or page errors
+CANVAS_PIXELS {"label":"test2 #view-bc1","width":488,"height":367,"background":{"r":7,"g":11,"b":22},"channelDelta":16,"pixelCount":179096,"nonBackgroundCount":80583,"nonBackgroundRatio":0.44994304730423906}
+CANVAS_PIXELS {"label":"test2 #view-soft","width":488,"height":367,"background":{"r":7,"g":11,"b":22},"channelDelta":16,"pixelCount":179096,"nonBackgroundCount":80583,"nonBackgroundRatio":0.44994304730423906}
 
 stdout | packages/webgpu/test/playground.webgpu.test.ts > playground WebGPURenderer > renders test1 and test2 comparison views without blank canvases or page errors
 PLAYGROUND_STATUS_TEST2 test2.tsnc layers=3 out=9 adapter=google/swiftshader software=true bc=true no pageerror/device.lost
 
+stdout | packages/webgpu/test/playground.webgpu.test.ts > playground WebGPURenderer > degrades to core-texture fallback when forced
+PLAYGROUND_FALLBACK_TITLES ["Tier 3 fallback (core texture)","Tier 3 fallback (core texture)","Tier 3 fallback (core texture)"]
+
 stdout | packages/webgpu/test/playground.webgpu.test.ts > playground WebGPURenderer > loads a NEUTEX_texture_neural glTF through GLTFLoader.register
 GLTF_PLUGIN {"ok":true,"materialName":"neutex-gltf-fixture","path":"rg32uint"}
 
- ✓ packages/webgpu/test/playground.webgpu.test.ts (3 tests) 42673ms
-   ✓ playground WebGPURenderer > renders test1 and test2 comparison views without blank canvases or page errors  31775ms
-   ✓ playground WebGPURenderer > degrades to core-texture fallback when forced  8413ms
+ ✓ packages/webgpu/test/playground.webgpu.test.ts (3 tests) 98377ms
+   ✓ playground WebGPURenderer > renders test1 and test2 comparison views without blank canvases or page errors  87976ms
+   ✓ playground WebGPURenderer > degrades to core-texture fallback when forced  8396ms
 stdout | packages/webgpu/test/gpu.webgpu.test.ts > real WebGPU execution > compiles WGSL, reads back GPU results, and matches CPU on a synthetic bundle
 WEBGPU_ADAPTER {
   "chromeVersion": "Google Chrome 157.0.8103.50",
@@ -41,8 +49,8 @@ WEBGPU_ADAPTER {
       "rg11b10ufloat-renderable",
       "bgra8unorm-storage",
       "texture-compression-bc",
-      "core-features-and-limits",
       "chromium-experimental-sampling-resource-table",
+      "core-features-and-limits",
       "chromium-experimental-timestamp-query-inside-passes",
       "float32-filterable",
       "indirect-first-instance",
@@ -54,8 +62,8 @@ WEBGPU_ADAPTER {
       "texture-compression-etc2",
       "depth-clip-control",
       "texture-compression-bc-sliced-3d",
-      "timestamp-query",
       "clip-distances",
+      "timestamp-query",
       "texture-component-swizzle",
       "subgroups"
     ],
@@ -650,15 +658,15 @@ TEST2_BC1_VS_RG32UINT {
   ]
 }
 
- ✓ packages/webgpu/test/gpu.webgpu.test.ts (6 tests) 5371ms
-   ✓ real WebGPU execution > compiles WGSL, reads back GPU results, and matches CPU on a synthetic bundle  446ms
-   ✓ real WebGPU execution > uploads synthetic tail mips 2x2 and 1x1 on both paths  643ms
-   ✓ real WebGPU execution > uploads official 4096² / 2048² mip chains and reports reconstruction error  1089ms
-   ✓ real WebGPU execution > uploads official test1 tail mips 2x2 and 1x1  890ms
-   ✓ real WebGPU execution > reports reconstruction error for test2 on both paths  1122ms
+ ✓ packages/webgpu/test/gpu.webgpu.test.ts (6 tests) 5388ms
+   ✓ real WebGPU execution > compiles WGSL, reads back GPU results, and matches CPU on a synthetic bundle  370ms
+   ✓ real WebGPU execution > uploads synthetic tail mips 2x2 and 1x1 on both paths  662ms
+   ✓ real WebGPU execution > uploads official 4096² / 2048² mip chains and reports reconstruction error  1107ms
+   ✓ real WebGPU execution > uploads official test1 tail mips 2x2 and 1x1  929ms
+   ✓ real WebGPU execution > reports reconstruction error for test2 on both paths  1126ms
 
  Test Files  2 passed (2)
       Tests  9 passed (9)
-   Start at  11:07:47
-   Duration  49.08s (transform 156ms, setup 0ms, collect 738ms, tests 48.04s, environment 0ms, prepare 91ms)
+   Start at  11:22:16
+   Duration  104.76s (transform 127ms, setup 0ms, collect 683ms, tests 103.77s, environment 0ms, prepare 91ms)
 

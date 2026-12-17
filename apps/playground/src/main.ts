@@ -11,6 +11,14 @@ const DEFAULT_CHANNELS = {
   normalXY: [6, 7],
 } as const;
 
+const DECODE_TITLES = {
+  bc1: "BC1 hardware",
+  soft: "rg32uint software",
+  heat: "Difference heatmap",
+} as const;
+
+const FALLBACK_TITLE = "Tier 3 fallback (core texture)";
+
 const statusEl = document.querySelector("#status");
 const sampleEl = document.querySelector("#sample");
 const geometryEl = document.querySelector("#geometry");
@@ -18,6 +26,9 @@ const pathEl = document.querySelector("#path");
 const canvasBc1 = document.querySelector("#view-bc1");
 const canvasSoft = document.querySelector("#view-soft");
 const canvasHeat = document.querySelector("#view-heat");
+const labelBc1 = document.querySelector("#label-bc1");
+const labelSoft = document.querySelector("#label-soft");
+const labelHeat = document.querySelector("#label-heat");
 
 interface ShaderDump {
   readonly fragmentShader?: string;
@@ -41,6 +52,21 @@ function setStatus(message: string): void {
   if (statusEl) {
     statusEl.textContent = message;
   }
+}
+
+function setColumnTitles(kind: "decode" | "fallback"): void {
+  if (!(labelBc1 instanceof HTMLElement) || !(labelSoft instanceof HTMLElement) || !(labelHeat instanceof HTMLElement)) {
+    return;
+  }
+  if (kind === "fallback") {
+    labelBc1.textContent = FALLBACK_TITLE;
+    labelSoft.textContent = FALLBACK_TITLE;
+    labelHeat.textContent = FALLBACK_TITLE;
+    return;
+  }
+  labelBc1.textContent = DECODE_TITLES.bc1;
+  labelSoft.textContent = DECODE_TITLES.soft;
+  labelHeat.textContent = DECODE_TITLES.heat;
 }
 
 async function loadSample(name: string): Promise<TsncBundle> {
@@ -190,9 +216,12 @@ async function main(): Promise<void> {
       viewBc1.mesh.material = fallback;
       viewSoft.mesh.material = fallback;
       viewHeat.mesh.material = fallback;
+      setColumnTitles("fallback");
       setStatus(`Tier 3 fallback (${adapterLine})`);
       return;
     }
+
+    setColumnTitles("decode");
 
     if (caps.hasTextureCompressionBc) {
       viewBc1.mesh.material = createNeutexAlbedoMaterial({

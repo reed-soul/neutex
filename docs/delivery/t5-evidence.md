@@ -53,16 +53,16 @@ transforming...
 ```
  ✓ packages/format/test/exports.test.ts (4 tests) 6ms
 ...
- Test Files  15 passed (15)
-      Tests  68 passed (68)
-   Start at  11:08:01
+ Test Files  16 passed (16)
+      Tests  73 passed (73)
+   Start at  11:22:01
 ```
 
 `git diff 07bef7b -- packages/format spec` 为空（`docs/delivery/t5-logs/format-spec.diff` 零字节）。
 
 ## 3. WGSL 在真实 WebGPU 中执行
 
-完整日志：`docs/delivery/t5-logs/pnpm-test-webgpu.txt`。断言基于 GPU 读回（`decodeGpuGrid` → storage buffer），不是 TS 重写。`compileTsl: true` 对生成 TSL WGSL 调用 `createShaderModule` + `getCompilationInfo`。
+完整日志：`docs/delivery/t5-logs/pnpm-test-webgpu.log`。断言基于 GPU 读回（`decodeGpuGrid` → storage buffer），不是 TS 重写。`compileTsl: true` 对生成 TSL WGSL 调用 `createShaderModule` + `getCompilationInfo`。
 
 日志原文：
 
@@ -92,7 +92,7 @@ WEBGPU_ADAPTER {
 ```
  Test Files  2 passed (2)
       Tests  9 passed (9)
-   Start at  11:07:47
+   Start at  11:22:16
 ```
 
 测试不得在无适配器时跳过：`expect(result.adapter.features.length, "adapter must exist; tests must not skip").toBeGreaterThan(0)`。
@@ -101,7 +101,7 @@ WEBGPU_ADAPTER {
 
 口径：mipLevel 0，filter bilinear（CPU / rg32uint / BC1 网格读回均为「纹素中心 −0.5 + 2×2 mix」），grid 16×16。CPU 参考为官方列主序 MLP + BC1 三色模式。阈值 2/255 ≈ 0.007843。软件适配器：`google/swiftshader`。BC1 网格读回走片元着色器（与 playground 相同的 `textureSampleLevel` 阶段），不用 compute 里对压缩纹理做硬件双线性。超限硬断言，测试失败。
 
-日志原文摘要（全文见 `pnpm-test-webgpu.txt`）：
+日志原文摘要（全文见 `pnpm-test-webgpu.log`）：
 
 | 样本 | 对比 | maxAbsErr | mae | psnr |
 | --- | --- | --- | --- | --- |
@@ -145,21 +145,26 @@ expect(soft.latentMips[2]).toMatchObject({ width: 2048, height: 2048, mipCount: 
 
 ## 8. 缺陷 4：画布空白
 
-推荐参数打开 playground。截图：
+推荐参数打开 playground。整页截图（仅 `UPDATE_SCREENSHOTS=1` 时写入仓库）：
 
 - `docs/delivery/t5-screenshots/playground-test1.png`
 - `docs/delivery/t5-screenshots/playground-test2.png`
 - `docs/delivery/t5-screenshots/playground-fallback.png`
 
-日志原文：
+空白断言不再用整页 PNG 压缩字节方差。测试对 `#view-bc1` / `#view-soft` 分别 `locator.screenshot()`，用无依赖 PNG 解码器得到 RGBA，统计相对场景背景 `rgb(7,11,22)` / CSS `#000` 的非背景像素占比，硬断言 `> 0.10`。空画布反例：`packages/webgpu/test/png-rgba.test.ts` 对纯背景 PNG 调用同一函数，断言 `nonBackgroundRatio < 0.10` 且 `assertCanvasNotBlank` 抛错。
+
+日志原文（`docs/delivery/t5-logs/pnpm-test-webgpu.log`）：
 
 ```
+CANVAS_PIXELS {"label":"test1 #view-bc1","width":488,"height":367,"background":{"r":7,"g":11,"b":22},"channelDelta":16,"pixelCount":179096,"nonBackgroundCount":80594,"nonBackgroundRatio":0.4500044668780989}
+CANVAS_PIXELS {"label":"test1 #view-soft","width":488,"height":367,"background":{"r":7,"g":11,"b":22},"channelDelta":16,"pixelCount":179096,"nonBackgroundCount":80594,"nonBackgroundRatio":0.4500044668780989}
+CANVAS_PIXELS {"label":"test2 #view-bc1","width":488,"height":367,"background":{"r":7,"g":11,"b":22},"channelDelta":16,"pixelCount":179096,"nonBackgroundCount":80583,"nonBackgroundRatio":0.44994304730423906}
+CANVAS_PIXELS {"label":"test2 #view-soft","width":488,"height":367,"background":{"r":7,"g":11,"b":22},"channelDelta":16,"pixelCount":179096,"nonBackgroundCount":80583,"nonBackgroundRatio":0.44994304730423906}
 PLAYGROUND_STATUS_TEST1 test1.tsnc layers=3 out=9 adapter=google/swiftshader software=true bc=true no pageerror/device.lost
-PLAYGROUND_DEBUG_TEST1 {"lost":[],"pageErrors":[],"bc1Error":"","softError":"","bc1CompiledLen":6752,"softCompiledLen":8851,"bc1Calls":1,"softCalls":1,...,"consoleErrors":[]}
 PLAYGROUND_STATUS_TEST2 test2.tsnc layers=3 out=9 adapter=google/swiftshader software=true bc=true no pageerror/device.lost
 ```
 
-`device.lost` 与 pageerror 为空。截图非空白（三列球体可见）。未使用 `--use-angle=swiftshader`。
+`device.lost` 与 pageerror 为空。未使用 `--use-angle=swiftshader`。
 
 ## 9. Three.js TSL 编译与集成
 
@@ -191,15 +196,13 @@ test1 / test2 同屏三视图截图见第 8 项。console GPUValidationError 列
 
 ## 12. CI
 
-草稿 PR https://github.com/reed-soul/neutex/pull/2（base `master`，draft）。Node 20 / Node 22 以该 PR **当前 HEAD** 的 GitHub Checks 为准：
+草稿 PR https://github.com/reed-soul/neutex/pull/2（base `master`，draft）。Node 20 / Node 22 的 CI 证据必须是 GitHub Actions `actions/runs/<id>` URL 加上对应提交 SHA；禁止用会变的 `/pull/2/checks` 链接。
 
-https://github.com/reed-soul/neutex/pull/2/checks
-
-workflow：`.github/workflows/ci.yml`，job 名 `Node 20` 与 `Node 22`。实现、日志、本文件在同一次推送中定稿，不为回填 run URL 再追加 commit。
+workflow：`.github/workflows/ci.yml`，job 名 `Node 20` 与 `Node 22`，并含 `verify-evidence-sha` 步骤。提交 A 落地代码/测试/校验脚本后，由 docs-only 提交 B 填入提交 A 的 SHA 与 run URL（见该提交的 §12 收口）。
 
 CI 跑 `pnpm install --frozen-lockfile`、`pnpm -r typecheck`、`pnpm test`，**不跑** `pnpm test:webgpu`。未新增 WebGPU job。
 
-**WebGPU 部分未在 CI 验证。** 云端 VM 真实执行见 `docs/delivery/t5-logs/pnpm-test-webgpu.txt` 与 `docs/delivery/t5-screenshots/`。
+**WebGPU 部分未在 CI 验证。** 云端 VM 真实执行见 `docs/delivery/t5-logs/pnpm-test-webgpu.log` 与 `docs/delivery/t5-screenshots/`。
 
 ## 13. 素材与许可
 
@@ -214,7 +217,7 @@ CI 跑 `pnpm install --frozen-lockfile`、`pnpm -r typecheck`、`pnpm test`，**
 
 ## 14. 评审意见
 
-未使用 schema 未定义字段；`spec/**` 相对 `07bef7b` 未改。测试数引用日志原文：`Tests  68 passed (68)`、`Tests  9 passed (9)`。
+未使用 schema 未定义字段；`spec/**` 相对 `07bef7b` 未改。测试数引用日志原文：`Tests  73 passed (73)`、`Tests  9 passed (9)`。§12 的 run URL 与 `NEUTEX_EVIDENCE_COMMIT` 由 docs-only 提交 B 在提交 A 的 CI 跑完后填入。
 
 `git diff --stat 07bef7b...HEAD` 原文（完整副本 `docs/delivery/t5-logs/git-diff-stat.txt`）：
 

@@ -1,11 +1,13 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { chromium, type Browser, type Page } from "playwright-core";
+import { chromium, type Browser, type Locator, type Page } from "playwright-core";
 import { createServer, type ViteDevServer } from "vite";
 import { chromeWebgpuLaunch } from "../src/gpu/chrome";
 import { buildThreeLayerBundle } from "./helpers/build";
+import { assertCanvasNotBlank, type CanvasPixelStats } from "./helpers/canvas-pixels";
 
 function countDecodeCalls(wgsl: string): number {
   const calls = wgsl.match(/\bneutexInferOnce\s*\(/g)?.length ?? 0;
@@ -16,19 +18,36 @@ function countDecodeCalls(wgsl: string): number {
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../../../");
 const playgroundRoot = path.join(repoRoot, "apps/playground");
-const screenshotDir = path.join(repoRoot, "docs/delivery/t5-screenshots");
+const committedScreenshotDir = path.join(repoRoot, "docs/delivery/t5-screenshots");
 
-function pngVariance(png: Buffer): number {
-  let sum = 0;
-  let sq = 0;
-  const n = png.byteLength;
-  for (let i = 0; i < n; i += 1) {
-    const value = png[i] ?? 0;
-    sum += value;
-    sq += value * value;
+function screenshotOutputDir(): string {
+  if (process.env.UPDATE_SCREENSHOTS === "1") {
+    fs.mkdirSync(committedScreenshotDir, { recursive: true });
+    return committedScreenshotDir;
   }
-  const mean = sum / n;
-  return sq / n - mean * mean;
+  return fs.mkdtempSync(path.join(os.tmpdir(), "neutex-playground-shots-"));
+}
+
+function logCanvasPixels(label: string, stats: CanvasPixelStats): void {
+  // eslint-disable-next-line no-console
+  console.log(
+    "CANVAS_PIXELS",
+    JSON.stringify({
+      label,
+      width: stats.width,
+      height: stats.height,
+      background: stats.background,
+      channelDelta: stats.channelDelta,
+      pixelCount: stats.pixelCount,
+      nonBackgroundCount: stats.nonBackgroundCount,
+      nonBackgroundRatio: stats.nonBackgroundRatio,
+    }),
+  );
+}
+
+async function screenshotPng(locator: Locator): Promise<Uint8Array> {
+  const buffer = await locator.screenshot({ type: "png" });
+  return Uint8Array.from(buffer);
 }
 
 describe("playground WebGPURenderer", () => {
@@ -38,9 +57,9 @@ describe("playground WebGPURenderer", () => {
   const consoleMessages: string[] = [];
   const pageErrors: string[] = [];
   let origin = "";
+  const shotDir = screenshotOutputDir();
 
   beforeAll(async () => {
-    fs.mkdirSync(screenshotDir, { recursive: true });
     const launch = chromeWebgpuLaunch();
     server = await createServer({
       configFile: path.join(playgroundRoot, "vite.config.ts"),
@@ -103,10 +122,13 @@ describe("playground WebGPURenderer", () => {
     expect(pageErrors).toEqual([]);
 
     await page.waitForTimeout(1500);
-    const shot1 = path.join(screenshotDir, "playground-test1.png");
-    await page.screenshot({ path: shot1, fullPage: false });
-    const png1 = fs.readFileSync(shot1);
-    expect(pngVariance(png1), "test1 screenshot must not be blank").toBeGreaterThan(20);
+    const bc1Png = await screenshotPng(page.locator("#view-bc1"));
+    const softPng = await screenshotPng(page.locator("#view-soft"));
+    const bc1Stats = assertCanvasNotBlank(bc1Png, "test1 #view-bc1");
+    const softStats = assertCanvasNotBlank(softPng, "test1 #view-soft");
+    logCanvasPixels("test1 #view-bc1", bc1Stats);
+    logCanvasPixels("test1 #view-soft", softStats);
+    await page.screenshot({ path: path.join(shotDir, "playground-test1.png"), fullPage: false });
 
     const debug = await page.evaluate(async () => {
       const api = window.__NEUTEX_PLAYGROUND__;
@@ -163,10 +185,13 @@ describe("playground WebGPURenderer", () => {
       { timeout: 180_000 },
     );
     await page.waitForTimeout(1500);
-    const shot2 = path.join(screenshotDir, "playground-test2.png");
-    await page.screenshot({ path: shot2, fullPage: false });
-    const png2 = fs.readFileSync(shot2);
-    expect(pngVariance(png2), "test2 screenshot must not be blank").toBeGreaterThan(20);
+    const bc1Png2 = await screenshotPng(page.locator("#view-bc1"));
+    const softPng2 = await screenshotPng(page.locator("#view-soft"));
+    const bc1Stats2 = assertCanvasNotBlank(bc1Png2, "test2 #view-bc1");
+    const softStats2 = assertCanvasNotBlank(softPng2, "test2 #view-soft");
+    logCanvasPixels("test2 #view-bc1", bc1Stats2);
+    logCanvasPixels("test2 #view-soft", softStats2);
+    await page.screenshot({ path: path.join(shotDir, "playground-test2.png"), fullPage: false });
     const status2 = (await page.locator("#status").textContent()) ?? "";
     // eslint-disable-next-line no-console
     console.log("PLAYGROUND_STATUS_TEST2", status2);
@@ -180,9 +205,12 @@ describe("playground WebGPURenderer", () => {
       undefined,
       { timeout: 60_000 },
     );
-    const shot = path.join(screenshotDir, "playground-fallback.png");
-    await page.screenshot({ path: shot, fullPage: false });
-    expect(fs.existsSync(shot)).toBe(true);
+    const titles = await page.locator(".view h2").allTextContents();
+    // eslint-disable-next-line no-console
+    console.log("PLAYGROUND_FALLBACK_TITLES", JSON.stringify(titles));
+    expect(titles.every((title) => title.includes("Tier 3 fallback"))).toBe(true);
+    await page.screenshot({ path: path.join(shotDir, "playground-fallback.png"), fullPage: false });
+    expect(fs.existsSync(path.join(shotDir, "playground-fallback.png"))).toBe(true);
     expect(pageErrors).toEqual([]);
   });
 

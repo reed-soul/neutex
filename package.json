@@ -13,7 +13,8 @@
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:webgpu": "vitest run --config vitest.webgpu.config.ts",
+    "test:webgpu": "node scripts/run-webgpu-tests.mjs",
+    "verify-evidence": "node scripts/verify-evidence-sha.mjs",
     "playground:dev": "pnpm --filter @neutex/playground dev",
     "playground:build": "pnpm --filter @neutex/playground build",
     "fetch-samples": "node scripts/fetch-official-samples.mjs"
