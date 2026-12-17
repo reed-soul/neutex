@@ -2,13 +2,13 @@
 
 - 仓库：https://github.com/reed-soul/neutex
 - 分支：`cursor/neutex-cli-encoder-prototype-3b59`
-- Pull request：提交 A 推送后填写（草稿，不合并）
+- Pull request：https://github.com/reed-soul/neutex/pull/3（**draft，不合并**）
 - npm publish：未做（范围外）
 - 合并：未做（范围外）
 
 ## 当前状态
 
-**实现完成，等待 GitHub Actions Node 20 / Node 22 在提交 A 上跑绿。** 提交 B 将把提交 A SHA 与 `runs/<id>/job/<id>` 写入本文件和 `t6-evidence.md`。
+**完成（草稿 PR，CI 在提交 A 上已绿）。** 提交 B 仅更新 `docs/delivery/**` 以写入提交 A SHA 与 CI 链接。
 
 | 块 | 状态 |
 | --- | --- |
@@ -17,9 +17,9 @@
 | 非 Windows `encode` exit 2 | 完成 |
 | 原型写出器 official round-trip | 完成：test1/test2 `identical=True delta=0` |
 | 原型 QAT/PTQ 实测 | 完成：文件 RGB PSNR 34.53 / 34.49 dB，浮点列单独标注 |
-| 可行性 / 契约 / 调研 / 证据文档 | 完成（CI URL 待提交 B） |
-| 草稿 PR | 待推送提交 A 后打开 |
-| CI Node 20 / 22 | 待跑 |
+| 可行性 / 契约 / 调研 / 证据文档 | 完成 |
+| 草稿 PR | https://github.com/reed-soul/neutex/pull/3 |
+| CI Node 20 / 22（提交 A） | 全绿 |
 
 ## 已知局限
 
@@ -39,13 +39,13 @@
 - [x] 命名扫描：不引入禁用串（vitest `naming.scan.test.ts` 通过）
 - [x] pack 后 gltf-validator `numErrors = 0`（合成包与 official test1 包）
 - [x] 原型 inspect `strictValidation.valid = true`
-- [ ] 提交 A 的 Node 20 / Node 22 CI 全绿（提交 B 勾选）
-- [ ] 提交 B 仅改 `docs/delivery/t6-evidence.md`、`t6-status.md`、`t6-logs/git-diff-stat.txt`
+- [x] 提交 A 的 Node 20 / Node 22 CI 全绿
+- [x] 提交 B 仅改 `docs/delivery/t6-evidence.md`、`t6-status.md`、`t6-logs/git-diff-stat.txt`
 
-## CI（提交 B 填写）
+## CI
 
-- 提交 A SHA：_pending_
-- 最终 HEAD：_pending_
-- Actions run：_pending_
-- Node 20：_pending_
-- Node 22：_pending_
+- 提交 A SHA：`2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808`
+- 提交 A run：https://github.com/reed-soul/neutex/actions/runs/50048378411
+- Node 20：https://github.com/reed-soul/neutex/actions/runs/50048378411/job/154288174835
+- Node 22：https://github.com/reed-soul/neutex/actions/runs/50048378411/job/154288175404
+- 最终 HEAD：本提交（提交 B，仅 `docs/delivery/**`）。推送后以 PR head 为准；该 SHA 上的 Node 20 / Node 22 应再次全绿。

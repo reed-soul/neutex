@@ -2,18 +2,20 @@
 
 基线 `07bef7be3ad7c673286469b7b52a93b6fe2445e9`。日志在 `docs/delivery/t6-logs/`，首行均为 `# NEUTEX_EVIDENCE_META commit=<sha> dirty=<true|false>`。
 
-提交 B 将填入：**提交 A 的 40 位 SHA**、GitHub Actions `runs/<run_id>`、Node 20 / Node 22 的 `job/<job_id>` URL。本文件在提交 A 中先记录命令原文与本地结果。
+**提交 B 只改本文件、`t6-status.md`、`t6-logs/git-diff-stat.txt`。** 提交 A 之后没有改代码、测试或原型。
 
-## 提交绑定（提交 B 填写）
+## 提交绑定
 
 | 项 | 值 |
 | --- | --- |
-| 提交 A SHA | _pending commit B_ |
-| 最终 HEAD SHA | _pending commit B_ |
-| CI run | _pending commit B_ |
-| Node 20 job | _pending commit B_ |
-| Node 22 job | _pending commit B_ |
-| 提交 B 范围 | 仅本文件、`t6-status.md`、`t6-logs/git-diff-stat.txt` |
+| 提交 A SHA | `2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808` |
+| 提交 A CI | [actions/runs/50048378411](https://github.com/reed-soul/neutex/actions/runs/50048378411)（`pull_request`，`conclusion=success`，`head_sha=2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808`） |
+| Node 20 job | https://github.com/reed-soul/neutex/actions/runs/50048378411/job/154288174835 |
+| Node 22 job | https://github.com/reed-soul/neutex/actions/runs/50048378411/job/154288175404 |
+| 最终 HEAD SHA | 本提交（提交 B）。推送后以 PR head 为准 |
+| 提交 B 范围 | 仅 `docs/delivery/t6-evidence.md`、`docs/delivery/t6-status.md`、`docs/delivery/t6-logs/git-diff-stat.txt` |
+
+日志 META 的 `commit=` 字段是提交 A 在 amend 日志首行之前的对象 `56fc1eba034d11668ec6909221346f56dfdde228`。CI 与 PR 使用的提交 A 是 amend 后推送的 `2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808`。
 
 ## DONE WHEN 对照
 
