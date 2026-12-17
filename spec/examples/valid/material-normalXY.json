@@ -1,0 +1,8 @@
+{
+  "bundle": 0,
+  "channels": {
+    "baseColor": [0, 1, 2],
+    "metallicRoughness": [3, 4],
+    "normalXY": [6, 7]
+  }
+}

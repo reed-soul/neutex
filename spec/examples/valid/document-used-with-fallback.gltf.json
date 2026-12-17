@@ -1,0 +1,35 @@
+{
+  "asset": { "version": "2.0" },
+  "extensionsUsed": ["NEUTEX_texture_neural"],
+  "extensions": {
+    "NEUTEX_texture_neural": {
+      "bundles": [
+        {
+          "uri": "brick.tsnc",
+          "outputChannelCount": 9
+        }
+      ]
+    }
+  },
+  "images": [{ "uri": "brick-color.png" }, { "uri": "brick-orm.png" }, { "uri": "brick-normal.png" }],
+  "textures": [{ "source": 0 }, { "source": 1 }, { "source": 2 }],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": { "index": 0 },
+        "metallicRoughnessTexture": { "index": 1 }
+      },
+      "normalTexture": { "index": 2 },
+      "extensions": {
+        "NEUTEX_texture_neural": {
+          "bundle": 0,
+          "channels": {
+            "baseColor": [0, 1, 2],
+            "metallicRoughness": [3, 4],
+            "normalXY": [6, 7]
+          }
+        }
+      }
+    }
+  ]
+}
