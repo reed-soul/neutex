@@ -1,8 +1,160 @@
-# NEUTEX_EVIDENCE_META commit=56fc1eba034d11668ec6909221346f56dfdde228 dirty=false
+# NEUTEX_EVIDENCE_META commit=e1ae2ebaa599fd5bdc1a13c758416d8de76791d8 dirty=false
 
-## official test1.tsnc pack via CLI
-wrote /tmp/neutex-cli-evidence/official-model.glb
-wrote /tmp/neutex-cli-evidence/official-map.json
-packed /tmp/neutex-cli-evidence/official-packed.glb (1 bundle(s), validator errors=0 warnings=0)
+## official test1.tsnc and test2.tsnc pack via CLI on ancestor e1ae2ebaa599fd5bdc1a13c758416d8de76791d8
+## code at this SHA equals commit A 2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808
+
+
+======== test1.tsnc ========
+## command
+node packages/cli/bin/neutex.mjs pack /tmp/neutex-cli-evidence/test1.tsnc-model.glb -o /tmp/neutex-cli-evidence/test1.tsnc-packed.glb --bundle .cache/tsnc-samples/test1.tsnc --map /tmp/neutex-cli-evidence/test1.tsnc-map.json --force
+## argv
+["node","packages/cli/bin/neutex.mjs","pack","/tmp/neutex-cli-evidence/test1.tsnc-model.glb","-o","/tmp/neutex-cli-evidence/test1.tsnc-packed.glb","--bundle",".cache/tsnc-samples/test1.tsnc","--map","/tmp/neutex-cli-evidence/test1.tsnc-map.json","--force"]
+packed /tmp/neutex-cli-evidence/test1.tsnc-packed.glb (1 bundle(s), validator errors=0 warnings=0)
 pack_exit=0
--rw-r--r-- 1 ubuntu ubuntu 27965512 Dec 17 12:01 /tmp/neutex-cli-evidence/official-packed.glb
+## ajv schema (spec/schema additionalProperties:false)
+{
+  "valid": true
+}
+## validateNeutexTextureNeuralExtension
+{
+  "valid": true,
+  "errors": [],
+  "warnings": []
+}
+## gltf-validator validateBytes report.issues
+{
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numInfos": 6,
+  "numHints": 0,
+  "messages": [
+    {
+      "code": "UNSUPPORTED_EXTENSION",
+      "message": "Cannot validate an extension as it is not supported by the validator: 'NEUTEX_texture_neural'.",
+      "severity": 2,
+      "pointer": "/extensionsUsed/0"
+    },
+    {
+      "code": "UNUSED_OBJECT",
+      "message": "This object may be unused.",
+      "severity": 2,
+      "pointer": "/bufferViews/5"
+    },
+    {
+      "code": "UNUSED_OBJECT",
+      "message": "This object may be unused.",
+      "severity": 2,
+      "pointer": "/images/1"
+    },
+    {
+      "code": "UNUSED_OBJECT",
+      "message": "This object may be unused.",
+      "severity": 2,
+      "pointer": "/images/4"
+    },
+    {
+      "code": "UNUSED_OBJECT",
+      "message": "This object may be unused.",
+      "severity": 2,
+      "pointer": "/materials/0"
+    },
+    {
+      "code": "UNUSED_OBJECT",
+      "message": "This object may be unused.",
+      "severity": 2,
+      "pointer": "/materials/1"
+    }
+  ],
+  "truncated": false
+}
+gltf-validator numErrors=0 numWarnings=0 numInfos=6 numHints=0
+## bufferView payload vs input test1.tsnc
+{
+  "packedBytes": 27965428,
+  "bufferView": 5,
+  "mimeType": "application/octet-stream",
+  "inputBytes": 27963545,
+  "payloadBytes": 27963545,
+  "inputSha256": "af182671ec5dde2d54191a4ae42a8e6038ba5f5025989b209725ea645289a0fc",
+  "payloadSha256": "af182671ec5dde2d54191a4ae42a8e6038ba5f5025989b209725ea645289a0fc",
+  "identical": true,
+  "parseTsncStrictOutputChannelCount": 9
+}
+
+======== test2.tsnc ========
+## command
+node packages/cli/bin/neutex.mjs pack /tmp/neutex-cli-evidence/test2.tsnc-model.glb -o /tmp/neutex-cli-evidence/test2.tsnc-packed.glb --bundle .cache/tsnc-samples/test2.tsnc --map /tmp/neutex-cli-evidence/test2.tsnc-map.json --force
+## argv
+["node","packages/cli/bin/neutex.mjs","pack","/tmp/neutex-cli-evidence/test2.tsnc-model.glb","-o","/tmp/neutex-cli-evidence/test2.tsnc-packed.glb","--bundle",".cache/tsnc-samples/test2.tsnc","--map","/tmp/neutex-cli-evidence/test2.tsnc-map.json","--force"]
+packed /tmp/neutex-cli-evidence/test2.tsnc-packed.glb (1 bundle(s), validator errors=0 warnings=0)
+pack_exit=0
+## ajv schema (spec/schema additionalProperties:false)
+{
+  "valid": true
+}
+## validateNeutexTextureNeuralExtension
+{
+  "valid": true,
+  "errors": [],
+  "warnings": []
+}
+## gltf-validator validateBytes report.issues
+{
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numInfos": 6,
+  "numHints": 0,
+  "messages": [
+    {
+      "code": "UNSUPPORTED_EXTENSION",
+      "message": "Cannot validate an extension as it is not supported by the validator: 'NEUTEX_texture_neural'.",
+      "severity": 2,
+      "pointer": "/extensionsUsed/0"
+    },
+    {
+      "code": "UNUSED_OBJECT",
+      "message": "This object may be unused.",
+      "severity": 2,
+      "pointer": "/bufferViews/5"
+    },
+    {
+      "code": "UNUSED_OBJECT",
+      "message": "This object may be unused.",
+      "severity": 2,
+      "pointer": "/images/1"
+    },
+    {
+      "code": "UNUSED_OBJECT",
+      "message": "This object may be unused.",
+      "severity": 2,
+      "pointer": "/images/4"
+    },
+    {
+      "code": "UNUSED_OBJECT",
+      "message": "This object may be unused.",
+      "severity": 2,
+      "pointer": "/materials/0"
+    },
+    {
+      "code": "UNUSED_OBJECT",
+      "message": "This object may be unused.",
+      "severity": 2,
+      "pointer": "/materials/1"
+    }
+  ],
+  "truncated": false
+}
+gltf-validator numErrors=0 numWarnings=0 numInfos=6 numHints=0
+## bufferView payload vs input test2.tsnc
+{
+  "packedBytes": 27967700,
+  "bufferView": 5,
+  "mimeType": "application/octet-stream",
+  "inputBytes": 27965817,
+  "payloadBytes": 27965817,
+  "inputSha256": "8cf1732b23e9d5177db2e410aa1a9d79485ef417858e433c4abd2cfa88eca3fd",
+  "payloadSha256": "8cf1732b23e9d5177db2e410aa1a9d79485ef417858e433c4abd2cfa88eca3fd",
+  "identical": true,
+  "parseTsncStrictOutputChannelCount": 9
+}
+exit=0

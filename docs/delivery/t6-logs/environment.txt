@@ -1,12 +1,9 @@
-# NEUTEX_EVIDENCE_META commit=56fc1eba034d11668ec6909221346f56dfdde228 dirty=false
+# NEUTEX_EVIDENCE_META commit=e1ae2ebaa599fd5bdc1a13c758416d8de76791d8 dirty=false
 
-## git rev-parse HEAD
-07bef7be3ad7c673286469b7b52a93b6fe2445e9
-## git status --porcelain
- M pnpm-lock.yaml
-?? docs/delivery/t6-logs/
-?? experiments/
-?? packages/cli/
+## git rev-parse HEAD (log capture; code tree equals this ancestor)
+e1ae2ebaa599fd5bdc1a13c758416d8de76791d8
+## git status --porcelain -- . ':(exclude)docs/delivery'
+(clean: packages/, experiments/, spec/, and root files match the ancestor; only docs/delivery/** is being rewritten)
 ## node / pnpm / python
 v22.24.0
 9.15.9

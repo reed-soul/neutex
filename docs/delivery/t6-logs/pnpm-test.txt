@@ -1,6 +1,6 @@
-# NEUTEX_EVIDENCE_META commit=56fc1eba034d11668ec6909221346f56dfdde228 dirty=false
+# NEUTEX_EVIDENCE_META commit=e1ae2ebaa599fd5bdc1a13c758416d8de76791d8 dirty=false
 
-## pnpm test (after CLI loader fix)
+## pnpm test
 
 > neutex@0.0.0 test /agent/repos/neutex
 > vitest run
@@ -8,6 +8,21 @@
 
  RUN  v3.2.7 /agent/repos/neutex
 
+prepared 1 atlas(es) and 2 material mapping(s) in /tmp/neutex-cli-QjOZMC/shared-out
+prepared 2 atlas(es) and 2 material mapping(s) in /tmp/neutex-cli-QjOZMC/split-out
+prepared 1 atlas(es) and 2 material mapping(s) in /tmp/neutex-cli-VzlT6d/prepared
+packed /tmp/neutex-cli-VzlT6d/packed.glb (1 bundle(s), validator errors=0 warnings=0)
+ ✓ packages/cli/test/prepare.test.ts (2 tests) 229ms
+packed /tmp/neutex-cli-Jg8r3p/packed.glb (1 bundle(s), validator errors=0 warnings=0)
+packed /tmp/neutex-cli-u3k7Vd/packed.glb (1 bundle(s), validator errors=0 warnings=0)
+material 1 maps baseColor but the core glTF texture slot is missing; add the fallback texture or pass --required
+materials[0].channels has schema-undefined field(s): baseColorRGB, texCoord. Allowed: baseColor, metallicRoughness, occlusion, emissive, normalXY, normalXYZ
+packed /tmp/neutex-cli-oUB5gH/packed.glb (1 bundle(s), validator errors=0 warnings=0)
+ ✓ packages/cli/test/pack.test.ts (5 tests) 237ms
+packed /tmp/neutex-official-pack-ixnHss/official.glb (1 bundle(s), validator errors=0 warnings=0)
+ ✓ packages/cli/test/pack.official.test.ts (1 test) 515ms
+   ✓ neutex pack official samples > embeds test1.tsnc and passes gltf-validator with zero errors  511ms
+ ✓ packages/format/test/zerocopy.test.ts (3 tests) 77ms
 stdout | packages/format/test/parse.samples.test.ts > official intel/tsnc @ 36d994a samples > parses test1.tsnc field-by-field
 test1.tsnc sha256 af182671ec5dde2d54191a4ae42a8e6038ba5f5025989b209725ea645289a0fc bytes 27963545
 test1.tsnc dump {
@@ -246,36 +261,21 @@ layer 0 weightsFirst=-1.1025390625 weightsLast=-1.5146484375 biasesFirst=1.97460
 layer 1 weightsFirst=-0.19140625 weightsLast=0.348388671875 biasesFirst=-0.268798828125 biasesLast=0.853515625
 layer 2 weightsFirst=0.21923828125 weightsLast=0 biasesFirst=0.69189453125 biasesLast=-0.00007611513137817383
 
- ✓ packages/format/test/parse.samples.test.ts (2 tests) 166ms
-packed /tmp/neutex-cli-uDPFgP/packed.glb (1 bundle(s), validator errors=0 warnings=0)
-packed /tmp/neutex-cli-CcO0ZH/packed.glb (1 bundle(s), validator errors=0 warnings=0)
-material 1 maps baseColor but the core glTF texture slot is missing; add the fallback texture or pass --required
-materials[0].channels has schema-undefined field(s): baseColorRGB, texCoord. Allowed: baseColor, metallicRoughness, occlusion, emissive, normalXY, normalXYZ
-packed /tmp/neutex-cli-gMhlW0/packed.glb (1 bundle(s), validator errors=0 warnings=0)
- ✓ packages/cli/test/pack.test.ts (5 tests) 193ms
-prepared 1 atlas(es) and 2 material mapping(s) in /tmp/neutex-cli-kQSNZp/shared-out
-prepared 2 atlas(es) and 2 material mapping(s) in /tmp/neutex-cli-kQSNZp/split-out
-prepared 1 atlas(es) and 2 material mapping(s) in /tmp/neutex-cli-X1jr2t/prepared
-packed /tmp/neutex-official-pack-lIw2el/official.glb (1 bundle(s), validator errors=0 warnings=0)
- ✓ packages/format/test/zerocopy.test.ts (3 tests) 93ms
- ✓ packages/cli/test/pack.official.test.ts (1 test) 537ms
-   ✓ neutex pack official samples > embeds test1.tsnc and passes gltf-validator with zero errors  536ms
-packed /tmp/neutex-cli-X1jr2t/packed.glb (1 bundle(s), validator errors=0 warnings=0)
- ✓ packages/cli/test/prepare.test.ts (2 tests) 199ms
- ✓ packages/format/test/naming.scan.test.ts (1 test) 32ms
- ✓ packages/format/test/parse.malformed.test.ts (18 tests) 9ms
+ ✓ packages/format/test/parse.samples.test.ts (2 tests) 210ms
+ ✓ packages/format/test/naming.scan.test.ts (1 test) 35ms
+ ✓ packages/cli/test/inspect.test.ts (1 test) 23ms
 ok
- ✓ packages/cli/test/encode.test.ts (4 tests) 18ms
- ✓ packages/cli/test/inspect.test.ts (1 test) 22ms
- ✓ packages/format/test/repo-binaries.test.ts (1 test) 5ms
- ✓ packages/format/test/schema.test.ts (9 tests) 10ms
- ✓ packages/format/test/exports.test.ts (4 tests) 10ms
- ✓ packages/format/test/extension.semantic.test.ts (9 tests) 5ms
- ✓ packages/format/test/layout.test.ts (3 tests) 3ms
+ ✓ packages/cli/test/encode.test.ts (4 tests) 10ms
+ ✓ packages/format/test/exports.test.ts (4 tests) 6ms
+ ✓ packages/format/test/parse.malformed.test.ts (18 tests) 10ms
+ ✓ packages/format/test/schema.test.ts (9 tests) 16ms
+ ✓ packages/format/test/extension.semantic.test.ts (9 tests) 6ms
+ ✓ packages/format/test/repo-binaries.test.ts (1 test) 7ms
+ ✓ packages/format/test/layout.test.ts (3 tests) 5ms
 
  Test Files  14 passed (14)
       Tests  63 passed (63)
-   Start at  12:01:22
-   Duration  1.64s (transform 369ms, setup 0ms, collect 938ms, tests 1.30s, environment 2ms, prepare 830ms)
+   Start at  12:14:22
+   Duration  1.74s (transform 417ms, setup 0ms, collect 958ms, tests 1.39s, environment 2ms, prepare 878ms)
 
 exit=0

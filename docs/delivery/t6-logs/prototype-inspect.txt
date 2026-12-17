@@ -1,83 +1,8 @@
-# NEUTEX_EVIDENCE_META commit=56fc1eba034d11668ec6909221346f56dfdde228 dirty=false
+# NEUTEX_EVIDENCE_META commit=e1ae2ebaa599fd5bdc1a13c758416d8de76791d8 dirty=false
 
 ## inspect qat.tsnc
 {
   "file": "/tmp/neutex-encoder-prototype/qat.tsnc",
-  "byteLength": 2169,
-  "version": 2,
-  "hash": "1313166676",
-  "hashHex": "0x4e455554",
-  "networkOffset": 33,
-  "latentCount": 1,
-  "latentOffsets": [
-    1635
-  ],
-  "activation": "RELU",
-  "valuesType": "FLOAT32",
-  "layerCount": 3,
-  "inputCount": 3,
-  "outputChannelCount": 3,
-  "outputTextureCount": 1,
-  "layers": [
-    {
-      "index": 0,
-      "outputCount": 16,
-      "inputCount": 3,
-      "weightCount": 48,
-      "biasCount": 16,
-      "weightColumnStride": 16,
-      "weightOffset": 55,
-      "biasOffset": 247
-    },
-    {
-      "index": 1,
-      "outputCount": 16,
-      "inputCount": 16,
-      "weightCount": 256,
-      "biasCount": 16,
-      "weightColumnStride": 16,
-      "weightOffset": 327,
-      "biasOffset": 1351
-    },
-    {
-      "index": 2,
-      "outputCount": 3,
-      "inputCount": 16,
-      "weightCount": 48,
-      "biasCount": 3,
-      "weightColumnStride": 3,
-      "weightOffset": 1431,
-      "biasOffset": 1623
-    }
-  ],
-  "latents": [
-    {
-      "index": 0,
-      "width": 32,
-      "height": 32,
-      "mipCount": 1,
-      "shiftX": 0,
-      "shiftY": 0,
-      "format": "BC1",
-      "sampler": 0,
-      "pixelDataSize": 512,
-      "dataOffset": 1657
-    }
-  ],
-  "lastChunkEnd": 2169,
-  "trailingBytes": 0,
-  "warnings": [],
-  "strictValidation": {
-    "valid": true,
-    "errors": [],
-    "warnings": []
-  }
-}
-exit=0
-
-## inspect ptq.tsnc
-{
-  "file": "/tmp/neutex-encoder-prototype/ptq.tsnc",
   "byteLength": 2169,
   "version": 2,
   "hash": "1313166676",

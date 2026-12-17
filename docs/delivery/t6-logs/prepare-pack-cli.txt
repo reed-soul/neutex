@@ -1,12 +1,12 @@
-# NEUTEX_EVIDENCE_META commit=56fc1eba034d11668ec6909221346f56dfdde228 dirty=false
+# NEUTEX_EVIDENCE_META commit=e1ae2ebaa599fd5bdc1a13c758416d8de76791d8 dirty=false
 
 ## write synthetic glb + tiny tsnc
 wrote /tmp/neutex-cli-evidence/model.glb
 glb_exit=0
 wrote /tmp/neutex-cli-evidence/atlas.tsnc bytes=341 outputCount=16
 tsnc_exit=0
--rw-r--r-- 1 ubuntu ubuntu  341 Dec 17 12:01 /tmp/neutex-cli-evidence/atlas.tsnc
--rw-r--r-- 1 ubuntu ubuntu 1588 Dec 17 12:01 /tmp/neutex-cli-evidence/model.glb
+-rw-r--r-- 1 ubuntu ubuntu  341 Dec 17 12:14 /tmp/neutex-cli-evidence/atlas.tsnc
+-rw-r--r-- 1 ubuntu ubuntu 1588 Dec 17 12:14 /tmp/neutex-cli-evidence/model.glb
 
 ## prepare
 prepared 1 atlas(es) and 2 material mapping(s) in /tmp/neutex-cli-evidence/prepared
@@ -77,42 +77,16 @@ prepare_exit=0
   ]
 }
 
-## channel-layout.json (truncated keys)
+## encoder-manifests.json
 {
-  "note": "Normalized PBR channel layout after merging materials that share the same texture set. Channel indices are packed for one .tsnc bundle per atlas. Official tsnc_encoder runs only on Windows 11 + D3D12; after encoding, pass mapping.json to `neutex pack --map`.",
+  "platform": "win32",
+  "encoder": "tsnc_encoder.exe",
+  "note": "Run each args array with official tsnc_encoder on Windows 11 + D3D12, then `neutex pack` the resulting .tsnc files on any platform.",
   "atlases": [
     {
       "id": 0,
-      "materialIndices": [
-        0,
-        1
-      ],
-      "outputChannelCount": 12,
-      "channels": {
-        "baseColor": [
-          0,
-          1,
-          2,
-          3
-        ],
-        "metallicRoughness": [
-          4,
-          5
-        ],
-        "occlusion": [
-          6
-        ],
-        "normalXY": [
-          7,
-          8
-        ],
-        "emissive": [
-          9,
-          10,
-          11
-        ]
-      },
-      "encoderArgs": [
+      "cwd": ".",
+      "args": [
         "--force",
         "--input",
         "textures/atlas-0-baseColor.png",
@@ -134,4 +108,4 @@ prepare_exit=0
 ## pack with prepare mapping.json
 packed /tmp/neutex-cli-evidence/packed.glb (1 bundle(s), validator errors=0 warnings=0)
 pack_exit=0
--rw-r--r-- 1 ubuntu ubuntu 2508 Dec 17 12:01 /tmp/neutex-cli-evidence/packed.glb
+-rw-r--r-- 1 ubuntu ubuntu 2508 Dec 17 12:14 /tmp/neutex-cli-evidence/packed.glb

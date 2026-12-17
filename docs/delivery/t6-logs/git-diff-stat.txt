@@ -1,8 +1,11 @@
-# NEUTEX_EVIDENCE_META commit=2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808 dirty=false
+# NEUTEX_EVIDENCE_META commit=e1ae2ebaa599fd5bdc1a13c758416d8de76791d8 dirty=false
 
-提交 B 在提交 A 之后仅更新 docs/delivery/t6-evidence.md、docs/delivery/t6-status.md、docs/delivery/t6-logs/git-diff-stat.txt。
+Logs and CI evidence are bound to ancestor e1ae2ebaa599fd5bdc1a13c758416d8de76791d8.
+That tree is code-identical to commit A 2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808 (only docs/delivery/** changed after A).
+CI on the bound tree: https://github.com/reed-soul/neutex/actions/runs/50048799324 (head_sha=e1ae2ebaa599fd5bdc1a13c758416d8de76791d8).
+This follow-up commit only changes docs/delivery/**.
 
-## git diff --stat 07bef7be3ad7c673286469b7b52a93b6fe2445e9...2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808  (提交 A)
+## git diff --stat 07bef7be3ad7c673286469b7b52a93b6fe2445e9...2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808  (commit A)
  docs/delivery/t6-contract.md                       | 132 +++++++++
  docs/delivery/t6-encoder-feasibility.md            | 132 +++++++++
  docs/delivery/t6-evidence.md                       | 130 ++++++++
@@ -66,8 +69,51 @@
  pnpm-lock.yaml                                     |  39 +++
  61 files changed, 5273 insertions(+)
 
-## 提交 B 工作区（相对提交 A）
- docs/delivery/t6-evidence.md | 18 ++++++++++--------
- docs/delivery/t6-status.md   | 26 +++++++++++++-------------
- 2 files changed, 23 insertions(+), 21 deletions(-)
- docs/delivery/t6-logs/git-diff-stat.txt | (this file)
+## git diff --stat 2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808...e1ae2ebaa599fd5bdc1a13c758416d8de76791d8  (commit B, docs only)
+ docs/delivery/t6-evidence.md            | 18 ++++----
+ docs/delivery/t6-logs/git-diff-stat.txt | 76 +++++----------------------------
+ docs/delivery/t6-status.md              | 26 +++++------
+ 3 files changed, 34 insertions(+), 86 deletions(-)
+
+## git diff --stat e1ae2ebaa599fd5bdc1a13c758416d8de76791d8  (this docs-only working tree vs bound ancestor)
+ docs/delivery/t6-evidence.md                       | 211 +++++++++++++++++----
+ docs/delivery/t6-logs/cli-help.txt                 |   2 +-
+ docs/delivery/t6-logs/encode-linux.txt             |   6 +-
+ docs/delivery/t6-logs/environment.txt              |  13 +-
+ docs/delivery/t6-logs/git-diff-format-spec.txt     |   2 +-
+ docs/delivery/t6-logs/git-diff-stat.txt            |  21 +-
+ docs/delivery/t6-logs/git-ls-files-tsnc.txt        |   2 +-
+ docs/delivery/t6-logs/official-pack-cli.txt        | 164 +++++++++++++++-
+ docs/delivery/t6-logs/pnpm-fetch-samples.txt       |   3 +-
+ docs/delivery/t6-logs/pnpm-install.txt             |   4 +-
+ docs/delivery/t6-logs/pnpm-test.txt                |  58 +++---
+ docs/delivery/t6-logs/pnpm-typecheck.txt           |   4 +-
+ docs/delivery/t6-logs/prepare-pack-cli.txt         |  46 +----
+ docs/delivery/t6-logs/prototype-inspect.txt        |  77 +-------
+ docs/delivery/t6-logs/prototype-metrics.txt        |  12 +-
+ .../t6-logs/prototype-official-roundtrip.txt       |   2 +-
+ docs/delivery/t6-logs/prototype-sizes.txt          |  10 +-
+ docs/delivery/t6-logs/prototype-strict-parse.txt   | 159 ++--------------
+ docs/delivery/t6-status.md                         |  20 +-
+ 19 files changed, 449 insertions(+), 367 deletions(-)
+
+## git diff --name-only e1ae2ebaa599fd5bdc1a13c758416d8de76791d8  (must be only docs/delivery/**)
+docs/delivery/t6-evidence.md
+docs/delivery/t6-logs/cli-help.txt
+docs/delivery/t6-logs/encode-linux.txt
+docs/delivery/t6-logs/environment.txt
+docs/delivery/t6-logs/git-diff-format-spec.txt
+docs/delivery/t6-logs/git-diff-stat.txt
+docs/delivery/t6-logs/git-ls-files-tsnc.txt
+docs/delivery/t6-logs/official-pack-cli.txt
+docs/delivery/t6-logs/pnpm-fetch-samples.txt
+docs/delivery/t6-logs/pnpm-install.txt
+docs/delivery/t6-logs/pnpm-test.txt
+docs/delivery/t6-logs/pnpm-typecheck.txt
+docs/delivery/t6-logs/prepare-pack-cli.txt
+docs/delivery/t6-logs/prototype-inspect.txt
+docs/delivery/t6-logs/prototype-metrics.txt
+docs/delivery/t6-logs/prototype-official-roundtrip.txt
+docs/delivery/t6-logs/prototype-sizes.txt
+docs/delivery/t6-logs/prototype-strict-parse.txt
+docs/delivery/t6-status.md
