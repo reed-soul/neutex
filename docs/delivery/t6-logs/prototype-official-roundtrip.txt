@@ -1,0 +1,6 @@
+# NEUTEX_EVIDENCE_META commit=56fc1eba034d11668ec6909221346f56dfdde228 dirty=false
+
+## python3 experiments/encoder-prototype/roundtrip.py
+OK test1.tsnc bytes=27963545 sha256=af182671ec5dde2d54191a4ae42a8e6038ba5f5025989b209725ea645289a0fc identical=True delta=0 layers=3 latents=4
+OK test2.tsnc bytes=27965817 sha256=8cf1732b23e9d5177db2e410aa1a9d79485ef417858e433c4abd2cfa88eca3fd identical=True delta=0 layers=3 latents=4
+exit=0

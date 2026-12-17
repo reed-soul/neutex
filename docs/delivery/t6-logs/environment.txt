@@ -1,0 +1,15 @@
+# NEUTEX_EVIDENCE_META commit=56fc1eba034d11668ec6909221346f56dfdde228 dirty=false
+
+## git rev-parse HEAD
+07bef7be3ad7c673286469b7b52a93b6fe2445e9
+## git status --porcelain
+ M pnpm-lock.yaml
+?? docs/delivery/t6-logs/
+?? experiments/
+?? packages/cli/
+## node / pnpm / python
+v22.24.0
+9.15.9
+Python 3.12.3
+## uname
+Linux cursor 6.12.115+ #1 SMP PREEMPT_DYNAMIC Wed Dec 16 20:30:50 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux

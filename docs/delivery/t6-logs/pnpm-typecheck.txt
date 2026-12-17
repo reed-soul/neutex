@@ -1,0 +1,9 @@
+# NEUTEX_EVIDENCE_META commit=56fc1eba034d11668ec6909221346f56dfdde228 dirty=false
+
+## pnpm -r typecheck (after CLI loader fix)
+Scope: 2 of 3 workspace projects
+packages/format typecheck$ tsc --noEmit
+packages/format typecheck: Done
+packages/cli typecheck$ tsc --noEmit
+packages/cli typecheck: Done
+exit=0

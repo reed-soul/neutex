@@ -1,0 +1,8 @@
+# NEUTEX_EVIDENCE_META commit=56fc1eba034d11668ec6909221346f56dfdde228 dirty=false
+
+## official test1.tsnc pack via CLI
+wrote /tmp/neutex-cli-evidence/official-model.glb
+wrote /tmp/neutex-cli-evidence/official-map.json
+packed /tmp/neutex-cli-evidence/official-packed.glb (1 bundle(s), validator errors=0 warnings=0)
+pack_exit=0
+-rw-r--r-- 1 ubuntu ubuntu 27965512 Dec 17 12:01 /tmp/neutex-cli-evidence/official-packed.glb

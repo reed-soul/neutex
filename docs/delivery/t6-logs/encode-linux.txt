@@ -1,0 +1,8 @@
+# NEUTEX_EVIDENCE_META commit=56fc1eba034d11668ec6909221346f56dfdde228 dirty=false
+
+## encode on linux must exit 2 without writing output
+exit=2
+## stderr
+Official tsnc_encoder supports Windows 11 + D3D12 GPU only. The current platform cannot run it. Encode on Windows, then use `neutex pack` on any platform to attach the .tsnc payload. Neutex does not ship or emulate a cross-platform official encoder.
+OK no output file
+platform=linux

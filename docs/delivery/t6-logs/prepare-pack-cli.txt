@@ -1,0 +1,137 @@
+# NEUTEX_EVIDENCE_META commit=56fc1eba034d11668ec6909221346f56dfdde228 dirty=false
+
+## write synthetic glb + tiny tsnc
+wrote /tmp/neutex-cli-evidence/model.glb
+glb_exit=0
+wrote /tmp/neutex-cli-evidence/atlas.tsnc bytes=341 outputCount=16
+tsnc_exit=0
+-rw-r--r-- 1 ubuntu ubuntu  341 Dec 17 12:01 /tmp/neutex-cli-evidence/atlas.tsnc
+-rw-r--r-- 1 ubuntu ubuntu 1588 Dec 17 12:01 /tmp/neutex-cli-evidence/model.glb
+
+## prepare
+prepared 1 atlas(es) and 2 material mapping(s) in /tmp/neutex-cli-evidence/prepared
+prepare_exit=0
+
+## mapping.json
+{
+  "version": 1,
+  "materials": [
+    {
+      "material": 0,
+      "bundle": 0,
+      "channels": {
+        "baseColor": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "metallicRoughness": [
+          4,
+          5
+        ],
+        "occlusion": [
+          6
+        ],
+        "normalXY": [
+          7,
+          8
+        ],
+        "emissive": [
+          9,
+          10,
+          11
+        ]
+      },
+      "name": "MatA"
+    },
+    {
+      "material": 1,
+      "bundle": 0,
+      "channels": {
+        "baseColor": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "metallicRoughness": [
+          4,
+          5
+        ],
+        "occlusion": [
+          6
+        ],
+        "normalXY": [
+          7,
+          8
+        ],
+        "emissive": [
+          9,
+          10,
+          11
+        ]
+      },
+      "name": "MatB"
+    }
+  ]
+}
+
+## channel-layout.json (truncated keys)
+{
+  "note": "Normalized PBR channel layout after merging materials that share the same texture set. Channel indices are packed for one .tsnc bundle per atlas. Official tsnc_encoder runs only on Windows 11 + D3D12; after encoding, pass mapping.json to `neutex pack --map`.",
+  "atlases": [
+    {
+      "id": 0,
+      "materialIndices": [
+        0,
+        1
+      ],
+      "outputChannelCount": 12,
+      "channels": {
+        "baseColor": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "metallicRoughness": [
+          4,
+          5
+        ],
+        "occlusion": [
+          6
+        ],
+        "normalXY": [
+          7,
+          8
+        ],
+        "emissive": [
+          9,
+          10,
+          11
+        ]
+      },
+      "encoderArgs": [
+        "--force",
+        "--input",
+        "textures/atlas-0-baseColor.png",
+        "--input",
+        "textures/atlas-0-metallicRoughness.png",
+        "--input",
+        "textures/atlas-0-occlusion.png",
+        "--input",
+        "textures/atlas-0-normalXY.png",
+        "--input",
+        "textures/atlas-0-emissive.png",
+        "--output",
+        "atlas-0.tsnc"
+      ]
+    }
+  ]
+}
+
+## pack with prepare mapping.json
+packed /tmp/neutex-cli-evidence/packed.glb (1 bundle(s), validator errors=0 warnings=0)
+pack_exit=0
+-rw-r--r-- 1 ubuntu ubuntu 2508 Dec 17 12:01 /tmp/neutex-cli-evidence/packed.glb
