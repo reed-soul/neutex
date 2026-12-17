@@ -1,0 +1,30 @@
+{
+  "asset": { "version": "2.0" },
+  "extensionsUsed": ["NEUTEX_texture_neural"],
+  "extensionsRequired": ["NEUTEX_texture_neural"],
+  "extensions": {
+    "NEUTEX_texture_neural": {
+      "bundles": [
+        {
+          "bufferView": 0,
+          "outputChannelCount": 9
+        }
+      ]
+    }
+  },
+  "buffers": [{ "byteLength": 128, "uri": "bundle.bin" }],
+  "bufferViews": [{ "buffer": 0, "byteOffset": 0, "byteLength": 128 }],
+  "materials": [
+    {
+      "extensions": {
+        "NEUTEX_texture_neural": {
+          "bundle": 0,
+          "channels": {
+            "baseColor": [0, 1, 2],
+            "normalXYZ": [6, 7, 8]
+          }
+        }
+      }
+    }
+  ]
+}

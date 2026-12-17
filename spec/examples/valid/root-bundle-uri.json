@@ -1,0 +1,10 @@
+{
+  "bundles": [
+    {
+      "uri": "brick.tsnc",
+      "name": "brick",
+      "mimeType": "application/octet-stream",
+      "outputChannelCount": 9
+    }
+  ]
+}

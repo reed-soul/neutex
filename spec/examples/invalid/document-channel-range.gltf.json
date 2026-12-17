@@ -1,0 +1,22 @@
+{
+  "asset": { "version": "2.0" },
+  "extensionsUsed": ["NEUTEX_texture_neural"],
+  "extensionsRequired": ["NEUTEX_texture_neural"],
+  "extensions": {
+    "NEUTEX_texture_neural": {
+      "bundles": [{ "uri": "brick.tsnc", "outputChannelCount": 9 }]
+    }
+  },
+  "materials": [
+    {
+      "extensions": {
+        "NEUTEX_texture_neural": {
+          "bundle": 0,
+          "channels": {
+            "baseColor": [0, 1, 9]
+          }
+        }
+      }
+    }
+  ]
+}

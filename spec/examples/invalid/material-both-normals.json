@@ -1,0 +1,7 @@
+{
+  "bundle": 0,
+  "channels": {
+    "normalXY": [6, 7],
+    "normalXYZ": [6, 7, 8]
+  }
+}

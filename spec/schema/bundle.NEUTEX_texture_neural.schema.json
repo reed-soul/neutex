@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neutex.dev/spec/schema/bundle.NEUTEX_texture_neural.schema.json",
+  "title": "NEUTEX_texture_neural bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "uri": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Relative URI of a .tsnc v2 payload."
+    },
+    "bufferView": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Index into glTF bufferViews containing a .tsnc v2 payload."
+    },
+    "name": {
+      "type": "string"
+    },
+    "mimeType": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional MIME type. Use application/octet-stream."
+    },
+    "outputChannelCount": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Optional metadata matching the last network layer width."
+    },
+    "extensions": {
+      "type": "object"
+    },
+    "extras": true
+  },
+  "oneOf": [
+    {
+      "required": ["uri"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bufferView": false
+      }
+    },
+    {
+      "required": ["bufferView"],
+      "properties": {
+        "bufferView": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uri": false
+      }
+    }
+  ]
+}
