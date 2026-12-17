@@ -35,7 +35,7 @@ Command:
 pnpm test
 ```
 
-Result: Vitest v3.2.7 — **9 files, 49 tests, all passed**, exit code `0`.
+Result: Vitest v3.2.7 — **9 files, 50 tests, all passed**, exit code `0`.
 
 Coverage includes `@neutex/format` unit tests, official sample field oracles (magic, first/last weights and biases, latent `shiftX`/`shiftY`/`sampler`/`mipCount`), malformed inputs, zero-copy (including host `byteOffset` and bundle/network views), JSON Schema (`Ajv2020`, including `bufferView` missing `mimeType`), semantic extension checks (`CHANNEL_RANGE_UNCHECKED`), neutral-name scan, and committed-binary scan (git or tree walk).
 
@@ -315,11 +315,11 @@ Output: empty. When `.git` is absent (source tarball), `repo-binaries.test.ts` w
 ## 8. JSON Schema and semantic checks
 
 - `packages/format/test/schema.test.ts` (9 tests, passed): compiles the three draft 2020-12 schemas with `Ajv2020` `{ allErrors: true, strict: true }`, accepts legal fragments, and asserts failing keywords (`minItems`, `oneOf`, `required`, `minimum`, `not`). `bufferView` without `mimeType` is rejected with keyword `required`.
-- `packages/format/test/extension.semantic.test.ts` (8 tests, passed): bundle index range, channel index range, mutually exclusive normals, used-vs-required fallback, missing `extensionsUsed`, and `CHANNEL_RANGE_UNCHECKED` when `outputChannelCount` is unknown and `options.bundles` is omitted.
+- `packages/format/test/extension.semantic.test.ts`: bundle index range, channel index range, mutually exclusive normals, used-vs-required fallback, missing `extensionsUsed`, and `CHANNEL_RANGE_UNCHECKED` whenever `outputChannelCount` cannot be resolved (including `options.bundles = [{}]`).
 
 ## 9. Neutral naming scan
 
-`packages/format/test/naming.scan.test.ts` passed (0 hits outside the delivery contract). `docs/delivery/contract.md` is the verbatim final contract and therefore names the scan targets; the walker skips that one file. Remaining tracked files have 0 hits for the concatenated tokens.
+`packages/format/test/naming.scan.test.ts` passed (0 hits outside the delivery contract). `docs/delivery/contract.md` is the 108-line verbatim final contract (sha256 `519b9cbd87caf46bfeb64ca8b57199cabbe094cbbc7d219a2944bf39c7dce1d3`) and therefore names the scan targets; the walker skips that one file. Remaining tracked files have 0 hits for the concatenated tokens.
 
 ## 10. GitHub Actions
 
@@ -327,7 +327,7 @@ Workflow: `.github/workflows/ci.yml` (Node 20 and 22 matrix: frozen lockfile, re
 
 ## 11. Delivery docs
 
-This directory contains `contract.md` (final contract text, not a condensed rewrite), `research.md`, `evidence.md`, and `status.md`.
+This directory contains `contract.md` (108-line final contract text, sha256 `519b9cbd87caf46bfeb64ca8b57199cabbe094cbbc7d219a2944bf39c7dce1d3`), `research.md`, `evidence.md`, and `status.md`.
 
 ## 12. Export inventory
 

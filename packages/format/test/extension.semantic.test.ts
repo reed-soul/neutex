@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { validateNeutexTextureNeuralExtension } from "../src/index.ts";
+import { validateNeutexTextureNeuralExtension, type TsncBundle } from "../src/index.ts";
 
 const repoRoot = path.resolve(fileURLToPath(new URL(".", import.meta.url)), "../../..");
 
@@ -102,6 +102,36 @@ describe("NEUTEX_texture_neural semantic validation", () => {
       ],
     };
     const result = validateNeutexTextureNeuralExtension(document);
+    expect(result.valid).toBe(true);
+    expect(result.errors).toEqual([]);
+    expect(result.warnings.some((warning) => warning.code === "CHANNEL_RANGE_UNCHECKED")).toBe(true);
+  });
+
+  it("warns when options.bundles is present but still has no outputChannelCount", () => {
+    const document = {
+      extensionsUsed: ["NEUTEX_texture_neural"],
+      extensionsRequired: ["NEUTEX_texture_neural"],
+      extensions: {
+        NEUTEX_texture_neural: {
+          bundles: [{ uri: "brick.tsnc" }],
+        },
+      },
+      materials: [
+        {
+          extensions: {
+            NEUTEX_texture_neural: {
+              bundle: 0,
+              channels: {
+                baseColor: [0, 1, 2],
+              },
+            },
+          },
+        },
+      ],
+    };
+    const result = validateNeutexTextureNeuralExtension(document, {
+      bundles: [{}] as TsncBundle[],
+    });
     expect(result.valid).toBe(true);
     expect(result.errors).toEqual([]);
     expect(result.warnings.some((warning) => warning.code === "CHANNEL_RANGE_UNCHECKED")).toBe(true);

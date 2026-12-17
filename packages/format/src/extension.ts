@@ -275,11 +275,11 @@ export function validateNeutexTextureNeuralExtension(
     const parsedBundle = parsedRoot?.bundles[extension.bundle];
     const tsncBundle = options?.bundles?.[extension.bundle];
     const outputChannelCount = tsncBundle?.outputChannelCount ?? parsedBundle?.outputChannelCount;
-    if (outputChannelCount === undefined && options?.bundles === undefined) {
+    if (outputChannelCount === undefined) {
       warnings.push(
         issue(
           "CHANNEL_RANGE_UNCHECKED",
-          "channel indices were not range-checked because outputChannelCount is unknown and no parsed bundles were provided",
+          "channel indices were not range-checked because outputChannelCount could not be resolved for this bundle",
           `${path}/channels`,
         ),
       );
