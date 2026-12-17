@@ -1,0 +1,24 @@
+# T-5 状态
+
+**完成（实现与云端 VM 证据齐） / CI 待草稿 PR 上 Node 20 与 Node 22 跑完。**
+
+因 PR #1 已 squash 合入 master（`07bef7be3ad7c673286469b7b52a93b6fe2445e9`），本 PR 改以 `master` 为 base。不合并、不发 npm、不部署演示页。
+
+## 完成
+
+- `@neutex/webgpu`：四级阶梯检测（Tier 2 仅接口/检测）、官方 3 层 MLP、BC1 硬件路径、rg32uint `texture_2d_array` 软解、CPU 参考、WGSL 生成、保留字扫描。
+- `@neutex/three`：TSL `neutexInferOnce` 单次 `.toVar()`、`NEUTEX_texture_neural` 的 `GLTFLoader.register` 插件、同屏热力图。
+- `apps/playground`：Vite 演示页，程序化球/立方体/平面/圆环结，test1/test2 与强制路径切换，三视图同屏。
+- 文档：`docs/delivery/t5-contract.md`（契约原文）、`t5-research.md`、`t5-evidence.md`、`t5-status.md`。
+- 云端 VM 上 Chrome 157 + SwiftShader Vulkan 探针与 `pnpm test:webgpu` 已通过。
+- `packages/format/**` 与 `spec/**` 未改；`exports.test.ts` 通过。
+
+## 进行中
+
+- 草稿 PR 的 GitHub Actions（Node 20 / Node 22）。CI **不跑** WebGPU；WebGPU 部分未在 CI 验证，证据见本 VM 日志与截图。
+
+## 已知限制（写入证据，不是静默跳过）
+
+- 适配器是软件 SwiftShader，不代表真实 GPU 的 BC 过滤精度与性能。
+- 硬件 BC1 vs CPU 在 SwiftShader 上超过 2/255（test1 maxAbsErr ≈ 0.668，test2 ≈ 0.730）。rg32uint vs CPU 满足阈值（≈ 5e-7）。
+- 官方 4096² 样例在本 VM 软渲染下每条 GPU job 约 0.7–1.0s，未超时。

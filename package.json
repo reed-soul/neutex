@@ -13,6 +13,9 @@
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:webgpu": "vitest run --config vitest.webgpu.config.ts",
+    "playground:dev": "pnpm --filter @neutex/playground dev",
+    "playground:build": "pnpm --filter @neutex/playground build",
     "fetch-samples": "node scripts/fetch-official-samples.mjs"
   },
   "devDependencies": {
