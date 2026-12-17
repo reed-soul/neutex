@@ -1,4 +1,4 @@
-# NEUTEX_EVIDENCE_META commit=de859c02a0515276c05b4600fee761552da6cb26 dirty=true
+# NEUTEX_EVIDENCE_META commit=c7a6a7d836efce002232ec58eb7e7146d1a3be10 dirty=false
 
  RUN  v3.2.7 /agent/repos/neutex
 
@@ -25,9 +25,9 @@ PLAYGROUND_FALLBACK_TITLES ["Tier 3 fallback (core texture)","Tier 3 fallback (c
 stdout | packages/webgpu/test/playground.webgpu.test.ts > playground WebGPURenderer > loads a NEUTEX_texture_neural glTF through GLTFLoader.register
 GLTF_PLUGIN {"ok":true,"materialName":"neutex-gltf-fixture","path":"rg32uint"}
 
- ✓ packages/webgpu/test/playground.webgpu.test.ts (3 tests) 98377ms
-   ✓ playground WebGPURenderer > renders test1 and test2 comparison views without blank canvases or page errors  87976ms
-   ✓ playground WebGPURenderer > degrades to core-texture fallback when forced  8396ms
+ ✓ packages/webgpu/test/playground.webgpu.test.ts (3 tests) 92798ms
+   ✓ playground WebGPURenderer > renders test1 and test2 comparison views without blank canvases or page errors  84819ms
+   ✓ playground WebGPURenderer > degrades to core-texture fallback when forced  5809ms
 stdout | packages/webgpu/test/gpu.webgpu.test.ts > real WebGPU execution > compiles WGSL, reads back GPU results, and matches CPU on a synthetic bundle
 WEBGPU_ADAPTER {
   "chromeVersion": "Google Chrome 157.0.8103.50",
@@ -49,8 +49,8 @@ WEBGPU_ADAPTER {
       "rg11b10ufloat-renderable",
       "bgra8unorm-storage",
       "texture-compression-bc",
-      "chromium-experimental-sampling-resource-table",
       "core-features-and-limits",
+      "chromium-experimental-sampling-resource-table",
       "chromium-experimental-timestamp-query-inside-passes",
       "float32-filterable",
       "indirect-first-instance",
@@ -62,8 +62,8 @@ WEBGPU_ADAPTER {
       "texture-compression-etc2",
       "depth-clip-control",
       "texture-compression-bc-sliced-3d",
-      "clip-distances",
       "timestamp-query",
+      "clip-distances",
       "texture-component-swizzle",
       "subgroups"
     ],
@@ -658,15 +658,15 @@ TEST2_BC1_VS_RG32UINT {
   ]
 }
 
- ✓ packages/webgpu/test/gpu.webgpu.test.ts (6 tests) 5388ms
-   ✓ real WebGPU execution > compiles WGSL, reads back GPU results, and matches CPU on a synthetic bundle  370ms
-   ✓ real WebGPU execution > uploads synthetic tail mips 2x2 and 1x1 on both paths  662ms
-   ✓ real WebGPU execution > uploads official 4096² / 2048² mip chains and reports reconstruction error  1107ms
-   ✓ real WebGPU execution > uploads official test1 tail mips 2x2 and 1x1  929ms
-   ✓ real WebGPU execution > reports reconstruction error for test2 on both paths  1126ms
+ ✓ packages/webgpu/test/gpu.webgpu.test.ts (6 tests) 5162ms
+   ✓ real WebGPU execution > compiles WGSL, reads back GPU results, and matches CPU on a synthetic bundle  361ms
+   ✓ real WebGPU execution > uploads synthetic tail mips 2x2 and 1x1 on both paths  637ms
+   ✓ real WebGPU execution > uploads official 4096² / 2048² mip chains and reports reconstruction error  1060ms
+   ✓ real WebGPU execution > uploads official test1 tail mips 2x2 and 1x1  841ms
+   ✓ real WebGPU execution > reports reconstruction error for test2 on both paths  1086ms
 
  Test Files  2 passed (2)
       Tests  9 passed (9)
-   Start at  11:22:16
-   Duration  104.76s (transform 127ms, setup 0ms, collect 683ms, tests 103.77s, environment 0ms, prepare 91ms)
+   Start at  11:25:49
+   Duration  98.93s (transform 130ms, setup 0ms, collect 675ms, tests 97.96s, environment 0ms, prepare 89ms)
 

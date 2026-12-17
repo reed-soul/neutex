@@ -1,5 +1,7 @@
 # T-5 证据
 
+NEUTEX_EVIDENCE_COMMIT=c7a6a7d836efce002232ec58eb7e7146d1a3be10
+
 基线：`07bef7be3ad7c673286469b7b52a93b6fe2445e9`（`origin/master`，PR #1 squash）。完整命令输出在 `docs/delivery/t5-logs/`。测试计数只引用日志原文，不手写。
 
 `shiftX`/`shiftY` 不应用；`baseColor`/`emissive` 按 sRGB 转线性；`normalXY` 为 `*2-1` 并重建 Z；`metallicRoughness` 顺序为 `[metallic, roughness]`。未使用 schema 未定义字段。`spec/**` 未改。
@@ -92,7 +94,7 @@ WEBGPU_ADAPTER {
 ```
  Test Files  2 passed (2)
       Tests  9 passed (9)
-   Start at  11:22:16
+   Start at  11:25:49
 ```
 
 测试不得在无适配器时跳过：`expect(result.adapter.features.length, "adapter must exist; tests must not skip").toBeGreaterThan(0)`。
@@ -196,13 +198,21 @@ test1 / test2 同屏三视图截图见第 8 项。console GPUValidationError 列
 
 ## 12. CI
 
-草稿 PR https://github.com/reed-soul/neutex/pull/2（base `master`，draft）。Node 20 / Node 22 的 CI 证据必须是 GitHub Actions `actions/runs/<id>` URL 加上对应提交 SHA；禁止用会变的 `/pull/2/checks` 链接。
+草稿 PR https://github.com/reed-soul/neutex/pull/2（base `master`，draft）。禁止用会变的 `/pull/2/checks` 链接。
 
-workflow：`.github/workflows/ci.yml`，job 名 `Node 20` 与 `Node 22`，并含 `verify-evidence-sha` 步骤。提交 A 落地代码/测试/校验脚本后，由 docs-only 提交 B 填入提交 A 的 SHA 与 run URL（见该提交的 §12 收口）。
+证据代码提交 / 提交 A：`c7a6a7d836efce002232ec58eb7e7146d1a3be10`
 
-CI 跑 `pnpm install --frozen-lockfile`、`pnpm -r typecheck`、`pnpm test`，**不跑** `pnpm test:webgpu`。未新增 WebGPU job。
+GitHub Actions（提交 A，含 `verify-evidence-sha`）：
 
-**WebGPU 部分未在 CI 验证。** 云端 VM 真实执行见 `docs/delivery/t5-logs/pnpm-test-webgpu.log` 与 `docs/delivery/t5-screenshots/`。
+- run：https://github.com/reed-soul/neutex/actions/runs/50041830665
+- Node 20：https://github.com/reed-soul/neutex/actions/runs/50041830665/job/154265688978
+- Node 22：https://github.com/reed-soul/neutex/actions/runs/50041830665/job/154265688690
+
+workflow：`.github/workflows/ci.yml`，job 名 `Node 20` 与 `Node 22`。CI 跑 `pnpm install --frozen-lockfile`、`pnpm -r typecheck`、`pnpm test`、`node scripts/verify-evidence-sha.mjs`，**不跑** `pnpm test:webgpu`。未新增 WebGPU job。
+
+本提交在 `c7a6a7d836efce002232ec58eb7e7146d1a3be10` 之后仅更新 `docs/delivery/` 文档，未改动代码与测试。
+
+**WebGPU 部分未在 CI 验证。** 云端 VM 真实执行见 `docs/delivery/t5-logs/pnpm-test-webgpu.log`（头行 `NEUTEX_EVIDENCE_META commit=c7a6a7d836efce002232ec58eb7e7146d1a3be10 dirty=false`）与 `docs/delivery/t5-screenshots/`。
 
 ## 13. 素材与许可
 
@@ -217,36 +227,38 @@ CI 跑 `pnpm install --frozen-lockfile`、`pnpm -r typecheck`、`pnpm test`，**
 
 ## 14. 评审意见
 
-未使用 schema 未定义字段；`spec/**` 相对 `07bef7b` 未改。测试数引用日志原文：`Tests  73 passed (73)`、`Tests  9 passed (9)`。§12 的 run URL 与 `NEUTEX_EVIDENCE_COMMIT` 由 docs-only 提交 B 在提交 A 的 CI 跑完后填入。
+未使用 schema 未定义字段；`spec/**` 相对 `07bef7b` 未改。测试数引用日志原文：`Tests  73 passed (73)`、`Tests  9 passed (9)`。证据代码提交 `c7a6a7d836efce002232ec58eb7e7146d1a3be10`。本提交在该 SHA 之后仅更新 `docs/delivery/` 文档。
 
 `git diff --stat 07bef7b...HEAD` 原文（完整副本 `docs/delivery/t5-logs/git-diff-stat.txt`）：
 
 ```
- README.md                                          |  26 +-
+ .github/workflows/ci.yml                           |   5 +
+ .gitignore                                         |   1 +
+ README.md                                          |  30 +-
  apps/playground/index.html                         |  62 ++
  apps/playground/package.json                       |  29 +
  apps/playground/public/favicon.svg                 |   4 +
- apps/playground/src/main.ts                        | 268 +++++++++
+ apps/playground/src/main.ts                        | 297 +++++++++
  apps/playground/src/scene.ts                       |  95 +++
  apps/playground/src/style.css                      | 143 +++++
  apps/playground/tsconfig.json                      |  11 +
  apps/playground/vite.config.ts                     |  60 ++
  docs/delivery/t5-contract.md                       |  80 +++
- docs/delivery/t5-evidence.md                       | 304 ++++++++++
+ docs/delivery/t5-evidence.md                       | 324 ++++++++++
  docs/delivery/t5-logs/format-spec.diff             |   0
- docs/delivery/t5-logs/git-diff-stat.txt            |  69 +++
+ docs/delivery/t5-logs/git-diff-stat.txt            |  77 +++
  docs/delivery/t5-logs/git-ls-files-tsnc.txt        |   0
  docs/delivery/t5-logs/playground-vite-build.txt    |  22 +
  docs/delivery/t5-logs/pnpm-install-frozen.txt      |   5 +
- docs/delivery/t5-logs/pnpm-test-webgpu.txt         | 664 +++++++++++++++++++++
- docs/delivery/t5-logs/pnpm-test.txt                | 266 +++++++++
+ docs/delivery/t5-logs/pnpm-test-webgpu.log         | 672 +++++++++++++++++++++
+ docs/delivery/t5-logs/pnpm-test.txt                | 267 ++++++++
  docs/delivery/t5-logs/pnpm-typecheck.txt           |   9 +
  docs/delivery/t5-research.md                       |  93 +++
- .../t5-screenshots/playground-fallback.png         | Bin 0 -> 78637 bytes
+ .../t5-screenshots/playground-fallback.png         | Bin 0 -> 80149 bytes
  docs/delivery/t5-screenshots/playground-test1.png  | Bin 0 -> 221660 bytes
  docs/delivery/t5-screenshots/playground-test2.png  | Bin 0 -> 215586 bytes
- docs/delivery/t5-status.md                         |  21 +
- package.json                                       |   3 +
+ docs/delivery/t5-status.md                         |  34 ++
+ package.json                                       |   4 +
  packages/three/README.md                           |   7 +
  packages/three/package.json                        |  38 ++
  packages/three/src/heatmap.ts                      |  93 +++
@@ -281,19 +293,24 @@ CI 跑 `pnpm install --frozen-lockfile`、`pnpm -r typecheck`、`pnpm test`，**
  packages/webgpu/test/conventions.test.ts           |  33 +
  packages/webgpu/test/gpu.webgpu.test.ts            | 186 ++++++
  packages/webgpu/test/helpers/build.ts              | 155 +++++
+ packages/webgpu/test/helpers/canvas-pixels.ts      | 102 ++++
  packages/webgpu/test/helpers/harness.ts            | 108 ++++
+ packages/webgpu/test/helpers/png-rgba.ts           | 390 ++++++++++++
  packages/webgpu/test/mlp.test.ts                   |  65 ++
- packages/webgpu/test/playground.webgpu.test.ts     | 206 +++++++
+ packages/webgpu/test/playground.webgpu.test.ts     | 234 +++++++
+ packages/webgpu/test/png-rgba.test.ts              | 106 ++++
  packages/webgpu/test/reserved-words.test.ts        |  34 ++
  packages/webgpu/tsconfig.json                      |  10 +
  pnpm-lock.yaml                                     | 383 ++++++++----
  pnpm-workspace.yaml                                |   1 +
+ scripts/evidence-meta.mjs                          |  26 +
+ scripts/run-webgpu-tests.mjs                       |  28 +
+ scripts/verify-evidence-sha.mjs                    | 182 ++++++
  vitest.config.ts                                   |   1 +
  vitest.webgpu.config.ts                            |  12 +
- 68 files changed, 6516 insertions(+), 126 deletions(-)
+ 76 files changed, 7468 insertions(+), 126 deletions(-)
 ```
 
-CI 以草稿 PR #2 当前 HEAD 的 Node 20 / Node 22 checks 为准。
 
 ## 15. 文档
 
