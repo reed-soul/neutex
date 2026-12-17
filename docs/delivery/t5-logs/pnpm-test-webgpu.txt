@@ -17,9 +17,9 @@ PLAYGROUND_STATUS_TEST2 test2.tsnc layers=3 out=9 adapter=google/swiftshader sof
 stdout | packages/webgpu/test/playground.webgpu.test.ts > playground WebGPURenderer > loads a NEUTEX_texture_neural glTF through GLTFLoader.register
 GLTF_PLUGIN {"ok":true,"materialName":"neutex-gltf-fixture","path":"rg32uint"}
 
- ✓ packages/webgpu/test/playground.webgpu.test.ts (3 tests) 35260ms
-   ✓ playground WebGPURenderer > renders test1 and test2 comparison views without blank canvases or page errors  24776ms
-   ✓ playground WebGPURenderer > degrades to core-texture fallback when forced  8333ms
+ ✓ packages/webgpu/test/playground.webgpu.test.ts (3 tests) 42673ms
+   ✓ playground WebGPURenderer > renders test1 and test2 comparison views without blank canvases or page errors  31775ms
+   ✓ playground WebGPURenderer > degrades to core-texture fallback when forced  8413ms
 stdout | packages/webgpu/test/gpu.webgpu.test.ts > real WebGPU execution > compiles WGSL, reads back GPU results, and matches CPU on a synthetic bundle
 WEBGPU_ADAPTER {
   "chromeVersion": "Google Chrome 157.0.8103.50",
@@ -66,50 +66,52 @@ WEBGPU_ADAPTER {
 
 stdout | packages/webgpu/test/gpu.webgpu.test.ts > real WebGPU execution > compiles WGSL, reads back GPU results, and matches CPU on a synthetic bundle
 SYNTHETIC_BC1_VS_CPU {
+  "filter": "bilinear",
+  "mipLevel": 0,
+  "grid": "8x8",
   "samples": 384,
   "outputCount": 6,
-  "maxAbsErr": 0.13285446166992188,
-  "mae": 0.10666223863760631,
-  "psnr": 19.202914847813332,
+  "maxAbsErr": 0.00021284818649291992,
+  "mae": 0.00009939074516296387,
+  "psnr": 78.2486814257723,
   "channels": [
     {
       "channel": 0,
-      "maxAbsErr": 0.11272144317626953,
-      "mae": 0.11272144317626953,
-      "psnr": 18.959869191537162
+      "maxAbsErr": 0.0001016855239868164,
+      "mae": 0.0001016855239868164,
+      "psnr": 79.8548173820809
     },
     {
       "channel": 1,
-      "maxAbsErr": 0.11226621270179749,
-      "mae": 0.11226621270179749,
-      "psnr": 18.99501856043655
+      "maxAbsErr": 0.00014847517013549805,
+      "mae": 0.00014847517013549805,
+      "psnr": 76.56692336798085
     },
     {
       "channel": 2,
-      "maxAbsErr": 0.11840194463729858,
-      "mae": 0.11840194463729858,
-      "psnr": 18.53282329376323
+      "maxAbsErr": 0.00021284818649291992,
+      "mae": 0.00021284818649291992,
+      "psnr": 73.43860091485533
     },
     {
       "channel": 3,
-      "maxAbsErr": 0.11105936765670776,
-      "mae": 0.11105936765670776,
-      "psnr": 19.08889607233555
+      "maxAbsErr": 0.0001068115234375,
+      "mae": 0.0001068115234375,
+      "psnr": 79.42763781218885
     },
     {
       "channel": 4,
-      "maxAbsErr": 0.13285446166992188,
-      "mae": 0.13285446166992188,
-      "psnr": 17.532477120732317
+      "maxAbsErr": 0.000026524066925048828,
+      "mae": 0.000026524066925048828,
+      "psnr": 91.52719769909234
     },
     {
       "channel": 5,
-      "maxAbsErr": 0.05267000198364258,
-      "mae": 0.05267000198364258,
-      "psnr": 25.56873330572488
+      "maxAbsErr": 0,
+      "mae": 0,
+      "psnr": "Infinity"
     }
-  ],
-  "note": "SwiftShader hardware BC1 decode/filter is not bit-identical to the official CPU decoder; rg32uint is the accuracy path"
+  ]
 }
 
 stdout | packages/webgpu/test/gpu.webgpu.test.ts > real WebGPU execution > uploads official 4096² / 2048² mip chains and reports reconstruction error
@@ -185,39 +187,39 @@ TEST1_BC1_VS_CPU {
   "grid": "16x16",
   "samples": 2304,
   "outputCount": 9,
-  "maxAbsErr": 0.6676118038594723,
-  "mae": 0.10754977465290318,
-  "psnr": 14.461202881938052,
+  "maxAbsErr": 0.00024402141571044922,
+  "mae": 0.0000761415010654471,
+  "psnr": 79.52002372568737,
   "channels": [
     {
       "channel": 0,
-      "maxAbsErr": 0.6676118038594723,
-      "mae": 0.2442568655096693,
-      "psnr": 9.8913056373146
+      "maxAbsErr": 0.0002416372299194336,
+      "mae": 0.00010048867261502892,
+      "psnr": 78.04668870897675
     },
     {
       "channel": 1,
-      "maxAbsErr": 0.5817970931529999,
-      "mae": 0.3216322213411331,
-      "psnr": 8.804651691960672
+      "maxAbsErr": 0.00024312734603881836,
+      "mae": 0.00010017829481512308,
+      "psnr": 78.14679116615989
     },
     {
       "channel": 2,
-      "maxAbsErr": 0.4448660910129547,
-      "mae": 0.21778321132296696,
-      "psnr": 11.801483400247523
+      "maxAbsErr": 0.0002372264862060547,
+      "mae": 0.00010068906703963876,
+      "psnr": 78.34989720006152
     },
     {
       "channel": 3,
-      "maxAbsErr": 0.024332046508789062,
-      "mae": 0.0029310054378584027,
-      "psnr": 46.6570922038097
+      "maxAbsErr": 0.00024276971817016602,
+      "mae": 0.00009356311056762934,
+      "psnr": 78.8529518179102
     },
     {
       "channel": 4,
-      "maxAbsErr": 0.004691630601882935,
-      "mae": 0.00314835284370929,
-      "psnr": 49.845159437839854
+      "maxAbsErr": 0.0002434849739074707,
+      "mae": 0.00010637345258146524,
+      "psnr": 77.86075130404426
     },
     {
       "channel": 5,
@@ -227,15 +229,15 @@ TEST1_BC1_VS_CPU {
     },
     {
       "channel": 6,
-      "maxAbsErr": 0.14787817001342773,
-      "mae": 0.141288666985929,
-      "psnr": 16.969622373229175
+      "maxAbsErr": 0.00024402141571044922,
+      "mae": 0.0001241401769220829,
+      "psnr": 76.83435829597067
     },
     {
       "channel": 7,
-      "maxAbsErr": 0.09106045961380005,
-      "mae": 0.036907648434862494,
-      "psnr": 27.429903279277248
+      "maxAbsErr": 0.00012201070785522461,
+      "mae": 0.00005984073504805565,
+      "psnr": 83.20853623649259
     },
     {
       "channel": 8,
@@ -251,39 +253,39 @@ TEST1_BC1_VS_RG32UINT {
   "grid": "16x16",
   "samples": 2304,
   "outputCount": 9,
-  "maxAbsErr": 0.6676115393638611,
-  "mae": 0.10754977809523956,
-  "psnr": 14.461202695526245,
+  "maxAbsErr": 0.00024402141571044922,
+  "mae": 0.00007614330388605595,
+  "psnr": 79.51995351439297,
   "channels": [
     {
       "channel": 0,
-      "maxAbsErr": 0.6676115393638611,
-      "mae": 0.24425687437178567,
-      "psnr": 9.891305545066233
+      "maxAbsErr": 0.0002416372299194336,
+      "mae": 0.00010049570119008422,
+      "psnr": 78.04660184480909
     },
     {
       "channel": 1,
-      "maxAbsErr": 0.5817969739437103,
-      "mae": 0.32163222815142944,
-      "psnr": 8.80465146998501
+      "maxAbsErr": 0.00024306774139404297,
+      "mae": 0.00010017940076068044,
+      "psnr": 78.14680796659142
     },
     {
       "channel": 2,
-      "maxAbsErr": 0.44486603140830994,
-      "mae": 0.21778321615420282,
-      "psnr": 11.801483160511408
+      "maxAbsErr": 0.00023704767227172852,
+      "mae": 0.00010069808922708035,
+      "psnr": 78.34957215925084
     },
     {
       "channel": 3,
-      "maxAbsErr": 0.024332016706466675,
-      "mae": 0.0029310077661648393,
-      "psnr": 46.657093823978784
+      "maxAbsErr": 0.00024276971817016602,
+      "mae": 0.00009355961810797453,
+      "psnr": 78.85302835525995
     },
     {
       "channel": 4,
-      "maxAbsErr": 0.004691570997238159,
-      "mae": 0.003148354822769761,
-      "psnr": 49.84515341042404
+      "maxAbsErr": 0.0002435445785522461,
+      "mae": 0.00010637217201292515,
+      "psnr": 77.86081682454645
     },
     {
       "channel": 5,
@@ -293,15 +295,15 @@ TEST1_BC1_VS_RG32UINT {
     },
     {
       "channel": 6,
-      "maxAbsErr": 0.14787817001342773,
-      "mae": 0.14128867047838867,
-      "psnr": 16.96962218840405
+      "maxAbsErr": 0.00024402141571044922,
+      "mae": 0.0001241436693817377,
+      "psnr": 76.83421866470036
     },
     {
       "channel": 7,
-      "maxAbsErr": 0.09106048941612244,
-      "mae": 0.036907651112414896,
-      "psnr": 27.429902284861065
+      "maxAbsErr": 0.00012201070785522461,
+      "mae": 0.00005984108429402113,
+      "psnr": 83.20845782532513
     },
     {
       "channel": 8,
@@ -310,11 +312,6 @@ TEST1_BC1_VS_RG32UINT {
       "psnr": "Infinity"
     }
   ]
-}
-TEST1_BC1_OVER_LIMIT_REASON {
-  "reason": "software SwiftShader BC1 hardware filtering vs CPU decode-then-bilinear; not a bit-identical path",
-  "limit": 0.00784313725490196,
-  "maxAbsErr": 0.6676118038594723
 }
 
 stdout | packages/webgpu/test/gpu.webgpu.test.ts > real WebGPU execution > uploads official test1 tail mips 2x2 and 1x1
@@ -526,57 +523,57 @@ TEST2_BC1_VS_CPU {
   "grid": "16x16",
   "samples": 2304,
   "outputCount": 9,
-  "maxAbsErr": 0.7298661191016436,
-  "mae": 0.08949979553209333,
-  "psnr": 14.761246886730559,
+  "maxAbsErr": 0.00024330615997314453,
+  "mae": 0.0000729262125484335,
+  "psnr": 79.9178827714792,
   "channels": [
     {
       "channel": 0,
-      "maxAbsErr": 0.7298661191016436,
-      "mae": 0.23660079116962152,
-      "psnr": 9.377389710645103
+      "maxAbsErr": 0.00024235248565673828,
+      "mae": 0.00009716634667711332,
+      "psnr": 78.2765466714202
     },
     {
       "channel": 1,
-      "maxAbsErr": 0.612789198756218,
-      "mae": 0.21879172924673185,
-      "psnr": 10.238714819318915
+      "maxAbsErr": 0.00024330615997314453,
+      "mae": 0.00009647739352658391,
+      "psnr": 78.43629203937982
     },
     {
       "channel": 2,
-      "maxAbsErr": 0.6569441258907318,
-      "mae": 0.22230699245119467,
-      "psnr": 10.744901162135065
+      "maxAbsErr": 0.00024324655532836914,
+      "mae": 0.0000906062196008861,
+      "psnr": 79.00520001171425
     },
     {
       "channel": 3,
-      "maxAbsErr": 0.06562379002571106,
-      "mae": 0.03908950265031308,
-      "psnr": 28.03078534466581
+      "maxAbsErr": 0.00024139881134033203,
+      "mae": 0.00009576848242431879,
+      "psnr": 78.74347722265567
     },
     {
       "channel": 4,
-      "maxAbsErr": 0.006760537624359131,
-      "mae": 0.004698349861428142,
-      "psnr": 46.48059214193806
+      "maxAbsErr": 0.00024330615997314453,
+      "mae": 0.00010284548625349998,
+      "psnr": 78.2880005920519
     },
     {
       "channel": 5,
-      "maxAbsErr": 0.00007802248001098633,
-      "mae": 0.0000711043830960989,
-      "psnr": 82.75293211867503
+      "maxAbsErr": 0.00007474422454833984,
+      "mae": 0.000006918096914887428,
+      "psnr": 95.26822357470975
     },
     {
       "channel": 6,
-      "maxAbsErr": 0.07039952278137207,
-      "mae": 0.06285698059946299,
-      "psnr": 23.807964528693432
+      "maxAbsErr": 0.00024181604385375977,
+      "mae": 0.00010491814464330673,
+      "psnr": 77.81759619841183
     },
     {
       "channel": 7,
-      "maxAbsErr": 0.06190919876098633,
-      "mae": 0.02108270942699164,
-      "psnr": 32.02597345861368
+      "maxAbsErr": 0.00012195110321044922,
+      "mae": 0.00006163574289530516,
+      "psnr": 83.07582169389607
     },
     {
       "channel": 8,
@@ -592,57 +589,57 @@ TEST2_BC1_VS_RG32UINT {
   "grid": "16x16",
   "samples": 2304,
   "outputCount": 9,
-  "maxAbsErr": 0.7298660837113857,
-  "mae": 0.0894997954520578,
-  "psnr": 14.761246794279659,
+  "maxAbsErr": 0.00024330615997314453,
+  "mae": 0.00007292627479829307,
+  "psnr": 79.91778603580279,
   "channels": [
     {
       "channel": 0,
-      "maxAbsErr": 0.7298660837113857,
-      "mae": 0.23660079143883195,
-      "psnr": 9.377389548145882
+      "maxAbsErr": 0.0002422928810119629,
+      "mae": 0.00009716591739561409,
+      "psnr": 78.27669101613924
     },
     {
       "channel": 1,
-      "maxAbsErr": 0.612789198756218,
-      "mae": 0.21879172587068751,
-      "psnr": 10.238714879623503
+      "maxAbsErr": 0.00024330615997314453,
+      "mae": 0.00009647250408306718,
+      "psnr": 78.43663393442803
     },
     {
       "channel": 2,
-      "maxAbsErr": 0.656944066286087,
-      "mae": 0.22230699530337006,
-      "psnr": 10.744900981683303
+      "maxAbsErr": 0.00024324655532836914,
+      "mae": 0.0000906053464859724,
+      "psnr": 79.00475704987342
     },
     {
       "channel": 3,
-      "maxAbsErr": 0.06562379002571106,
-      "mae": 0.03908950253389776,
-      "psnr": 28.030785312358866
+      "maxAbsErr": 0.00024145841598510742,
+      "mae": 0.0000957702286541462,
+      "psnr": 78.74345421274968
     },
     {
       "channel": 4,
-      "maxAbsErr": 0.006760507822036743,
-      "mae": 0.004698349162936211,
-      "psnr": 46.480594205239356
+      "maxAbsErr": 0.00024330615997314453,
+      "mae": 0.0001028433907777071,
+      "psnr": 78.2880584288117
     },
     {
       "channel": 5,
-      "maxAbsErr": 0.00007802248001098633,
-      "mae": 0.0000711043830960989,
-      "psnr": 82.75293211867503
+      "maxAbsErr": 0.00007474422454833984,
+      "mae": 0.000006918096914887428,
+      "psnr": 95.26822357470975
     },
     {
       "channel": 6,
-      "maxAbsErr": 0.07039952278137207,
-      "mae": 0.06285697827115655,
-      "psnr": 23.80796481059544
+      "maxAbsErr": 0.00024181604385375977,
+      "mae": 0.00010492280125617981,
+      "psnr": 77.81704385515718
     },
     {
       "channel": 7,
-      "maxAbsErr": 0.06190916895866394,
-      "mae": 0.021082712104544044,
-      "psnr": 32.02597231107254
+      "maxAbsErr": 0.00012192130088806152,
+      "mae": 0.00006163818761706352,
+      "psnr": 83.07546236258284
     },
     {
       "channel": 8,
@@ -652,21 +649,16 @@ TEST2_BC1_VS_RG32UINT {
     }
   ]
 }
-TEST2_BC1_OVER_LIMIT_REASON {
-  "reason": "software SwiftShader BC1 hardware filtering vs CPU decode-then-bilinear; not a bit-identical path",
-  "limit": 0.00784313725490196,
-  "maxAbsErr": 0.7298661191016436
-}
 
- ✓ packages/webgpu/test/gpu.webgpu.test.ts (6 tests) 4578ms
-   ✓ real WebGPU execution > compiles WGSL, reads back GPU results, and matches CPU on a synthetic bundle  329ms
-   ✓ real WebGPU execution > uploads synthetic tail mips 2x2 and 1x1 on both paths  563ms
-   ✓ real WebGPU execution > uploads official 4096² / 2048² mip chains and reports reconstruction error  695ms
-   ✓ real WebGPU execution > uploads official test1 tail mips 2x2 and 1x1  930ms
-   ✓ real WebGPU execution > reports reconstruction error for test2 on both paths  885ms
+ ✓ packages/webgpu/test/gpu.webgpu.test.ts (6 tests) 5371ms
+   ✓ real WebGPU execution > compiles WGSL, reads back GPU results, and matches CPU on a synthetic bundle  446ms
+   ✓ real WebGPU execution > uploads synthetic tail mips 2x2 and 1x1 on both paths  643ms
+   ✓ real WebGPU execution > uploads official 4096² / 2048² mip chains and reports reconstruction error  1089ms
+   ✓ real WebGPU execution > uploads official test1 tail mips 2x2 and 1x1  890ms
+   ✓ real WebGPU execution > reports reconstruction error for test2 on both paths  1122ms
 
  Test Files  2 passed (2)
       Tests  9 passed (9)
-   Start at  10:44:18
-   Duration  40.81s (transform 117ms, setup 0ms, collect 672ms, tests 39.84s, environment 0ms, prepare 89ms)
+   Start at  11:07:47
+   Duration  49.08s (transform 156ms, setup 0ms, collect 738ms, tests 48.04s, environment 0ms, prepare 91ms)
 

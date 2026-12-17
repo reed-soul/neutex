@@ -1,9 +1,16 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { spawnSync } from "node:child_process";
-import { compareChannels, MAX_ABS_ERR_LIMIT } from "../src/metrics";
+import { compareChannels, MAX_ABS_ERR_LIMIT, type CompareReport } from "../src/metrics";
 import { runHarnessJob, startGpuHarness, type GpuHarness } from "./helpers/harness";
 
 const chromeVersion = spawnSync("google-chrome-stable", ["--version"], { encoding: "utf8" }).stdout.trim();
+
+function expectWithinLimit(report: CompareReport, label: string): void {
+  expect(report.maxAbsErr, label).toBeLessThanOrEqual(MAX_ABS_ERR_LIMIT);
+  for (const channel of report.channels) {
+    expect(channel.maxAbsErr, `${label} channel ${channel.channel}`).toBeLessThanOrEqual(MAX_ABS_ERR_LIMIT);
+  }
+}
 
 function logReport(label: string, report: unknown): void {
   // eslint-disable-next-line no-console
@@ -44,7 +51,7 @@ describe("real WebGPU execution", () => {
     expect(result.tslCompile.hasError).toBe(false);
     expect(result.uncapturedErrors).toEqual([]);
     expect(result.reserved).toEqual([]);
-    expect(result.compare.maxAbsErr).toBeLessThanOrEqual(MAX_ABS_ERR_LIMIT);
+    expectWithinLimit(result.compare, "synthetic rg32uint vs CPU");
     expect(result.tslHasInferOnce).toBe(true);
     expect(result.wgslHasDecodeGrid).toBe(true);
     expect(harness.pageErrors).toEqual([]);
@@ -56,12 +63,10 @@ describe("real WebGPU execution", () => {
       gridWidth: 8,
       gridHeight: 8,
     });
-    logReport("SYNTHETIC_BC1_VS_CPU", {
-      ...bc1.compare,
-      note: "SwiftShader hardware BC1 decode/filter is not bit-identical to the official CPU decoder; rg32uint is the accuracy path",
-    });
+    logReport("SYNTHETIC_BC1_VS_CPU", { filter: "bilinear", mipLevel: 0, grid: "8x8", ...bc1.compare });
     expect(bc1.uncapturedErrors).toEqual([]);
     expect(bc1.adapter.hasBc).toBe(true);
+    expectWithinLimit(bc1.compare, "synthetic BC1 vs CPU");
   });
 
   it("uploads NPOT mip chains including 2x2 and 1x1 without uncaptured errors", async () => {
@@ -96,7 +101,8 @@ describe("real WebGPU execution", () => {
       });
       expect(soft.uncapturedErrors, `rg32uint mip ${mipLevel}`).toEqual([]);
       expect(bc1.uncapturedErrors, `bc1 mip ${mipLevel}`).toEqual([]);
-      expect(soft.compare.maxAbsErr).toBeLessThanOrEqual(MAX_ABS_ERR_LIMIT);
+      expectWithinLimit(soft.compare, `rg32uint mip ${mipLevel}`);
+      expectWithinLimit(bc1.compare, `bc1 mip ${mipLevel}`);
     }
   });
 
@@ -123,15 +129,10 @@ describe("real WebGPU execution", () => {
     expect(soft.latentMips[2]).toMatchObject({ width: 2048, height: 2048, mipCount: 12 });
     expect(soft.uncapturedErrors).toEqual([]);
     expect(bc1.uncapturedErrors).toEqual([]);
-    expect(soft.compare.maxAbsErr).toBeLessThanOrEqual(MAX_ABS_ERR_LIMIT);
     expect(bc1.adapter.hasBc).toBe(true);
-    if (bc1.compare.maxAbsErr > MAX_ABS_ERR_LIMIT) {
-      logReport("TEST1_BC1_OVER_LIMIT_REASON", {
-        reason: "software SwiftShader BC1 hardware filtering vs CPU decode-then-bilinear; not a bit-identical path",
-        limit: MAX_ABS_ERR_LIMIT,
-        maxAbsErr: bc1.compare.maxAbsErr,
-      });
-    }
+    expectWithinLimit(soft.compare, "test1 rg32uint vs CPU");
+    expectWithinLimit(bc1.compare, "test1 BC1 vs CPU");
+    expectWithinLimit(cross, "test1 BC1 vs rg32uint");
   }, 300_000);
 
   it("uploads official test1 tail mips 2x2 and 1x1", async () => {
@@ -176,15 +177,10 @@ describe("real WebGPU execution", () => {
     logReport("TEST2_RG32UINT_VS_CPU", { filter: "bilinear", mipLevel: 0, grid: "16x16", ...soft.compare });
     logReport("TEST2_BC1_VS_CPU", { filter: "bilinear", mipLevel: 0, grid: "16x16", ...bc1.compare });
     logReport("TEST2_BC1_VS_RG32UINT", { filter: "bilinear", mipLevel: 0, grid: "16x16", ...cross });
-    expect(soft.compare.maxAbsErr).toBeLessThanOrEqual(MAX_ABS_ERR_LIMIT);
     expect(bc1.uncapturedErrors).toEqual([]);
     expect(soft.uncapturedErrors).toEqual([]);
-    if (bc1.compare.maxAbsErr > MAX_ABS_ERR_LIMIT) {
-      logReport("TEST2_BC1_OVER_LIMIT_REASON", {
-        reason: "software SwiftShader BC1 hardware filtering vs CPU decode-then-bilinear; not a bit-identical path",
-        limit: MAX_ABS_ERR_LIMIT,
-        maxAbsErr: bc1.compare.maxAbsErr,
-      });
-    }
+    expectWithinLimit(soft.compare, "test2 rg32uint vs CPU");
+    expectWithinLimit(bc1.compare, "test2 BC1 vs CPU");
+    expectWithinLimit(cross, "test2 BC1 vs rg32uint");
   }, 300_000);
 });

@@ -68,7 +68,7 @@ Playground 提供 `favicon.svg`，避免 console 404。验证 `device.lost` 与 
 - 主比对：显式 mip 级 + mip 内双线性。网格 16×16，mip 0。
 - 报告 test1 / test2 的 BC1 vs CPU、rg32uint vs CPU、BC1 vs rg32uint 的 MaxAbsErr、MAE、PSNR（分通道与整体）。
 - 同一模式下每通道 MaxAbsErr ≤ 2/255。超出必须说明原因。
-- 本 VM 为 **SwiftShader 软件适配器**。rg32uint vs CPU 远低于阈值（约 5e-7）。硬件 BC1 vs CPU 超过阈值（test1 ≈ 0.668，test2 ≈ 0.730），原因是 SwiftShader BC1 硬件过滤/解码与官方 CPU 路径不是 bit-identical。不以跳过测试的方式掩盖。
+- 本 VM 为 **SwiftShader 软件适配器**。rg32uint vs CPU 约 5e-7。BC1 网格读回必须与 CPU/`rg32uint` 使用同一套显式 mip + 纹素中心双线性：`neutexSampleBc1` 在 fragment 里 nearest 取 2×2 再 mix。Compute 里对 `bc1-rgba-unorm` 直接 `textureSampleLevel`（硬件双线性）曾得到 0.67/0.73 的假误差（playground 片元路径与软解几乎一致，说明不是「SwiftShader 解压本身不行」）。超限现在是硬断言。修复后 test1/test2 BC1 vs CPU / BC1 vs rg32uint 约 2.4e-4，均 ≤ 2/255。
 
 ## 6. Three.js 0.187 TSL 实现要点
 

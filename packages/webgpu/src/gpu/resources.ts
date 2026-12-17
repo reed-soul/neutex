@@ -167,8 +167,8 @@ export function uploadBundleResources(
   const weights = prepared.layers.map((layer) => weightTexture(device, layer));
   const biases = prepared.layers.map((layer) => biasTexture(device, layer));
   const sampler = device.createSampler({
-    magFilter: "linear",
-    minFilter: "linear",
+    magFilter: "nearest",
+    minFilter: "nearest",
     mipmapFilter: "nearest",
     addressModeU: "clamp-to-edge",
     addressModeV: "clamp-to-edge",

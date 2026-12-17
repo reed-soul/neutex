@@ -58,7 +58,32 @@ function tslInnerConsts(spec: NetworkGpuSpec): string {
   return lines.join("\n");
 }
 
-function sharedHelpers(includeSoftBc1: boolean, activation = -1): string {
+function bc1BilinearHelpers(): string {
+  return `
+fn neutexBc1Texel(tex: texture_2d<f32>, samp: sampler, x: i32, y: i32, mip: f32, width: i32, height: i32) -> vec3<f32> {
+  let px = clamp(x, 0, width - 1);
+  let py = clamp(y, 0, height - 1);
+  let uvTexel = (vec2f(f32(px), f32(py)) + vec2f(0.5)) / vec2f(f32(width), f32(height));
+  return textureSampleLevel(tex, samp, uvTexel, mip).xyz;
+}
+
+fn neutexSampleBc1(tex: texture_2d<f32>, samp: sampler, uvCoord: vec2<f32>, mipLevel: f32, dimX: u32, dimY: u32, mipCount: u32) -> vec3<f32> {
+  let layer = u32(clamp(mipLevel, 0.0, f32(mipCount - 1u)));
+  let width = max(1, i32(dimX >> layer));
+  let height = max(1, i32(dimY >> layer));
+  let coord = uvCoord * vec2f(f32(width), f32(height)) - vec2f(0.5);
+  let i0 = vec2i(floor(coord));
+  let t = fract(coord);
+  let s00 = neutexBc1Texel(tex, samp, i0.x, i0.y, f32(layer), width, height);
+  let s10 = neutexBc1Texel(tex, samp, i0.x + 1, i0.y, f32(layer), width, height);
+  let s01 = neutexBc1Texel(tex, samp, i0.x, i0.y + 1, f32(layer), width, height);
+  let s11 = neutexBc1Texel(tex, samp, i0.x + 1, i0.y + 1, f32(layer), width, height);
+  return mix(mix(s00, s10, t.x), mix(s01, s11, t.x), t.y);
+}
+`;
+}
+
+function sharedHelpers(includeSoftBc1: boolean, activation = -1, includeBc1Bilinear = false): string {
   const activateFn =
     activation >= 0
       ? `fn neutexActivate(x: f32) -> f32 {
@@ -85,7 +110,7 @@ fn neutexPackMat(values: array<f32, 12>) -> mat3x4<f32> {
 }
 `;
   if (!includeSoftBc1) {
-    return activate;
+    return includeBc1Bilinear ? `${activate}${bc1BilinearHelpers()}` : activate;
   }
   return `${activate}
 fn neutexExpand5(v: u32) -> u32 { return (v << 3u) | (v >> 2u); }
@@ -150,7 +175,7 @@ fn neutexSampleSoft(tex: texture_2d_array<u32>, uvCoord: vec2<f32>, mipLevel: f3
   let s11 = neutexSoftTexel(tex, i0.x + 1, i0.y + 1, layer, width, height);
   return mix(mix(s00, s10, t.x), mix(s01, s11, t.x), t.y);
 }
-`;
+${includeBc1Bilinear ? bc1BilinearHelpers() : ""}`;
 }
 
 function mlpInline(declareVars = true): string {
@@ -304,15 +329,19 @@ ${sharedHelpers(true, spec.activation)}
 `;
 }
 
+function bc1SampleBody(): string {
+  return `
+  let s0 = neutexSampleBc1(latent0, latentSampler, uvCoord, mipLevel, LATENT0_WIDTH, LATENT0_HEIGHT, LATENT0_MIPS);
+  let s1 = neutexSampleBc1(latent1, latentSampler, uvCoord, mipLevel, LATENT1_WIDTH, LATENT1_HEIGHT, LATENT1_MIPS);
+  let s2 = neutexSampleBc1(latent2, latentSampler, uvCoord, mipLevel, LATENT2_WIDTH, LATENT2_HEIGHT, LATENT2_MIPS);
+  let s3 = neutexSampleBc1(latent3, latentSampler, uvCoord, mipLevel, LATENT3_WIDTH, LATENT3_HEIGHT, LATENT3_MIPS);
+`;
+}
+
 export function generateComputeWgsl(spec: NetworkGpuSpec): string {
   const sampleBody =
     spec.path === "bc1"
-      ? `
-  let s0 = textureSampleLevel(latent0, latentSampler, uvCoord, mipLevel).xyz;
-  let s1 = textureSampleLevel(latent1, latentSampler, uvCoord, mipLevel).xyz;
-  let s2 = textureSampleLevel(latent2, latentSampler, uvCoord, mipLevel).xyz;
-  let s3 = textureSampleLevel(latent3, latentSampler, uvCoord, mipLevel).xyz;
-`
+      ? bc1SampleBody()
       : `
   let s0 = neutexSampleSoft(latent0, uvCoord, mipLevel, LATENT0_WIDTH, LATENT0_HEIGHT, LATENT0_MIPS);
   let s1 = neutexSampleSoft(latent1, uvCoord, mipLevel, LATENT1_WIDTH, LATENT1_HEIGHT, LATENT1_MIPS);
@@ -336,8 +365,50 @@ export function generateComputeWgsl(spec: NetworkGpuSpec): string {
 @group(0) @binding(3) var latent3: texture_2d_array<u32>;
 `;
 
+  const fragmentGrid =
+    spec.path === "bc1"
+      ? `
+struct NeutexFsOut {
+  @location(0) c0: vec4f,
+  @location(1) c1: vec4f,
+  @location(2) c2: vec4f,
+};
+
+@vertex
+fn neutexDecodeGridVs(@builtin(vertex_index) vi: u32) -> @builtin(position) vec4f {
+  var pos = array<vec2f, 3>(vec2f(-1.0, -1.0), vec2f(3.0, -1.0), vec2f(-1.0, 3.0));
+  return vec4f(pos[vi], 0.0, 1.0);
+}
+
+@fragment
+fn neutexDecodeGridFs(@builtin(position) pos: vec4f) -> NeutexFsOut {
+  let gid = vec2u(u32(pos.x), u32(pos.y));
+  var fsOut: NeutexFsOut;
+  fsOut.c0 = vec4f(0.0);
+  fsOut.c1 = vec4f(0.0);
+  fsOut.c2 = vec4f(0.0);
+  if (gid.x >= job.gridX || gid.y >= job.gridY) {
+    return fsOut;
+  }
+  let uvCoord = (vec2f(f32(gid.x), f32(gid.y)) + vec2f(0.5)) / vec2f(f32(job.gridX), f32(job.gridY));
+  let mipLevel = job.mipLevel;
+${bc1SampleBody()}
+  var inputValues: array<f32, 12>;
+  inputValues[0] = s0.x; inputValues[1] = s0.y; inputValues[2] = s0.z;
+  inputValues[3] = s1.x; inputValues[4] = s1.y; inputValues[5] = s1.z;
+  inputValues[6] = s2.x; inputValues[7] = s2.y; inputValues[8] = s2.z;
+  inputValues[9] = s3.x; inputValues[10] = s3.y; inputValues[11] = s3.z;
+${mlpInline()}
+  fsOut.c0 = vec4f(outputValues[0], outputValues[1], outputValues[2], outputValues[3]);
+  fsOut.c1 = vec4f(outputValues[4], outputValues[5], outputValues[6], outputValues[7]);
+  fsOut.c2 = vec4f(outputValues[8], outputValues[9], outputValues[10], outputValues[11]);
+  return fsOut;
+}
+`
+      : "";
+
   return `${header(spec)}
-${sharedHelpers(spec.path === "rg32uint")}
+${sharedHelpers(spec.path === "rg32uint", -1, spec.path === "bc1")}
 
 ${latentBindings}
 @group(0) @binding(5) var weight0Tex: texture_2d<f32>;
@@ -375,7 +446,7 @@ ${mlpInline()}
     outBuf[base + c] = outputValues[c];
   }
 }
-`;
+${fragmentGrid}`;
 }
 
 export function generateDecodeWgsl(spec: NetworkGpuSpec, kind: "tsl" | "compute" = "tsl"): string {

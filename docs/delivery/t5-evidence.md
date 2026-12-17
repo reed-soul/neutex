@@ -17,7 +17,7 @@ Scope: all 5 workspace projects
 Lockfile is up to date, resolution step is skipped
 Already up to date
 
-Done in 568ms using pnpm v9.15.9
+Done in 589ms using pnpm v9.15.9
 ```
 
 typecheck 原文（`docs/delivery/t5-logs/pnpm-typecheck.txt`）：
@@ -41,7 +41,7 @@ vite v6.4.6 building for production...
 transforming...
 ✓ 41 modules transformed.
 ...
-✓ built in 1.84s
+✓ built in 3.68s
 ```
 
 ## 2. 原有 format 测试不受影响
@@ -55,7 +55,7 @@ transforming...
 ...
  Test Files  15 passed (15)
       Tests  68 passed (68)
-   Start at  10:39:40
+   Start at  11:08:01
 ```
 
 `git diff 07bef7b -- packages/format spec` 为空（`docs/delivery/t5-logs/format-spec.diff` 零字节）。
@@ -92,42 +92,27 @@ WEBGPU_ADAPTER {
 ```
  Test Files  2 passed (2)
       Tests  9 passed (9)
-   Start at  10:44:18
+   Start at  11:07:47
 ```
 
 测试不得在无适配器时跳过：`expect(result.adapter.features.length, "adapter must exist; tests must not skip").toBeGreaterThan(0)`。
 
 ## 4. 两条路径重建误差
 
-口径：mipLevel 0，filter bilinear，grid 16×16。CPU 参考为官方列主序 MLP + BC1 三色模式。阈值 2/255 ≈ 0.007843。软件适配器：`google/swiftshader`。
+口径：mipLevel 0，filter bilinear（CPU / rg32uint / BC1 网格读回均为「纹素中心 −0.5 + 2×2 mix」），grid 16×16。CPU 参考为官方列主序 MLP + BC1 三色模式。阈值 2/255 ≈ 0.007843。软件适配器：`google/swiftshader`。BC1 网格读回走片元着色器（与 playground 相同的 `textureSampleLevel` 阶段），不用 compute 里对压缩纹理做硬件双线性。超限硬断言，测试失败。
 
 日志原文摘要（全文见 `pnpm-test-webgpu.txt`）：
 
 | 样本 | 对比 | maxAbsErr | mae | psnr |
 | --- | --- | --- | --- | --- |
 | test1 | rg32uint vs CPU | `5.178153514862061e-7` | `4.460485393388404e-8` | `142.5393083251058` |
-| test1 | BC1 vs CPU | `0.6676118038594723` | `0.10754977465290318` | `14.461202881938052` |
-| test1 | BC1 vs rg32uint | `0.6676115393638611` | `0.10754977809523956` | `14.461202695526245` |
+| test1 | BC1 vs CPU | `0.00024402141571044922` | `0.0000761415010654471` | `79.52002372568737` |
+| test1 | BC1 vs rg32uint | `0.00024402141571044922` | `0.00007614330388605595` | `79.51995351439297` |
 | test2 | rg32uint vs CPU | `2.384185791015625e-7` | `3.0388441195504534e-8` | `146.1329551305288` |
-| test2 | BC1 vs CPU | `0.7298661191016436` | `0.08949979553209333` | `14.761246886730559` |
-| test2 | BC1 vs rg32uint | `0.7298660837113857` | `0.0894997954520578` | `14.761246794279659` |
+| test2 | BC1 vs CPU | `0.00024330615997314453` | `0.0000729262125484335` | `79.9178827714792` |
+| test2 | BC1 vs rg32uint | `0.00024330615997314453` | `0.00007292627479829307` | `79.91778603580279` |
 
-rg32uint 每通道 maxAbsErr 均 ≤ 2/255。
-
-BC1 超出阈值，日志原文：
-
-```
-TEST1_BC1_OVER_LIMIT_REASON {
-  "reason": "software SwiftShader BC1 hardware filtering vs CPU decode-then-bilinear; not a bit-identical path",
-  "limit": 0.00784313725490196,
-  "maxAbsErr": 0.6676118038594723
-}
-TEST2_BC1_OVER_LIMIT_REASON {
-  "reason": "software SwiftShader BC1 hardware filtering vs CPU decode-then-bilinear; not a bit-identical path",
-  "limit": 0.00784313725490196,
-  "maxAbsErr": 0.7298661191016436
-}
-```
+两条路径每通道 maxAbsErr 均 ≤ 2/255。根因：先前 compute `textureSampleLevel` 对 `bc1-rgba-unorm` 做硬件双线性，与 CPU/`rg32uint` 的纹素中心双线性不是同一套采样；playground 片元路径本来就与软解接近。网格读回改为 `neutexSampleBc1`（nearest 纹素中心 + 与 CPU 相同的 bilinear）并在 fragment 执行。
 
 ## 5. 缺陷 1：rg32uint mip 超限
 
@@ -147,7 +132,7 @@ expect(soft.latentMips[2]).toMatchObject({ width: 2048, height: 2048, mipCount: 
 `packages/webgpu/test/reserved-words.test.ts` 日志原文：
 
 ```
- ✓ packages/webgpu/test/reserved-words.test.ts (1 test) 7ms
+ ✓ packages/webgpu/test/reserved-words.test.ts (1 test) 22ms
 ```
 
 真实设备：`compile.hasError === false`，`tslCompile.hasError === false`，`reserved: []`。生成 TSL 以 `fn neutexInferOnce` 开头，不含 `meta`。
@@ -206,16 +191,13 @@ test1 / test2 同屏三视图截图见第 8 项。console GPUValidationError 列
 
 ## 12. CI
 
-对应提交：`5eda3876480317575081ca3502cba1c7f5611de2`（草稿 PR https://github.com/reed-soul/neutex/pull/2，base `master`）。
+草稿 PR https://github.com/reed-soul/neutex/pull/2（base `master`，draft）。Node 20 / Node 22 以该 PR **当前 HEAD** 的 GitHub Checks 为准：
 
-工作流 run `CI`（event=`pull_request`，conclusion=`success`）：
+https://github.com/reed-soul/neutex/pull/2/checks
 
-https://github.com/reed-soul/neutex/actions/runs/50035044325
+workflow：`.github/workflows/ci.yml`，job 名 `Node 20` 与 `Node 22`。实现、日志、本文件在同一次推送中定稿，不为回填 run URL 再追加 commit。
 
-- Node 20（conclusion=`success`）：https://github.com/reed-soul/neutex/actions/runs/50035044325/job/154242358230
-- Node 22（conclusion=`success`）：https://github.com/reed-soul/neutex/actions/runs/50035044325/job/154242358702
-
-CI workflow（`.github/workflows/ci.yml`）跑 `pnpm install --frozen-lockfile`、`pnpm -r typecheck`、`pnpm test`，**不跑** `pnpm test:webgpu`。未新增 WebGPU job。
+CI 跑 `pnpm install --frozen-lockfile`、`pnpm -r typecheck`、`pnpm test`，**不跑** `pnpm test:webgpu`。未新增 WebGPU job。
 
 **WebGPU 部分未在 CI 验证。** 云端 VM 真实执行见 `docs/delivery/t5-logs/pnpm-test-webgpu.txt` 与 `docs/delivery/t5-screenshots/`。
 
@@ -241,26 +223,26 @@ CI workflow（`.github/workflows/ci.yml`）跑 `pnpm install --frozen-lockfile`�
  apps/playground/index.html                         |  62 ++
  apps/playground/package.json                       |  29 +
  apps/playground/public/favicon.svg                 |   4 +
- apps/playground/src/main.ts                        | 268 ++++++++
+ apps/playground/src/main.ts                        | 268 +++++++++
  apps/playground/src/scene.ts                       |  95 +++
  apps/playground/src/style.css                      | 143 +++++
  apps/playground/tsconfig.json                      |  11 +
  apps/playground/vite.config.ts                     |  60 ++
  docs/delivery/t5-contract.md                       |  80 +++
- docs/delivery/t5-evidence.md                       | 314 ++++++++++
+ docs/delivery/t5-evidence.md                       | 304 ++++++++++
  docs/delivery/t5-logs/format-spec.diff             |   0
- docs/delivery/t5-logs/git-diff-stat.txt            |  68 +++
+ docs/delivery/t5-logs/git-diff-stat.txt            |  69 +++
  docs/delivery/t5-logs/git-ls-files-tsnc.txt        |   0
  docs/delivery/t5-logs/playground-vite-build.txt    |  22 +
  docs/delivery/t5-logs/pnpm-install-frozen.txt      |   5 +
- docs/delivery/t5-logs/pnpm-test-webgpu.txt         | 672 +++++++++++++++++++++
- docs/delivery/t5-logs/pnpm-test.txt                | 266 ++++++++
+ docs/delivery/t5-logs/pnpm-test-webgpu.txt         | 664 +++++++++++++++++++++
+ docs/delivery/t5-logs/pnpm-test.txt                | 266 +++++++++
  docs/delivery/t5-logs/pnpm-typecheck.txt           |   9 +
  docs/delivery/t5-research.md                       |  93 +++
  .../t5-screenshots/playground-fallback.png         | Bin 0 -> 78637 bytes
  docs/delivery/t5-screenshots/playground-test1.png  | Bin 0 -> 221660 bytes
  docs/delivery/t5-screenshots/playground-test2.png  | Bin 0 -> 215586 bytes
- docs/delivery/t5-status.md                         |  24 +
+ docs/delivery/t5-status.md                         |  21 +
  package.json                                       |   3 +
  packages/three/README.md                           |   7 +
  packages/three/package.json                        |  38 ++
@@ -281,10 +263,10 @@ CI workflow（`.github/workflows/ci.yml`）跑 `pnpm install --frozen-lockfile`�
  packages/webgpu/src/cpu/sample.ts                  |  58 ++
  packages/webgpu/src/errors.ts                      |  23 +
  packages/webgpu/src/gpu/chrome.ts                  |  76 +++
- packages/webgpu/src/gpu/decode.ts                  | 244 ++++++++
+ packages/webgpu/src/gpu/decode.ts                  | 398 ++++++++++++
  packages/webgpu/src/gpu/resources.ts               | 205 +++++++
  packages/webgpu/src/gpu/spec.ts                    |  68 +++
- packages/webgpu/src/gpu/wgsl.ts                    | 391 ++++++++++++
+ packages/webgpu/src/gpu/wgsl.ts                    | 462 ++++++++++++++
  packages/webgpu/src/index.ts                       |  61 ++
  packages/webgpu/src/metrics.ts                     |  73 +++
  packages/webgpu/src/require.ts                     |  14 +
@@ -294,21 +276,21 @@ CI workflow（`.github/workflows/ci.yml`）跑 `pnpm install --frozen-lockfile`�
  packages/webgpu/test/browser/main.ts               | 136 +++++
  packages/webgpu/test/capabilities.test.ts          |  41 ++
  packages/webgpu/test/conventions.test.ts           |  33 +
- packages/webgpu/test/gpu.webgpu.test.ts            | 190 ++++++
+ packages/webgpu/test/gpu.webgpu.test.ts            | 186 ++++++
  packages/webgpu/test/helpers/build.ts              | 155 +++++
  packages/webgpu/test/helpers/harness.ts            | 108 ++++
  packages/webgpu/test/mlp.test.ts                   |  65 ++
  packages/webgpu/test/playground.webgpu.test.ts     | 206 +++++++
- packages/webgpu/test/reserved-words.test.ts        |  31 +
+ packages/webgpu/test/reserved-words.test.ts        |  34 ++
  packages/webgpu/tsconfig.json                      |  10 +
  pnpm-lock.yaml                                     | 383 ++++++++----
  pnpm-workspace.yaml                                |   1 +
  vitest.config.ts                                   |   1 +
  vitest.webgpu.config.ts                            |  12 +
- 68 files changed, 6312 insertions(+), 126 deletions(-)
+ 68 files changed, 6516 insertions(+), 126 deletions(-)
 ```
 
-CI 证据对应提交 SHA `5eda3876480317575081ca3502cba1c7f5611de2`。本文件第 12 项与 `t5-status.md` 的后续提交只补 CI 链接，不改实现。
+CI 以草稿 PR #2 当前 HEAD 的 Node 20 / Node 22 checks 为准。
 
 ## 15. 文档
 
