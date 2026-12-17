@@ -1,22 +1,22 @@
 # T-4 status
 
-- Repository: https://github.com/reed-soul/neutex
+- Repository: https://github.com/reed-soul/neutex (public)
 - Branch: `cursor/neutex-format-skeleton-3a77`
-- Pull request: **draft, not merged** (URL filled after `ManagePullRequest`)
-- HEAD: *(filled after push)*
+- Pull request: https://github.com/reed-soul/neutex/pull/1 (**draft, not merged**)
+- HEAD: the tip of `cursor/neutex-format-skeleton-3a77` on the draft PR (do not treat a SHA in this file as frozen)
 - npm publish: not done (out of scope)
 - Merge: not done (out of scope)
 
 ## CI
 
-Workflow file: `.github/workflows/ci.yml`
+Workflow: `.github/workflows/ci.yml`
 
-Required checks:
+Required checks on the draft PR:
 
-1. Node 20: install with frozen lockfile, recursive typecheck, sample download + sha256, `pnpm test`
+1. Node 20: `pnpm install --frozen-lockfile` → `pnpm -r typecheck` → cached official sample download + sha256 → `pnpm test`
 2. Node 22: same
 
-Do not treat a single Actions run URL as part of this document. After the draft PR is open, the conclusion is: checks pending, then green or failing as reported on the pull request.
+Do not treat a single Actions run URL as part of this document. After this status file is committed, the draft PR checks are the source of truth for green/red.
 
 ## Scope shipped in this draft
 
