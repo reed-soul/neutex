@@ -206,9 +206,16 @@ test1 / test2 同屏三视图截图见第 8 项。console GPUValidationError 列
 
 ## 12. CI
 
-草稿 PR 打开后填写 Node 20 / Node 22 的 run 链接与对应提交 SHA。
+对应提交：`5eda3876480317575081ca3502cba1c7f5611de2`（草稿 PR https://github.com/reed-soul/neutex/pull/2，base `master`）。
 
-CI workflow（`.github/workflows/ci.yml`）跑 `pnpm install --frozen-lockfile`、`pnpm -r typecheck`、`pnpm test`，**不跑** `pnpm test:webgpu`。
+工作流 run `CI`（event=`pull_request`，conclusion=`success`）：
+
+https://github.com/reed-soul/neutex/actions/runs/50035044325
+
+- Node 20（conclusion=`success`）：https://github.com/reed-soul/neutex/actions/runs/50035044325/job/154242358230
+- Node 22（conclusion=`success`）：https://github.com/reed-soul/neutex/actions/runs/50035044325/job/154242358702
+
+CI workflow（`.github/workflows/ci.yml`）跑 `pnpm install --frozen-lockfile`、`pnpm -r typecheck`、`pnpm test`，**不跑** `pnpm test:webgpu`。未新增 WebGPU job。
 
 **WebGPU 部分未在 CI 验证。** 云端 VM 真实执行见 `docs/delivery/t5-logs/pnpm-test-webgpu.txt` 与 `docs/delivery/t5-screenshots/`。
 
@@ -301,7 +308,7 @@ CI workflow（`.github/workflows/ci.yml`）跑 `pnpm install --frozen-lockfile`�
  68 files changed, 6312 insertions(+), 126 deletions(-)
 ```
 
-CI 证据写明对应提交 SHA。
+CI 证据对应提交 SHA `5eda3876480317575081ca3502cba1c7f5611de2`。本文件第 12 项与 `t5-status.md` 的后续提交只补 CI 链接，不改实现。
 
 ## 15. 文档
 

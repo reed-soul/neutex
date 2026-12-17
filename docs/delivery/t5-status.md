@@ -1,8 +1,8 @@
 # T-5 状态
 
-**完成（实现与云端 VM 证据齐） / CI 待草稿 PR 上 Node 20 与 Node 22 跑完。**
+**完成。** 草稿 PR #2 以 `master` 为 base；Node 20 与 Node 22 CI 在 `5eda387` 上绿灯。不合并、不发 npm、不部署演示页。
 
-因 PR #1 已 squash 合入 master（`07bef7be3ad7c673286469b7b52a93b6fe2445e9`），本 PR 改以 `master` 为 base。不合并、不发 npm、不部署演示页。
+因 PR #1 已 squash 合入 master（`07bef7be3ad7c673286469b7b52a93b6fe2445e9`），本 PR 改以 `master` 为 base。
 
 ## 完成
 
@@ -12,10 +12,7 @@
 - 文档：`docs/delivery/t5-contract.md`（契约原文）、`t5-research.md`、`t5-evidence.md`、`t5-status.md`。
 - 云端 VM 上 Chrome 157 + SwiftShader Vulkan 探针与 `pnpm test:webgpu` 已通过。
 - `packages/format/**` 与 `spec/**` 未改；`exports.test.ts` 通过。
-
-## 进行中
-
-- 草稿 PR 的 GitHub Actions（Node 20 / Node 22）。CI **不跑** WebGPU；WebGPU 部分未在 CI 验证，证据见本 VM 日志与截图。
+- 草稿 PR https://github.com/reed-soul/neutex/pull/2：Node 20 / Node 22 CI 成功（run [50035044325](https://github.com/reed-soul/neutex/actions/runs/50035044325)）。CI **不跑** WebGPU；WebGPU 部分未在 CI 验证，证据见本 VM 日志与截图。
 
 ## 已知限制（写入证据，不是静默跳过）
 
