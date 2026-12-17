@@ -21,7 +21,7 @@
     "mimeType": {
       "type": "string",
       "minLength": 1,
-      "description": "Optional MIME type. Use application/octet-stream."
+      "description": "Required when bufferView is used. Use application/octet-stream."
     },
     "outputChannelCount": {
       "type": "integer",
@@ -45,11 +45,15 @@
       }
     },
     {
-      "required": ["bufferView"],
+      "required": ["bufferView", "mimeType"],
       "properties": {
         "bufferView": {
           "type": "integer",
           "minimum": 0
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 1
         },
         "uri": false
       }

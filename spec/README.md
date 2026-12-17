@@ -36,7 +36,7 @@ A bundle is **either** an external URI **or** a `bufferView` index, never both.
 | `uri` | string | one of `uri` / `bufferView` | Relative URI to a `.tsnc` v2 file |
 | `bufferView` | integer ≥ 0 | one of `uri` / `bufferView` | Index into `bufferViews` |
 | `name` | string | no | |
-| `mimeType` | string | no | Use `application/octet-stream`. Do not invent a vendor MIME type. |
+| `mimeType` | string | required when `bufferView` | Required with `bufferView`. Use `application/octet-stream`. Do not invent a vendor MIME type. |
 | `outputChannelCount` | integer ≥ 1 | no | Optional metadata for semantic checks when the binary is not loaded |
 
 The payload **must** be an official `.tsnc` v2 object as defined in [`container-byte-layout.md`](container-byte-layout.md).

@@ -1,55 +1,73 @@
-# T-4 delivery contract
+# T-4 最终契约：neutex 仓库骨架、格式解析与扩展规范
 
-This document is the implementation contract for the first Neutex pull request: repository skeleton, `@neutex/format`, and the `NEUTEX_texture_neural` draft.
+- 版本：调研后修正版，2026-12-17 17:10（UTC+8）
+- 状态：草稿 PR 实现与自查中。本文件由工程闭环整理，不是独立评审。
 
-## Task and output
+## TASK
+在 GitHub 公开仓库 `reed-soul/neutex` 交付 pnpm monorepo 骨架、CI、`@neutex/format`（纯 TypeScript 零拷贝解析并校验官方 Intel TSNC `.tsnc` v2 文件）以及 glTF 扩展 `NEUTEX_texture_neural` 的规范草案，以草稿 PR 交付，不合并。
 
-Deliver a **draft pull request** against the default branch of the public GitHub repository `reed-soul/neutex`. Do not merge the pull request. Do not publish npm packages. Do not send outbound announcement messages.
+## OUTPUT
+1. GitHub 公开仓库 `reed-soul/neutex`：MIT LICENSE、README、.gitignore、NOTICE。
+2. 一个草稿 PR（目标分支默认分支，不合并），内容：
+   - 根配置：`package.json`（`packageManager` 固定 pnpm 版本、`engines.node >=20.12`）、`pnpm-workspace.yaml`（`packages/*`）、`pnpm-lock.yaml`、`tsconfig.base.json`、`vitest.config.ts`、`.npmrc`（保持不提升依赖）。
+   - `.github/workflows/ci.yml`。
+   - `packages/format`（`@neutex/format`），含 `test/`。
+   - `spec/`：`README.md`（规范正文）、`container-byte-layout.md`（字节表）、`fallback.md`（降级规范）、`schema/glTF.NEUTEX_texture_neural.schema.json`、`schema/bundle.NEUTEX_texture_neural.schema.json`、`schema/material.NEUTEX_texture_neural.schema.json`（draft 2020-12）、`examples/` 合法与非法样例。
+   - `docs/delivery/contract.md`、`research.md`、`evidence.md`、`status.md`。
 
-The pull request must contain:
+## TOOLS
+- 实现：Grok Build 云端 agent（唯一写入者）。
+- 官方事实来源：intel/tsnc commit `36d994ae983f498a7c32dc63e65a80ea7866103b`（`file_format.md`、`tsnc_texture.h`、`tsnc_file_format.h`、`tsnc_texture_bundle.h`、`tsnc_texture_bundle.cpp`、`tsnc_test_shared.cpp`）。
+- 官方样例下载地址（固定 commit，使用 `media.githubusercontent.com`）：
+  - `test1.tsnc`（27,963,545 B，sha256 `af182671ec5dde2d54191a4ae42a8e6038ba5f5025989b209725ea645289a0fc`）
+  - `test2.tsnc`（27,965,817 B，sha256 `8cf1732b23e9d5177db2e410aa1a9d79485ef417858e433c4abd2cfa88eca3fd`）
+- 验证工具：pnpm、tsc、vitest、ajv（`Ajv2020`）。
 
-1. Root open-source files: `LICENSE` (MIT, copyright `reed-soul`, 2026), `NOTICE` (independent project; not Intel; TSNC named only for compatibility; reproduced Intel MIT notice `Copyright (C) 2026 Intel Corporation`), `README.md`, `.gitignore`.
-2. pnpm workspace skeleton: root `package.json` (pinned `packageManager`, `engines.node >=20.12`, `typecheck` = `pnpm -r typecheck`, `test` = `vitest run`; **do not** use root `tsc -b --noEmit`), `pnpm-workspace.yaml` (`packages/*`), committed `pnpm-lock.yaml`, `tsconfig.base.json`, `vitest.config.ts`, `.npmrc` that keeps dependencies un-hoisted.
-3. `.github/workflows/ci.yml`: Node 20 and 22, `pnpm install --frozen-lockfile`, `pnpm -r typecheck`, download and sha256-verify official samples with cache, `pnpm test`.
-4. `packages/format` (`@neutex/format`): TypeScript sources, types, `test/`, `typecheck: tsc --noEmit`, zero runtime dependencies, browser and Node.
-5. `spec/`: extension prose, container byte table, fallback rules, JSON Schema draft 2020-12, legal and illegal examples.
-6. `docs/delivery/{contract,research,evidence,status}.md`. `status.md` and `evidence.md` must not hard-code perishable GitHub Actions run URLs.
+## BOUNDARY
+1. 命名：仓库名、包名、扩展名、类型名、MIME 一律中性，不用 `tsnc`/`intel` 作为仓库名、包名或扩展名。文件格式本身的 magic `TSNC` 是格式事实，解析时常量可以使用。
+2. glTF 扩展名定为 `NEUTEX_texture_neural`。不用 `EXT_texture_neural`。
+3. 只用纯 TypeScript 解析官方 `.tsnc` v2；不要 C++ bridge，不要 native 构建脚本。不支持旧会话自定的 `.tsncb`。
+4. 只接受 version == 2；v1/v3 报 `UNSUPPORTED_VERSION`。
+5. 零拷贝限定为：返回的 `Uint8Array` 视图与输入共享内存并保留宿主 `byteOffset`。不导出类型化权重视图，只提供拷贝解码的 `decodeWeights()`/`decodeBiases()`。
+6. 不实现 `@neutex/webgpu`、`@neutex/three`、`playground`、`@neutex/cli`。不做 GPU 侧重排、256B 行填充、Zstd、CRC32。
+7. 官方样例 `.tsnc` 不提交进仓库；测试与 CI 按固定 commit 下载并校验 sha256。
+8. 不引入 RTXNTC 代码，不引入 GameTechDev 示例仓库的 models/geometry 素材。
+9. 不合并 PR，不发布 npm，不对外宣传，不发消息。
+10. 不把易过期的具体 CI run URL 写进交付文档。
 
-## Boundaries
+## 校验规则（@neutex/format）
+与官方一致：magic 为 `TSNC`；`n_latents <= 4`（允许 0）；`1 <= n_layers <= 3`；`activation ∈ {0,1,2}`；latent 宽高在 `(0, 16384]`；`1 <= n_mips <= 15` 且不超过该分辨率最大 mip 级数；latent `format ∈ {0,1}`。
+比官方 Release 读端更严：version 必须等于 2；`valuesType ∈ {0,1}`；所有 chunk 不越界、不重叠；规范布局（`network_offset == 25 + 8*n_latents`，latent 按序紧接 network，最后 chunk 结束位置 == 文件大小），默认 `strict: true` 报错，`strict: false` 只记 warning。hash 原样读为 bigint，不校验。
 
-- Neutral names for the repository, packages, glTF extension, TypeScript types, and MIME type. Do not use `tsnc` or `intel` as a repository, package, or extension name. File-format magic `TSNC` and parser constants that describe the on-disk format are allowed.
-- Do not use the historical Intel-shaped glTF extension identifier, the version-1 companion container suffix, or a vendor MIME subtype built from the Intel format name.
-- Pure TypeScript parser for official `.tsnc` v2. No C++ bridge, no native build, no version-1 companion container. Only `version === 2`.
-- Zero-copy `Uint8Array` views must share the input `ArrayBuffer` and preserve host `byteOffset`. Do not export typed views over odd FP16 offsets. Provide copy `decodeWeights()` / `decodeBiases()` in disk column-major order.
-- Out of scope: `@neutex/webgpu`, `@neutex/three`, playground, `@neutex/cli`, GPU swizzle, 256-byte row padding, Zstd, CRC32.
-- Official sample binaries are not committed. Tests and CI download from `intel/tsnc` commit `36d994ae983f498a7c32dc63e65a80ea7866103b` via `media.githubusercontent.com` (not `raw.githubusercontent.com`, which returns Git LFS pointers) and verify sha256.
-- Do not import NVIDIA RTXNTC code or GameTechDev sample art.
+## 稳定导出接口（@neutex/format，供 T-5/T-6）
+- 常量与枚举（`as const` 对象 + 联合类型，不用 `const enum`）：`TSNC_MAGIC_BYTES`、`TSNC_FORMAT_VERSION_V2`、`TsncValueType`、`TsncActivation`、`TsncLatentFormat`。
+- `NeutexFormatError`（带 `code`、可选 `offset`）与 `NeutexFormatErrorCode`。
+- `parseTsnc`、`validateTsnc`、`isTsnc`、`TsncParseOptions { strict?: boolean }`。
+- `TsncBundle`：`bytes`/`buffer`/`byteOffset`/`byteLength`、`version`、`hash(bigint)`、`networkOffset`、`latentOffsets`、`network`、`latents`、`outputChannelCount`、`outputTextureCount (number | null)`、`warnings`。
+- `TsncNetwork`：`layerCount`、`valueType`、`bytesPerValue`、`activation`、`inputCount`、`outputCount`、`layers`、`bytes`。
+- `TsncLayer`：`index`、`inputCount`、`outputCount`、`weightCount`、`biasCount`、`weightOffset`、`biasOffset`、`weightBytes`、`biasBytes`、`weightLayout: 'column-major'`、`weightColumnStride`、`decodeWeights()`、`decodeBiases()`。
+- `TsncLatent`：`index`、`offset`、`width`、`height`、`mipCount`、`shiftX`、`shiftY`、`format`、`sampler`、`dataOffset`、`data`、`mips`。
+- `TsncMip`：`level`、`width`、`height`、`blocksX`、`blocksY`、`rowPitch`、`byteLength`、`offset`、`data`。
+- `computeBC1MipMetrics`。
+- glTF 扩展类型与语义校验函数 `validateNeutexTextureNeuralExtension`。
+- 同步 API、零运行时依赖、浏览器与 Node 通用。
 
-## Official `.tsnc` v2 layout
+## glTF 扩展规范要求
+- 挂载：根扩展 `glTF.extensions.NEUTEX_texture_neural.bundles[]`；材质扩展 `material.extensions.NEUTEX_texture_neural`。
+- bundle：`uri` 与 `bufferView` 恰好二选一（`oneOf`）；使用 `bufferView` 时 `mimeType` 必填。
+- 降级：降级内容是材质原有的核心贴图，不设单独 fallback 字段。有降级时只列入 `extensionsUsed`；完全无降级时同时列入 `extensionsUsed` 和 `extensionsRequired`。
+- 字节表按官方事实：`format` `BC1=0`/`UNCOMPRESSED=1`（以 `tsnc_texture.h` 为准，注明文档写反）、激活 `RELU=0`/`SILU=1`/`GELU=2`、权重列主序、`valuesType` `0=float32`/`1=float16`、小端、紧凑无对齐、无文件尾/校验和。
 
-Little-endian, packed, absolute offsets, no trailer, no checksum. Header `hash` is identity only.
-
-See `spec/container-byte-layout.md` for the byte table. Latent `format` follows `tsnc_texture.h` (`0 = BC1`, `1 = UNCOMPRESSED`), which **corrects** `file_format.md` §10.3.
-
-Default `strict: true` rejects non-canonical packing (`NON_CANONICAL_LAYOUT`) and unused tail bytes (`TRAILING_BYTES`). `strict: false` records those as warnings and still uses `network_offset` / `latent_offsets`.
-
-### Official sample oracles
-
-- `test1.tsnc`: 27,963,545 B, sha256 `af182671ec5dde2d54191a4ae42a8e6038ba5f5025989b209725ea645289a0fc`, `version=2`, `hash=3802940404160753131n` (`0x34C6C22613FB6DEBn`), `network_offset=57`, `n_latents=4`, `latent_offsets=[1377, 11186223, 22371069, 25167307]`, 3 layers FLOAT16 RELU, `16×12 (192/16)`, `16×16 (256/16)`, `9×16 (144/9)`, `outputChannelCount=9`, `outputTextureCount=3`, latents 0,1 = 4096² / 13 mips / 11184824 B / format 0, latents 2,3 = 2048² / 12 mips / 2796216 B / format 0, last chunk end `=== 27963545`.
-- `test2.tsnc`: 27,965,817 B, sha256 `8cf1732b23e9d5177db2e410aa1a9d79485ef417858e433c4abd2cfa88eca3fd`, `hash=16941877233831113958n` (`0xEB1DA3950EC7F4E6n`), `network_offset=57`, `n_latents=4`, `latent_offsets=[3649, 11188495, 22373341, 25169579]`, layers `32×12 (384/32)`, `32×32 (1024/32)`, `9×32 (288/9)`, same latent geometry, last chunk end `=== 27965817`.
-
-## `@neutex/format` stable API
-
-`as const` objects plus union types. No `const enum`.
-
-- Constants: `TSNC_MAGIC_BYTES`, `TSNC_FORMAT_VERSION_V2`, `TsncValueType`, `TsncActivation`, `TsncLatentFormat`
-- Errors: `NeutexFormatErrorCode`, `NeutexFormatError`
-- Functions: `parseTsnc`, `validateTsnc`, `isTsnc`, `computeBC1MipMetrics`
-- Types: `TsncParseOptions`, `TsncWarning`, `TsncValidationResult`, `TsncBundle`, `TsncNetwork`, `TsncLayer`, `TsncLatent`, `TsncMip`
-- glTF: `NeutexTextureNeuralRoot`, `NeutexTextureNeuralBundle`, `NeutexTextureNeuralMaterial`, `NeutexTextureNeuralChannels`, `validateNeutexTextureNeuralExtension`
-
-Synchronous, zero runtime dependencies, browser and Node.
-
-## Done when
-
-All twelve evidence items in `docs/delivery/evidence.md` are present: public repo files, draft PR, typecheck, tests, malformed coverage, official field dumps and sha256, zero-copy tests, no committed `.tsnc`, JSON Schema tests, neutral-name scan, green CI (without a hard-coded run URL), delivery docs, and export inventory.
+## DONE WHEN 与证据清单
+1. 仓库 `reed-soul/neutex` 公开，含 MIT LICENSE、README、.gitignore、NOTICE；改动在草稿 PR 中，未合并。
+2. `pnpm -r typecheck` 0 错（各包 `tsc --noEmit`）。
+3. `pnpm test` 全部通过。
+4. 边界/畸形输入测试全覆盖（截断、错误 magic、v1/v3、n_latents>4、n_layers=0/>3、非法 valuesType/activation/format、非法 mip、越界、重叠、非规范布局 strict true/false、尾部多余字节、非零 byteOffset 视图）。
+5. 官方 test1/test2 逐字段与参考值一致（含 magic、每层首末权重偏置、每个 latent 的 shiftX/shiftY/sampler/n_mips、末尾关系）及 sha256 校验输出。
+6. 零拷贝验证：四个 `.buffer === input.buffer` 且 `byteOffset` 正确。
+7. 样例不入库；CI 无人干预下载并校验 sha256。
+8. JSON Schema（draft 2020-12，Ajv2020）合法全过、非法全拒并断言错误关键字（含 bufferView 缺 mimeType）；语义校验测试覆盖 Schema 无法表达的约束。
+9. spec 按官方事实修正，且全仓扫描 `EXT_texture_tsnc`、`.tsncb`、`vnd.tsnc` 0 命中。
+10. GitHub Actions CI 绿灯，文档不写死 run URL。
+11. `docs/delivery/{contract,research,evidence,status}.md` 齐全且 `status.md` 与 PR 实际状态一致。
+12. `packages/format` 导出接口与契约一致。

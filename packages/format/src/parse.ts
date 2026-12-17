@@ -180,8 +180,9 @@ function parseNetwork(
       );
     }
 
+    const biasOffset = payloadOffset + weightBytesLength;
     const weightBytes = subarray(cursor, payloadOffset, weightBytesLength);
-    const biasBytes = subarray(cursor, payloadOffset + weightBytesLength, biasBytesLength);
+    const biasBytes = subarray(cursor, biasOffset, biasBytesLength);
 
     layers.push({
       index,
@@ -189,6 +190,8 @@ function parseNetwork(
       inputCount,
       weightCount,
       biasCount,
+      weightOffset: payloadOffset,
+      biasOffset,
       weightLayout: "column-major",
       weightColumnStride,
       weightBytes,
@@ -200,12 +203,22 @@ function parseNetwork(
     cursorOffset = layerEnd;
   }
 
+  const firstLayer = layers[0];
+  const lastLayer = layers[layers.length - 1];
+  if (firstLayer === undefined || lastLayer === undefined) {
+    throw formatError(NeutexFormatErrorCode.INVALID_COUNT, "network has no layers", networkOffset);
+  }
+
   return {
     network: {
       offset: networkOffset,
       layerCount,
-      valuesType,
+      valueType: valuesType,
+      bytesPerValue: valueSize,
       activation,
+      inputCount: firstLayer.inputCount,
+      outputCount: lastLayer.outputCount,
+      bytes: subarray(cursor, networkOffset, cursorOffset - networkOffset),
       layers,
     },
     end: cursorOffset,
@@ -305,6 +318,7 @@ function parseLatent(cursor: ByteCursor, offset: number, index: number): { laten
       format: TsncLatentFormat.BC1,
       sampler,
       offset,
+      dataOffset,
       pixelDataSize,
       data,
       mips,
@@ -430,22 +444,11 @@ function inspectTsnc(
 
     const { network, end: networkEnd } = parseNetwork(cursor, networkOffset);
 
-    const lastLayer = network.layers[network.layers.length - 1];
-    if (lastLayer === undefined) {
-      throw formatError(NeutexFormatErrorCode.INVALID_COUNT, "network has no layers", networkOffset);
-    }
-    if (
-      lastLayer.outputCount === 0 ||
-      lastLayer.outputCount % TSNC_CHANNELS_PER_OUTPUT_TEXTURE !== 0
-    ) {
-      throw formatError(
-        NeutexFormatErrorCode.INVALID_COUNT,
-        `outputChannelCount ${lastLayer.outputCount} must be a positive multiple of ${TSNC_CHANNELS_PER_OUTPUT_TEXTURE}`,
-        network.layers[network.layers.length - 1]?.index,
-      );
-    }
-    const outputChannelCount = lastLayer.outputCount;
-    const outputTextureCount = outputChannelCount / TSNC_CHANNELS_PER_OUTPUT_TEXTURE;
+    const outputChannelCount = network.outputCount;
+    const outputTextureCount =
+      outputChannelCount > 0 && outputChannelCount % TSNC_CHANNELS_PER_OUTPUT_TEXTURE === 0
+        ? outputChannelCount / TSNC_CHANNELS_PER_OUTPUT_TEXTURE
+        : null;
 
     const latents: TsncLatent[] = [];
     const latentEnds: number[] = [];
@@ -500,6 +503,10 @@ function inspectTsnc(
     }
 
     const bundle: TsncBundle = {
+      bytes: cursor.bytes,
+      buffer: cursor.bytes.buffer,
+      byteOffset: cursor.bytes.byteOffset,
+      byteLength: cursor.byteLength,
       version: TSNC_FORMAT_VERSION_V2,
       hash,
       networkOffset,
@@ -509,7 +516,6 @@ function inspectTsnc(
       latents,
       outputChannelCount,
       outputTextureCount,
-      byteLength: cursor.byteLength,
       warnings: layout.warnings,
     };
 

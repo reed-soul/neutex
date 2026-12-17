@@ -7,6 +7,7 @@ export const NeutexExtensionIssueCode = {
   EXTENSION_NOT_IN_USED: "EXTENSION_NOT_IN_USED",
   BUNDLE_INDEX_OUT_OF_RANGE: "BUNDLE_INDEX_OUT_OF_RANGE",
   CHANNEL_INDEX_OUT_OF_RANGE: "CHANNEL_INDEX_OUT_OF_RANGE",
+  CHANNEL_RANGE_UNCHECKED: "CHANNEL_RANGE_UNCHECKED",
   NORMAL_CHANNELS_MUTUALLY_EXCLUSIVE: "NORMAL_CHANNELS_MUTUALLY_EXCLUSIVE",
   FALLBACK_TEXTURE_REQUIRED: "FALLBACK_TEXTURE_REQUIRED",
   INVALID_BUFFER_VIEW: "INVALID_BUFFER_VIEW",
@@ -161,6 +162,7 @@ export function validateNeutexTextureNeuralExtension(
   options?: NeutexExtensionValidateOptions,
 ): NeutexExtensionValidationResult {
   const errors: NeutexExtensionIssue[] = [];
+  const warnings: NeutexExtensionIssue[] = [];
   if (!isRecord(document)) {
     return {
       valid: false,
@@ -273,6 +275,15 @@ export function validateNeutexTextureNeuralExtension(
     const parsedBundle = parsedRoot?.bundles[extension.bundle];
     const tsncBundle = options?.bundles?.[extension.bundle];
     const outputChannelCount = tsncBundle?.outputChannelCount ?? parsedBundle?.outputChannelCount;
+    if (outputChannelCount === undefined && options?.bundles === undefined) {
+      warnings.push(
+        issue(
+          "CHANNEL_RANGE_UNCHECKED",
+          "channel indices were not range-checked because outputChannelCount is unknown and no parsed bundles were provided",
+          `${path}/channels`,
+        ),
+      );
+    }
 
     const channelEntries: Array<[keyof NeutexTextureNeuralChannels, readonly number[] | undefined]> = [
       ["baseColor", channels.baseColor],
@@ -315,6 +326,6 @@ export function validateNeutexTextureNeuralExtension(
   return {
     valid: errors.length === 0,
     errors,
-    warnings: [],
+    warnings,
   };
 }

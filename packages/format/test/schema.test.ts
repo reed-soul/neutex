@@ -53,6 +53,13 @@ describe("JSON Schema draft 2020-12", () => {
     expect(validateBundle?.errors?.some((error) => error.keyword === "oneOf")).toBe(true);
   });
 
+  it("rejects a bufferView bundle that omits mimeType with required", () => {
+    expect(validateBundle?.(readJson("spec/examples/invalid/bundle-bufferView-missing-mimeType.json"))).toBe(
+      false,
+    );
+    expect(validateBundle?.errors?.some((error) => error.keyword === "required")).toBe(true);
+  });
+
   it("rejects a material missing bundle with required", () => {
     expect(validateMaterial?.(readJson("spec/examples/invalid/material-missing-bundle.json"))).toBe(false);
     expect(validateMaterial?.errors?.some((error) => error.keyword === "required")).toBe(true);

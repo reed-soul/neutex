@@ -52,7 +52,7 @@ index = c * weightColumnStride + r
 
 Official FP16 weight and bias payloads often start at **odd** file offsets. Typed `Float16Array` / `Float32Array` views over the file buffer are therefore not part of the API. `@neutex/format` exposes zero-copy `Uint8Array` slices plus copy-decoding `decodeWeights()` / `decodeBiases()`.
 
-`outputChannelCount` is the last layer's `width`. `outputTextureCount` is `outputChannelCount / 3` and requires `outputChannelCount` to be a positive multiple of 3 (`TSNC_MAX_CHANNELS_PER_TEXTURE`).
+`outputChannelCount` is the last layer's `width`. `outputTextureCount` is `outputChannelCount / 3` when that count is a positive multiple of 3; otherwise it is `null`. A last-layer width that is not a multiple of 3 does not make a v2 file invalid.
 
 ## Latent surface (`latent_offsets[i]`, 22-byte header + payload)
 

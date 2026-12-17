@@ -39,6 +39,6 @@ export const TSNC_CHANNELS_PER_OUTPUT_TEXTURE = 3;
 export const TSNC_BC1_BLOCK_BYTES = 8;
 export const TSNC_BC1_BLOCK_TEXELS = 4;
 
-export function bytesPerValue(valuesType: TsncValueType): number {
-  return valuesType === TsncValueType.FLOAT32 ? 4 : 2;
+export function bytesPerValue(valueType: TsncValueType): 2 | 4 {
+  return valueType === TsncValueType.FLOAT32 ? 4 : 2;
 }

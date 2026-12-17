@@ -2,6 +2,7 @@
   "bundles": [
     {
       "bufferView": 0,
+      "mimeType": "application/octet-stream",
       "name": "embedded"
     }
   ]

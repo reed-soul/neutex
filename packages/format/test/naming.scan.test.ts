@@ -25,6 +25,11 @@ async function collectHits(root: string): Promise<string[]> {
         await walk(full);
         continue;
       }
+      const relative = path.relative(root, full).split(path.sep).join("/");
+      // The delivery contract names the scan targets; it is not a usage of those names.
+      if (relative === "docs/delivery/contract.md") {
+        continue;
+      }
       if (entry.endsWith(".tsnc") || entry.endsWith(".png") || entry.endsWith(".jpg")) {
         continue;
       }

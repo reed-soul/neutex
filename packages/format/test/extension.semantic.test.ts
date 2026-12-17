@@ -17,6 +17,7 @@ describe("NEUTEX_texture_neural semantic validation", () => {
     );
     expect(result.valid).toBe(true);
     expect(result.errors).toEqual([]);
+    expect(result.warnings).toEqual([]);
   });
 
   it("accepts a required document that omits core textures", () => {
@@ -76,6 +77,34 @@ describe("NEUTEX_texture_neural semantic validation", () => {
     const result = validateNeutexTextureNeuralExtension(document);
     expect(result.valid).toBe(false);
     expect(result.errors.some((error) => error.code === "NORMAL_CHANNELS_MUTUALLY_EXCLUSIVE")).toBe(true);
+  });
+
+  it("warns when channel range cannot be checked without outputChannelCount or parsed bundles", () => {
+    const document = {
+      extensionsUsed: ["NEUTEX_texture_neural"],
+      extensionsRequired: ["NEUTEX_texture_neural"],
+      extensions: {
+        NEUTEX_texture_neural: {
+          bundles: [{ uri: "brick.tsnc" }],
+        },
+      },
+      materials: [
+        {
+          extensions: {
+            NEUTEX_texture_neural: {
+              bundle: 0,
+              channels: {
+                baseColor: [0, 1, 2],
+              },
+            },
+          },
+        },
+      ],
+    };
+    const result = validateNeutexTextureNeuralExtension(document);
+    expect(result.valid).toBe(true);
+    expect(result.errors).toEqual([]);
+    expect(result.warnings.some((warning) => warning.code === "CHANNEL_RANGE_UNCHECKED")).toBe(true);
   });
 
   it("rejects an extension object that is not listed in extensionsUsed", () => {

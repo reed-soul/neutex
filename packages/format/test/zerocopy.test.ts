@@ -15,16 +15,18 @@ function assertZeroCopy(input: Uint8Array, hostBuffer: ArrayBuffer, hostByteOffs
     return;
   }
 
+  expect(bundle.bytes.buffer).toBe(hostBuffer);
+  expect(bundle.buffer).toBe(hostBuffer);
+  expect(bundle.byteOffset).toBe(hostByteOffset);
+  expect(bundle.network.bytes.buffer).toBe(hostBuffer);
   expect(latent.data.buffer).toBe(hostBuffer);
   expect(mip.data.buffer).toBe(hostBuffer);
   expect(layer.weightBytes.buffer).toBe(hostBuffer);
   expect(layer.biasBytes.buffer).toBe(hostBuffer);
 
-  expect(layer.weightBytes.byteOffset).toBe(hostByteOffset + bundle.network.offset + 6 + 16);
-  expect(layer.biasBytes.byteOffset).toBe(
-    layer.weightBytes.byteOffset + layer.weightBytes.byteLength,
-  );
-  expect(latent.data.byteOffset).toBe(hostByteOffset + latent.offset + 22);
+  expect(layer.weightBytes.byteOffset).toBe(hostByteOffset + layer.weightOffset);
+  expect(layer.biasBytes.byteOffset).toBe(hostByteOffset + layer.biasOffset);
+  expect(latent.data.byteOffset).toBe(hostByteOffset + latent.dataOffset);
   expect(mip.data.byteOffset).toBe(hostByteOffset + mip.offset);
 
   const weights = layer.decodeWeights();

@@ -132,7 +132,20 @@ describe("malformed and boundary inputs", () => {
     const view = host.subarray(byteOffset, byteOffset + valid.byteLength);
     const bundle = parseTsnc(view);
     expect(bundle.version).toBe(2);
+    expect(bundle.bytes.buffer).toBe(host.buffer);
+    expect(bundle.buffer).toBe(host.buffer);
+    expect(bundle.byteOffset).toBe(byteOffset);
     expect(bundle.latents[0]?.data.buffer).toBe(host.buffer);
-    expect(bundle.latents[0]?.data.byteOffset).toBe(byteOffset + (bundle.latents[0]?.offset ?? 0) + 22);
+    expect(bundle.latents[0]?.data.byteOffset).toBe(byteOffset + (bundle.latents[0]?.dataOffset ?? 0));
+  });
+
+  it("accepts a last-layer output count that is not a multiple of 3", () => {
+    const bytes = buildTsncV2({
+      layers: [{ outputCount: 4, inputCount: 3, weightCount: 12, biasCount: 4 }],
+      latents: [{ width: 4, height: 4, mipCount: 1 }],
+    });
+    const bundle = parseTsnc(bytes);
+    expect(bundle.outputChannelCount).toBe(4);
+    expect(bundle.outputTextureCount).toBeNull();
   });
 });

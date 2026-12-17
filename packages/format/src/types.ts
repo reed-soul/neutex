@@ -52,8 +52,10 @@ export interface TsncLatent {
   readonly format: TsncLatentFormat;
   /** Reserved sampler byte; ignored by the decoder, preserved as stored. */
   readonly sampler: number;
-  /** Absolute offset of the 22-byte latent header. */
+  /** Absolute offset of the 22-byte latent header from the start of the TSNC view. */
   readonly offset: number;
+  /** Absolute offset of concatenated mip payload from the start of the TSNC view. */
+  readonly dataOffset: number;
   readonly pixelDataSize: number;
   /** Zero-copy view of concatenated mip payload. */
   readonly data: Uint8Array;
@@ -68,6 +70,10 @@ export interface TsncLayer {
   readonly inputCount: number;
   readonly weightCount: number;
   readonly biasCount: number;
+  /** Absolute file offset of the weight payload from the start of the TSNC view. */
+  readonly weightOffset: number;
+  /** Absolute file offset of the bias payload from the start of the TSNC view. */
+  readonly biasOffset: number;
   readonly weightLayout: "column-major";
   /**
    * Stored rows per input column: `weightCount / inputCount`.
@@ -87,12 +93,25 @@ export interface TsncLayer {
 export interface TsncNetwork {
   readonly offset: number;
   readonly layerCount: number;
-  readonly valuesType: TsncValueType;
+  readonly valueType: TsncValueType;
+  readonly bytesPerValue: 2 | 4;
   readonly activation: TsncActivation;
+  /** First-layer input count `K`. */
+  readonly inputCount: number;
+  /** Last-layer output count `M` (packed output channels). */
+  readonly outputCount: number;
+  /** Zero-copy view of the network header plus every layer. */
+  readonly bytes: Uint8Array;
   readonly layers: readonly TsncLayer[];
 }
 
 export interface TsncBundle {
+  /** Zero-copy view of the whole TSNC payload (preserves host `byteOffset`). */
+  readonly bytes: Uint8Array;
+  readonly buffer: ArrayBufferLike;
+  /** Host `byteOffset` of `bytes` within `buffer`. */
+  readonly byteOffset: number;
+  readonly byteLength: number;
   readonly version: 2;
   readonly hash: bigint;
   readonly networkOffset: number;
@@ -101,8 +120,11 @@ export interface TsncBundle {
   readonly network: TsncNetwork;
   readonly latents: readonly TsncLatent[];
   readonly outputChannelCount: number;
-  readonly outputTextureCount: number;
-  readonly byteLength: number;
+  /**
+   * `outputChannelCount / 3` when that count is a positive multiple of 3;
+   * otherwise `null`. A non-multiple does not make the v2 file invalid.
+   */
+  readonly outputTextureCount: number | null;
   readonly warnings: readonly TsncWarning[];
 }
 
