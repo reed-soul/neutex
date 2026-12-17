@@ -323,7 +323,7 @@ Output: empty. When `.git` is absent (source tarball), `repo-binaries.test.ts` w
 
 ## 10. GitHub Actions
 
-Workflow: `.github/workflows/ci.yml` (Node 20 and 22 matrix: frozen lockfile, recursive typecheck, cached sample download + sha256, `pnpm test`). After this self-check patch, both matrix legs are expected green. No run URL is recorded here. See `docs/delivery/status.md`.
+Workflow: `.github/workflows/ci.yml` (Node 20 and 22 matrix: frozen lockfile, recursive typecheck, cached sample download + sha256, `pnpm test`). Both matrix legs succeeded on the self-check patch. No run URL is recorded here. See `docs/delivery/status.md`.
 
 ## 11. Delivery docs
 
