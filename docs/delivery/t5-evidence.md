@@ -1,6 +1,6 @@
 # T-5 证据
 
-NEUTEX_EVIDENCE_COMMIT=cbb63181e58cee973b580d07e2bf2fa7c27c1ad3
+NEUTEX_EVIDENCE_COMMIT=c7a6a7d836efce002232ec58eb7e7146d1a3be10
 
 基线：`07bef7be3ad7c673286469b7b52a93b6fe2445e9`（`origin/master`，PR #1 squash）。完整命令输出在 `docs/delivery/t5-logs/`。测试计数只引用日志原文，不手写。
 
@@ -200,9 +200,9 @@ test1 / test2 同屏三视图截图见第 8 项。console GPUValidationError 列
 
 草稿 PR https://github.com/reed-soul/neutex/pull/2（base `master`，draft）。禁止用会变的 `/pull/2/checks` 链接。
 
-证据代码提交 / 提交 A：`cbb63181e58cee973b580d07e2bf2fa7c27c1ad3`（PR #2 squash 合入 `master` 的提交；pre-squash 对象 `c7a6a7d836efce002232ec58eb7e7146d1a3be10` 不在 `master` 祖先里）。
+证据代码提交 / 提交 A：`c7a6a7d836efce002232ec58eb7e7146d1a3be10`
 
-GitHub Actions（PR #2 原分支 CI，含 `verify-evidence-sha`）：
+GitHub Actions（提交 A，含 `verify-evidence-sha`）：
 
 - run：https://github.com/reed-soul/neutex/actions/runs/50041830665
 - Node 20：https://github.com/reed-soul/neutex/actions/runs/50041830665/job/154265688978
@@ -210,9 +210,9 @@ GitHub Actions（PR #2 原分支 CI，含 `verify-evidence-sha`）：
 
 workflow：`.github/workflows/ci.yml`，job 名 `Node 20` 与 `Node 22`。CI 跑 `pnpm install --frozen-lockfile`、`pnpm -r typecheck`、`pnpm test`、`node scripts/verify-evidence-sha.mjs`，**不跑** `pnpm test:webgpu`。未新增 WebGPU job。
 
-本提交在 `cbb63181e58cee973b580d07e2bf2fa7c27c1ad3` 之后仅更新 `docs/delivery/` 文档，未改动 WebGPU / Three / playground 实现。
+本提交在 `c7a6a7d836efce002232ec58eb7e7146d1a3be10` 之后仅更新 `docs/delivery/` 文档，未改动代码与测试。
 
-**WebGPU 部分未在 CI 验证。** 云端 VM 真实执行见 `docs/delivery/t5-logs/pnpm-test-webgpu.log`（头行 `NEUTEX_EVIDENCE_META commit=cbb63181e58cee973b580d07e2bf2fa7c27c1ad3 dirty=false`）与 `docs/delivery/t5-screenshots/`。
+**WebGPU 部分未在 CI 验证。** 云端 VM 真实执行见 `docs/delivery/t5-logs/pnpm-test-webgpu.log`（头行 `NEUTEX_EVIDENCE_META commit=c7a6a7d836efce002232ec58eb7e7146d1a3be10 dirty=false`）与 `docs/delivery/t5-screenshots/`。
 
 ## 13. 素材与许可
 
@@ -227,7 +227,7 @@ workflow：`.github/workflows/ci.yml`，job 名 `Node 20` 与 `Node 22`。CI 跑
 
 ## 14. 评审意见
 
-未使用 schema 未定义字段；`spec/**` 相对 `07bef7b` 未改。测试数引用日志原文：`Tests  73 passed (73)`、`Tests  9 passed (9)`。证据代码提交 `cbb63181e58cee973b580d07e2bf2fa7c27c1ad3`。本提交在该 SHA 之后仅更新 `docs/delivery/` 文档。
+未使用 schema 未定义字段；`spec/**` 相对 `07bef7b` 未改。测试数引用日志原文：`Tests  73 passed (73)`、`Tests  9 passed (9)`。证据代码提交 `c7a6a7d836efce002232ec58eb7e7146d1a3be10`。本提交在该 SHA 之后仅更新 `docs/delivery/` 文档。
 
 `git diff --stat 07bef7b...HEAD` 原文（完整副本 `docs/delivery/t5-logs/git-diff-stat.txt`）：
 
