@@ -1,0 +1,35 @@
+{
+  "name": "@neutex/webgpu",
+  "version": "0.0.0",
+  "description": "WebGPU runtime for neutex neural texture decode: capability tiers, BC1 hardware sampling, rg32uint software decode, and official 3-layer MLP math",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.12"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    }
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@neutex/format": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@webgpu/types": "0.1.74",
+    "playwright-core": "1.57.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "^3.2.4"
+  }
+}

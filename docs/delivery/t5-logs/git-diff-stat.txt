@@ -1,0 +1,77 @@
+ .github/workflows/ci.yml                           |   5 +
+ .gitignore                                         |   1 +
+ README.md                                          |  30 +-
+ apps/playground/index.html                         |  62 ++
+ apps/playground/package.json                       |  29 +
+ apps/playground/public/favicon.svg                 |   4 +
+ apps/playground/src/main.ts                        | 297 +++++++++
+ apps/playground/src/scene.ts                       |  95 +++
+ apps/playground/src/style.css                      | 143 +++++
+ apps/playground/tsconfig.json                      |  11 +
+ apps/playground/vite.config.ts                     |  60 ++
+ docs/delivery/t5-contract.md                       |  80 +++
+ docs/delivery/t5-evidence.md                       | 324 ++++++++++
+ docs/delivery/t5-logs/format-spec.diff             |   0
+ docs/delivery/t5-logs/git-diff-stat.txt            |  77 +++
+ docs/delivery/t5-logs/git-ls-files-tsnc.txt        |   0
+ docs/delivery/t5-logs/playground-vite-build.txt    |  22 +
+ docs/delivery/t5-logs/pnpm-install-frozen.txt      |   5 +
+ docs/delivery/t5-logs/pnpm-test-webgpu.log         | 672 +++++++++++++++++++++
+ docs/delivery/t5-logs/pnpm-test.txt                | 267 ++++++++
+ docs/delivery/t5-logs/pnpm-typecheck.txt           |   9 +
+ docs/delivery/t5-research.md                       |  93 +++
+ .../t5-screenshots/playground-fallback.png         | Bin 0 -> 80149 bytes
+ docs/delivery/t5-screenshots/playground-test1.png  | Bin 0 -> 221660 bytes
+ docs/delivery/t5-screenshots/playground-test2.png  | Bin 0 -> 215586 bytes
+ docs/delivery/t5-status.md                         |  34 ++
+ package.json                                       |   4 +
+ packages/three/README.md                           |   7 +
+ packages/three/package.json                        |  38 ++
+ packages/three/src/heatmap.ts                      |  93 +++
+ packages/three/src/index.ts                        |  21 +
+ packages/three/src/material.ts                     | 196 ++++++
+ packages/three/src/plugin.ts                       | 188 ++++++
+ packages/three/src/textures.ts                     | 159 +++++
+ packages/three/test/plugin.test.ts                 |  28 +
+ packages/three/tsconfig.json                       |  11 +
+ packages/webgpu/README.md                          |  21 +
+ packages/webgpu/package.json                       |  35 ++
+ packages/webgpu/src/capabilities.ts                | 172 ++++++
+ packages/webgpu/src/conventions.ts                 |  27 +
+ packages/webgpu/src/cpu/bc1.ts                     | 132 ++++
+ packages/webgpu/src/cpu/decode.ts                  |  65 ++
+ packages/webgpu/src/cpu/mlp.ts                     | 157 +++++
+ packages/webgpu/src/cpu/sample.ts                  |  58 ++
+ packages/webgpu/src/errors.ts                      |  23 +
+ packages/webgpu/src/gpu/chrome.ts                  |  76 +++
+ packages/webgpu/src/gpu/decode.ts                  | 398 ++++++++++++
+ packages/webgpu/src/gpu/resources.ts               | 205 +++++++
+ packages/webgpu/src/gpu/spec.ts                    |  68 +++
+ packages/webgpu/src/gpu/wgsl.ts                    | 462 ++++++++++++++
+ packages/webgpu/src/index.ts                       |  61 ++
+ packages/webgpu/src/metrics.ts                     |  73 +++
+ packages/webgpu/src/require.ts                     |  14 +
+ packages/webgpu/src/reserved-words.ts              | 203 +++++++
+ packages/webgpu/test/bc1.test.ts                   |  34 ++
+ packages/webgpu/test/browser/index.html            |  12 +
+ packages/webgpu/test/browser/main.ts               | 136 +++++
+ packages/webgpu/test/capabilities.test.ts          |  41 ++
+ packages/webgpu/test/conventions.test.ts           |  33 +
+ packages/webgpu/test/gpu.webgpu.test.ts            | 186 ++++++
+ packages/webgpu/test/helpers/build.ts              | 155 +++++
+ packages/webgpu/test/helpers/canvas-pixels.ts      | 102 ++++
+ packages/webgpu/test/helpers/harness.ts            | 108 ++++
+ packages/webgpu/test/helpers/png-rgba.ts           | 390 ++++++++++++
+ packages/webgpu/test/mlp.test.ts                   |  65 ++
+ packages/webgpu/test/playground.webgpu.test.ts     | 234 +++++++
+ packages/webgpu/test/png-rgba.test.ts              | 106 ++++
+ packages/webgpu/test/reserved-words.test.ts        |  34 ++
+ packages/webgpu/tsconfig.json                      |  10 +
+ pnpm-lock.yaml                                     | 383 ++++++++----
+ pnpm-workspace.yaml                                |   1 +
+ scripts/evidence-meta.mjs                          |  26 +
+ scripts/run-webgpu-tests.mjs                       |  28 +
+ scripts/verify-evidence-sha.mjs                    | 182 ++++++
+ vitest.config.ts                                   |   1 +
+ vitest.webgpu.config.ts                            |  12 +
+ 76 files changed, 7468 insertions(+), 126 deletions(-)
