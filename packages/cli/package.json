@@ -1,0 +1,38 @@
+{
+  "name": "@neutex/cli",
+  "version": "0.0.0",
+  "description": "Cross-platform CLI to prepare PBR channel maps and pack official .tsnc v2 payloads into NEUTEX_texture_neural glTF assets",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "bin": {
+    "neutex": "./bin/neutex.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    }
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "neutex": "node ./bin/neutex.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@neutex/format": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "ajv": "^8.17.1",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "typescript": "^5.7.3"
+  }
+}

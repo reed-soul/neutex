@@ -1,0 +1,111 @@
+# NEUTEX_EVIDENCE_META commit=b7b3584393c1288db57dda074f5f8be90dc77c22 dirty=false
+
+## write synthetic glb + tiny tsnc
+wrote /tmp/neutex-cli-evidence/model.glb
+glb_exit=0
+wrote /tmp/neutex-cli-evidence/atlas.tsnc bytes=341 outputCount=16
+tsnc_exit=0
+-rw-r--r-- 1 ubuntu ubuntu  341 Dec 18 09:07 /tmp/neutex-cli-evidence/atlas.tsnc
+-rw-r--r-- 1 ubuntu ubuntu 1588 Dec 18 09:07 /tmp/neutex-cli-evidence/model.glb
+
+## prepare
+prepared 1 atlas(es) and 2 material mapping(s) in /tmp/neutex-cli-evidence/prepared
+prepare_exit=0
+
+## mapping.json
+{
+  "version": 1,
+  "materials": [
+    {
+      "material": 0,
+      "bundle": 0,
+      "channels": {
+        "baseColor": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "metallicRoughness": [
+          4,
+          5
+        ],
+        "occlusion": [
+          6
+        ],
+        "normalXY": [
+          7,
+          8
+        ],
+        "emissive": [
+          9,
+          10,
+          11
+        ]
+      },
+      "name": "MatA"
+    },
+    {
+      "material": 1,
+      "bundle": 0,
+      "channels": {
+        "baseColor": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "metallicRoughness": [
+          4,
+          5
+        ],
+        "occlusion": [
+          6
+        ],
+        "normalXY": [
+          7,
+          8
+        ],
+        "emissive": [
+          9,
+          10,
+          11
+        ]
+      },
+      "name": "MatB"
+    }
+  ]
+}
+
+## encoder-manifests.json
+{
+  "platform": "win32",
+  "encoder": "tsnc_encoder.exe",
+  "note": "Run each args array with official tsnc_encoder on Windows 11 + D3D12, then `neutex pack` the resulting .tsnc files on any platform.",
+  "atlases": [
+    {
+      "id": 0,
+      "cwd": ".",
+      "args": [
+        "--force",
+        "--input",
+        "textures/atlas-0-baseColor.png",
+        "--input",
+        "textures/atlas-0-metallicRoughness.png",
+        "--input",
+        "textures/atlas-0-occlusion.png",
+        "--input",
+        "textures/atlas-0-normalXY.png",
+        "--input",
+        "textures/atlas-0-emissive.png",
+        "--output",
+        "atlas-0.tsnc"
+      ]
+    }
+  ]
+}
+
+## pack with prepare mapping.json
+packed /tmp/neutex-cli-evidence/packed.glb (1 bundle(s), validator errors=0 warnings=0)
+pack_exit=0
+-rw-r--r-- 1 ubuntu ubuntu 2508 Dec 18 09:07 /tmp/neutex-cli-evidence/packed.glb

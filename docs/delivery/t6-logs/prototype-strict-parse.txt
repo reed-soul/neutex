@@ -1,0 +1,32 @@
+# NEUTEX_EVIDENCE_META commit=b7b3584393c1288db57dda074f5f8be90dc77c22 dirty=false
+
+## inspect qat.tsnc (includes validateTsnc/parseTsnc strict)
+{
+  "file": "/tmp/neutex-encoder-prototype/qat.tsnc",
+  "byteLength": 2169,
+  "validateTsnc": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "parseTsnc": {
+    "version": 2,
+    "hash": "1313166676",
+    "outputChannelCount": 3,
+    "outputTextureCount": 1,
+    "layerCount": 3,
+    "activation": 0,
+    "valueType": 0,
+    "latentCount": 1,
+    "latents": [
+      {
+        "width": 32,
+        "height": 32,
+        "mipCount": 1,
+        "format": 0
+      }
+    ],
+    "warnings": []
+  }
+}
+exit=0

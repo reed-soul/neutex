@@ -1,0 +1,331 @@
+# NEUTEX_EVIDENCE_META commit=b7b3584393c1288db57dda074f5f8be90dc77c22 dirty=false
+
+## pnpm test
+
+> neutex@0.0.0 test /agent/repos/neutex
+> vitest run
+
+
+ RUN  v3.2.7 /agent/repos/neutex
+
+verify-evidence-sha: t6 evidence commit aa0540ad2349093e0742facf88bacae3c7398913..389eca1a667eb7ef2a1d2c358fbbfd6667d2d084 changes files outside docs/delivery/** and sibling-track code paths:
+  packages/format/layout.ts
+verify-evidence-sha: docs/delivery/t6-logs/pnpm-test.txt META aa0540ad2349093e0742facf88bacae3c7398913..389eca1a667eb7ef2a1d2c358fbbfd6667d2d084 changes files outside docs/delivery/** and sibling-track code paths:
+  packages/format/layout.ts
+stdout | packages/format/test/parse.samples.test.ts > official intel/tsnc @ 36d994a samples > parses test1.tsnc field-by-field
+test1.tsnc sha256 af182671ec5dde2d54191a4ae42a8e6038ba5f5025989b209725ea645289a0fc bytes 27963545
+test1.tsnc dump {
+  "magic": "TSNC",
+  "byteOffset": 0,
+  "byteLength": 27963545,
+  "version": 2,
+  "hash": "3802940404160753131n",
+  "hashHex": "0x34C6C22613FB6DEBn",
+  "networkOffset": 57,
+  "nLatents": 4,
+  "latentOffsets": [
+    1377,
+    11186223,
+    22371069,
+    25167307
+  ],
+  "layerCount": 3,
+  "valueType": 1,
+  "bytesPerValue": 2,
+  "activation": 0,
+  "networkInputCount": 12,
+  "networkOutputCount": 9,
+  "layers": [
+    {
+      "outputCount": 16,
+      "inputCount": 12,
+      "weightCount": 192,
+      "biasCount": 16,
+      "weightColumnStride": 16,
+      "weightOffset": 79,
+      "biasOffset": 463,
+      "weightsFirst": -1.6591796875,
+      "weightsLast": 0.55859375,
+      "biasesFirst": 0.85693359375,
+      "biasesLast": 2.013671875
+    },
+    {
+      "outputCount": 16,
+      "inputCount": 16,
+      "weightCount": 256,
+      "biasCount": 16,
+      "weightColumnStride": 16,
+      "weightOffset": 511,
+      "biasOffset": 1023,
+      "weightsFirst": -0.185791015625,
+      "weightsLast": 0.1279296875,
+      "biasesFirst": -0.7333984375,
+      "biasesLast": 0.58740234375
+    },
+    {
+      "outputCount": 9,
+      "inputCount": 16,
+      "weightCount": 144,
+      "biasCount": 9,
+      "weightColumnStride": 9,
+      "weightOffset": 1071,
+      "biasOffset": 1359,
+      "weightsFirst": 0.08184814453125,
+      "weightsLast": 0,
+      "biasesFirst": 1.8447265625,
+      "biasesLast": -0.00010842084884643555
+    }
+  ],
+  "outputChannelCount": 9,
+  "outputTextureCount": 3,
+  "latents": [
+    {
+      "width": 4096,
+      "height": 4096,
+      "mipCount": 13,
+      "shiftX": 32766,
+      "shiftY": 12,
+      "sampler": 0,
+      "pixelDataSize": 11184824,
+      "format": 0,
+      "dataOffset": 1399
+    },
+    {
+      "width": 4096,
+      "height": 4096,
+      "mipCount": 13,
+      "shiftX": 0,
+      "shiftY": 591236320,
+      "sampler": 0,
+      "pixelDataSize": 11184824,
+      "format": 0,
+      "dataOffset": 11186245
+    },
+    {
+      "width": 2048,
+      "height": 2048,
+      "mipCount": 12,
+      "shiftX": 32,
+      "shiftY": 2608,
+      "sampler": 0,
+      "pixelDataSize": 2796216,
+      "format": 0,
+      "dataOffset": 22371091
+    },
+    {
+      "width": 2048,
+      "height": 2048,
+      "mipCount": 12,
+      "shiftX": 0,
+      "shiftY": 0,
+      "sampler": 0,
+      "pixelDataSize": 2796216,
+      "format": 0,
+      "dataOffset": 25167329
+    }
+  ],
+  "lastChunkEnd": 27963545,
+  "trailingBytes": 0
+}
+layer 0 weightsFirst=-1.6591796875 weightsLast=0.55859375 biasesFirst=0.85693359375 biasesLast=2.013671875
+layer 1 weightsFirst=-0.185791015625 weightsLast=0.1279296875 biasesFirst=-0.7333984375 biasesLast=0.58740234375
+layer 2 weightsFirst=0.08184814453125 weightsLast=0 biasesFirst=1.8447265625 biasesLast=-0.00010842084884643555
+
+stdout | packages/format/test/parse.samples.test.ts > official intel/tsnc @ 36d994a samples > parses test2.tsnc field-by-field
+test2.tsnc sha256 8cf1732b23e9d5177db2e410aa1a9d79485ef417858e433c4abd2cfa88eca3fd bytes 27965817
+test2.tsnc dump {
+  "magic": "TSNC",
+  "byteOffset": 0,
+  "byteLength": 27965817,
+  "version": 2,
+  "hash": "16941877233831113958n",
+  "hashHex": "0xEB1DA3950EC7F4E6n",
+  "networkOffset": 57,
+  "nLatents": 4,
+  "latentOffsets": [
+    3649,
+    11188495,
+    22373341,
+    25169579
+  ],
+  "layerCount": 3,
+  "valueType": 1,
+  "bytesPerValue": 2,
+  "activation": 0,
+  "networkInputCount": 12,
+  "networkOutputCount": 9,
+  "layers": [
+    {
+      "outputCount": 32,
+      "inputCount": 12,
+      "weightCount": 384,
+      "biasCount": 32,
+      "weightColumnStride": 32,
+      "weightOffset": 79,
+      "biasOffset": 847,
+      "weightsFirst": -1.1025390625,
+      "weightsLast": -1.5146484375,
+      "biasesFirst": 1.974609375,
+      "biasesLast": 2.89453125
+    },
+    {
+      "outputCount": 32,
+      "inputCount": 32,
+      "weightCount": 1024,
+      "biasCount": 32,
+      "weightColumnStride": 32,
+      "weightOffset": 927,
+      "biasOffset": 2975,
+      "weightsFirst": -0.19140625,
+      "weightsLast": 0.348388671875,
+      "biasesFirst": -0.268798828125,
+      "biasesLast": 0.853515625
+    },
+    {
+      "outputCount": 9,
+      "inputCount": 32,
+      "weightCount": 288,
+      "biasCount": 9,
+      "weightColumnStride": 9,
+      "weightOffset": 3055,
+      "biasOffset": 3631,
+      "weightsFirst": 0.21923828125,
+      "weightsLast": 0,
+      "biasesFirst": 0.69189453125,
+      "biasesLast": -0.00007611513137817383
+    }
+  ],
+  "outputChannelCount": 9,
+  "outputTextureCount": 3,
+  "latents": [
+    {
+      "width": 4096,
+      "height": 4096,
+      "mipCount": 13,
+      "shiftX": 32766,
+      "shiftY": 12,
+      "sampler": 0,
+      "pixelDataSize": 11184824,
+      "format": 0,
+      "dataOffset": 3671
+    },
+    {
+      "width": 4096,
+      "height": 4096,
+      "mipCount": 13,
+      "shiftX": 0,
+      "shiftY": 591236320,
+      "sampler": 0,
+      "pixelDataSize": 11184824,
+      "format": 0,
+      "dataOffset": 11188517
+    },
+    {
+      "width": 2048,
+      "height": 2048,
+      "mipCount": 12,
+      "shiftX": 183,
+      "shiftY": 2608,
+      "sampler": 0,
+      "pixelDataSize": 2796216,
+      "format": 0,
+      "dataOffset": 22373363
+    },
+    {
+      "width": 2048,
+      "height": 2048,
+      "mipCount": 12,
+      "shiftX": 0,
+      "shiftY": 0,
+      "sampler": 0,
+      "pixelDataSize": 2796216,
+      "format": 0,
+      "dataOffset": 25169601
+    }
+  ],
+  "lastChunkEnd": 27965817,
+  "trailingBytes": 0
+}
+layer 0 weightsFirst=-1.1025390625 weightsLast=-1.5146484375 biasesFirst=1.974609375 biasesLast=2.89453125
+layer 1 weightsFirst=-0.19140625 weightsLast=0.348388671875 biasesFirst=-0.268798828125 biasesLast=0.853515625
+layer 2 weightsFirst=0.21923828125 weightsLast=0 biasesFirst=0.69189453125 biasesLast=-0.00007611513137817383
+
+ ✓ packages/format/test/parse.samples.test.ts (2 tests) 209ms
+verify-evidence-sha: t6 evidence commit aa0540ad2349093e0742facf88bacae3c7398913..fd708a44732e4a77a3dd4035dc7e00fed95b1782 changes files outside docs/delivery/** and sibling-track code paths:
+  spec/schema.json
+verify-evidence-sha: docs/delivery/t6-logs/pnpm-test.txt META aa0540ad2349093e0742facf88bacae3c7398913..fd708a44732e4a77a3dd4035dc7e00fed95b1782 changes files outside docs/delivery/** and sibling-track code paths:
+  spec/schema.json
+verify-evidence-sha: t6 evidence commit aa0540ad2349093e0742facf88bacae3c7398913..6807f41498111dff51f2512f1e899f61b3107775 changes files outside docs/delivery/** and sibling-track code paths:
+  .github/workflows/ci.yml
+verify-evidence-sha: docs/delivery/t6-logs/pnpm-test.txt META aa0540ad2349093e0742facf88bacae3c7398913..6807f41498111dff51f2512f1e899f61b3107775 changes files outside docs/delivery/** and sibling-track code paths:
+  .github/workflows/ci.yml
+packed /tmp/neutex-cli-R6NMPn/packed.glb (1 bundle(s), validator errors=0 warnings=0)
+packed /tmp/neutex-cli-klJ9x6/packed.glb (1 bundle(s), validator errors=0 warnings=0)
+verify-evidence-sha: t6 evidence commit aa0540ad2349093e0742facf88bacae3c7398913..f4d53cce82787d2c2f4a9bac5ba0a083507b6c05 changes files outside docs/delivery/** and sibling-track code paths:
+  scripts/verify-evidence-sha.mjs
+verify-evidence-sha: docs/delivery/t6-logs/pnpm-test.txt META aa0540ad2349093e0742facf88bacae3c7398913..f4d53cce82787d2c2f4a9bac5ba0a083507b6c05 changes files outside docs/delivery/** and sibling-track code paths:
+  scripts/verify-evidence-sha.mjs
+material 1 maps baseColor but the core glTF texture slot is missing; add the fallback texture or pass --required
+materials[0].channels has schema-undefined field(s): baseColorRGB, texCoord. Allowed: baseColor, metallicRoughness, occlusion, emissive, normalXY, normalXYZ
+packed /tmp/neutex-cli-5LaUVi/packed.glb (1 bundle(s), validator errors=0 warnings=0)
+ ✓ packages/cli/test/pack.test.ts (5 tests) 270ms
+packed /tmp/neutex-official-pack-5uEMdv/official.glb (1 bundle(s), validator errors=0 warnings=0)
+verify-evidence-sha: t6 evidence commit 00859c1c328e23d28b675167fa2c6dcdee328521..20f6bb51aa54514c70670464827ce15f247cb50c changes files outside docs/delivery/** and sibling-track code paths:
+  pnpm-lock.yaml
+verify-evidence-sha: docs/delivery/t6-logs/pnpm-test.txt META 00859c1c328e23d28b675167fa2c6dcdee328521..20f6bb51aa54514c70670464827ce15f247cb50c changes files outside docs/delivery/** and sibling-track code paths:
+  pnpm-lock.yaml
+ ✓ packages/cli/test/pack.official.test.ts (1 test) 1025ms
+   ✓ neutex pack official samples > embeds test1.tsnc and passes gltf-validator with zero errors  1024ms
+prepared 1 atlas(es) and 2 material mapping(s) in /tmp/neutex-cli-TfKnBx/shared-out
+prepared 2 atlas(es) and 2 material mapping(s) in /tmp/neutex-cli-TfKnBx/split-out
+prepared 1 atlas(es) and 2 material mapping(s) in /tmp/neutex-cli-1V1pOO/prepared
+verify-evidence-sha: t6 evidence commit 00859c1c328e23d28b675167fa2c6dcdee328521..e64dea79c1257ef0b717c12fbbe0959ac8dd9019 changes files outside docs/delivery/** and sibling-track code paths:
+  package.json
+verify-evidence-sha: docs/delivery/t6-logs/pnpm-test.txt META 00859c1c328e23d28b675167fa2c6dcdee328521..e64dea79c1257ef0b717c12fbbe0959ac8dd9019 changes files outside docs/delivery/** and sibling-track code paths:
+  package.json
+packed /tmp/neutex-cli-1V1pOO/packed.glb (1 bundle(s), validator errors=0 warnings=0)
+ ✓ packages/cli/test/prepare.test.ts (2 tests) 198ms
+ ✓ packages/format/test/zerocopy.test.ts (3 tests) 69ms
+verify-evidence-sha: t6 evidence commit 00859c1c328e23d28b675167fa2c6dcdee328521..3493a8fe7438a7cd781275956fe8b2d3736ebffe changes files outside docs/delivery/** and sibling-track code paths:
+  packages/cli/more.ts
+verify-evidence-sha: docs/delivery/t6-logs/pnpm-test.txt META 00859c1c328e23d28b675167fa2c6dcdee328521..3493a8fe7438a7cd781275956fe8b2d3736ebffe changes files outside docs/delivery/** and sibling-track code paths:
+  packages/cli/more.ts
+ ✓ packages/format/test/naming.scan.test.ts (1 test) 45ms
+ ✓ packages/webgpu/test/png-rgba.test.ts (5 tests) 29ms
+verify-evidence-sha: docs/delivery/t6-logs/pnpm-test.txt META dirty=true is not allowed
+ ✓ packages/format/test/schema.test.ts (9 tests) 6ms
+verify-evidence-sha: t6-evidence.md must not use a mutable /pull/<n>/checks URL; cite actions/runs/<id> and the commit SHA
+ ✓ packages/cli/test/inspect.test.ts (1 test) 22ms
+verify-evidence-sha: t6 evidence commit 061a4774a31e3ab49082b28791f8bdb012f59246 is not HEAD (2821bf14df7259ca4433a15393fdcb8537946074) or an ancestor of HEAD
+verify-evidence-sha: docs/delivery/t6-logs/pnpm-test.txt META 061a4774a31e3ab49082b28791f8bdb012f59246 is not HEAD (2821bf14df7259ca4433a15393fdcb8537946074) or an ancestor of HEAD
+ ✓ packages/webgpu/test/reserved-words.test.ts (1 test) 11ms
+ ✓ packages/format/test/parse.malformed.test.ts (18 tests) 10ms
+verify-evidence-sha: t6 evidence commit 1c2e6988b7abd1af4173d9c0b879137f1baed608 is not HEAD (6425fdbc6be5754585e8774bdfd372d9f820f185) or an ancestor of HEAD
+verify-evidence-sha: docs/delivery/t6-logs/pnpm-test.txt META 1c2e6988b7abd1af4173d9c0b879137f1baed608 is not HEAD (6425fdbc6be5754585e8774bdfd372d9f820f185) or an ancestor of HEAD
+ok
+ ✓ packages/cli/test/encode.test.ts (4 tests) 8ms
+ ✓ packages/webgpu/test/mlp.test.ts (3 tests) 9ms
+ ✓ packages/format/test/exports.test.ts (4 tests) 7ms
+ ✓ packages/format/test/repo-binaries.test.ts (1 test) 13ms
+ ✓ packages/format/test/extension.semantic.test.ts (9 tests) 5ms
+ ✓ packages/format/test/layout.test.ts (3 tests) 4ms
+ ✓ packages/webgpu/test/bc1.test.ts (3 tests) 3ms
+ ✓ packages/webgpu/test/conventions.test.ts (4 tests) 3ms
+verify-evidence-sha: t5 evidence commit 348f5433952abf310b4f05c42e394cdae50c2739 is not HEAD (b20451f0fd8fd0a83fc0513e9cbbe49627c38117) or an ancestor of HEAD
+verify-evidence-sha: docs/delivery/t5-logs/pnpm-test-webgpu.log META 348f5433952abf310b4f05c42e394cdae50c2739 is not HEAD (b20451f0fd8fd0a83fc0513e9cbbe49627c38117) or an ancestor of HEAD
+ ✓ packages/webgpu/test/capabilities.test.ts (5 tests) 3ms
+ ✓ packages/three/test/plugin.test.ts (2 tests) 3ms
+verify-evidence-sha: docs/delivery/t5-logs/pnpm-test-webgpu.log META dirty=true is not allowed
+verify-evidence-sha: t5-evidence.md must not use a mutable /pull/<n>/checks URL; cite actions/runs/<id> and the commit SHA
+verify-evidence-sha: t5 evidence commit 348f5433952abf310b4f05c42e394cdae50c2739 is not HEAD (8876ba1d947df29ee3057da6bf98c887f575f22c) or an ancestor of HEAD
+verify-evidence-sha: docs/delivery/t5-logs/pnpm-test-webgpu.log META 348f5433952abf310b4f05c42e394cdae50c2739 is not HEAD (8876ba1d947df29ee3057da6bf98c887f575f22c) or an ancestor of HEAD
+verify-evidence-sha: t6 evidence commit 9f12f6451218b8ed80be83880e56d62fad745d66 is not HEAD (970b56b1f7ed6b2a372880bbee96cd8032893d8f) or an ancestor of HEAD
+verify-evidence-sha: docs/delivery/t6-logs/pnpm-test.txt META 9f12f6451218b8ed80be83880e56d62fad745d66 is not HEAD (970b56b1f7ed6b2a372880bbee96cd8032893d8f) or an ancestor of HEAD
+ ✓ packages/cli/test/verify-evidence-sha.test.ts (19 tests) 3828ms
+
+ Test Files  22 passed (22)
+      Tests  105 passed (105)
+   Start at  09:07:27
+   Duration  4.13s (transform 766ms, setup 0ms, collect 1.57s, tests 5.78s, environment 3ms, prepare 1.34s)
+
+exit=0

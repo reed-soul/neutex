@@ -1,0 +1,15 @@
+# NEUTEX_EVIDENCE_META commit=b7b3584393c1288db57dda074f5f8be90dc77c22 dirty=false
+
+## pnpm -r typecheck
+Scope: 5 of 6 workspace projects
+packages/format typecheck$ tsc --noEmit
+packages/format typecheck: Done
+packages/cli typecheck$ tsc --noEmit
+packages/webgpu typecheck$ tsc --noEmit
+packages/cli typecheck: Done
+packages/webgpu typecheck: Done
+packages/three typecheck$ tsc --noEmit
+packages/three typecheck: Done
+apps/playground typecheck$ tsc --noEmit
+apps/playground typecheck: Done
+exit=0

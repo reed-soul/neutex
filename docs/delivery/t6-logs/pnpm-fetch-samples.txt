@@ -1,0 +1,17 @@
+# NEUTEX_EVIDENCE_META commit=b7b3584393c1288db57dda074f5f8be90dc77c22 dirty=false
+
+## pnpm fetch-samples
+
+> neutex@0.0.0 fetch-samples /agent/repos/neutex
+> node scripts/fetch-official-samples.mjs
+
+cache hit test1.tsnc
+test1.tsnc: bytes=27963545 expected=27963545 sha256=af182671ec5dde2d54191a4ae42a8e6038ba5f5025989b209725ea645289a0fc OK
+cache hit test2.tsnc
+test2.tsnc: bytes=27965817 expected=27965817 sha256=8cf1732b23e9d5177db2e410aa1a9d79485ef417858e433c4abd2cfa88eca3fd OK
+official sample sha256 verification passed
+exit=0
+
+total 54624
+-rw-r--r-- 1 ubuntu ubuntu 27963545 Dec 17 11:53 test1.tsnc
+-rw-r--r-- 1 ubuntu ubuntu 27965817 Dec 17 11:53 test2.tsnc

@@ -1,0 +1,7 @@
+# NEUTEX_EVIDENCE_META commit=b7b3584393c1288db57dda074f5f8be90dc77c22 dirty=false
+
+## source sizes
+-rw-r--r-- 1 ubuntu ubuntu  2169 Dec 18 09:07 /tmp/neutex-encoder-prototype/ptq.tsnc
+-rw-r--r-- 1 ubuntu ubuntu  2169 Dec 18 09:07 /tmp/neutex-encoder-prototype/qat.tsnc
+-rw-r--r-- 1 ubuntu ubuntu 12342 Dec 18 09:07 /tmp/neutex-encoder-prototype/source.bmp
+-rw-r--r-- 1 ubuntu ubuntu 10856 Dec 18 09:07 /tmp/neutex-encoder-prototype/source.png

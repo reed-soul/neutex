@@ -1,0 +1,81 @@
+# NEUTEX_EVIDENCE_META commit=b7b3584393c1288db57dda074f5f8be90dc77c22 dirty=false
+
+## prototype metrics (QAT vs PTQ, same 64x64 source, seed 7)
+wrote /tmp/neutex-encoder-prototype/metrics.json
+{
+  "source_png_bytes": 10856,
+  "source_bmp_bytes": 12342,
+  "source_png": "/tmp/neutex-encoder-prototype/source.png",
+  "source_bmp": "/tmp/neutex-encoder-prototype/source.bmp",
+  "wall_seconds": 9.089240307999717,
+  "ptq": {
+    "label": "ptq",
+    "qat": false,
+    "width": 64,
+    "height": 64,
+    "latent_width": 32,
+    "latent_height": 32,
+    "hidden": 16,
+    "steps": 400,
+    "seconds": 1.9307218320000175,
+    "final_mse": 0.00015783554408699274,
+    "float_latent_psnr_db": {
+      "R": 34.89115305016118,
+      "G": 40.913085138669764,
+      "B": 41.663111107894736,
+      "RGB": 38.018223366270064
+    },
+    "file_decode_psnr_db": {
+      "R": 32.68415244347344,
+      "G": 34.76269526588833,
+      "B": 37.10056791342102,
+      "RGB": 34.48573785745782
+    },
+    "constant_baseline_psnr_db": {
+      "R": 17.066077820357947,
+      "G": 16.536508241569198,
+      "B": 19.446491249347552,
+      "RGB": 17.51124457035488
+    },
+    "tsnc_bytes": 2169,
+    "self_rewrite_identical": true,
+    "note_float_psnr": "Quantization-free latent decode. This is NOT file quality.",
+    "tsnc_path": "/tmp/neutex-encoder-prototype/ptq.tsnc"
+  },
+  "qat": {
+    "label": "qat",
+    "qat": true,
+    "width": 64,
+    "height": 64,
+    "latent_width": 32,
+    "latent_height": 32,
+    "hidden": 16,
+    "steps": 400,
+    "seconds": 7.118624369999452,
+    "final_mse": 0.0003519223537296057,
+    "float_latent_psnr_db": {
+      "R": 34.89869456592761,
+      "G": 40.852989346941264,
+      "B": 41.21752855690042,
+      "RGB": 37.946054161124735
+    },
+    "file_decode_psnr_db": {
+      "R": 32.696181774616626,
+      "G": 34.8195112815477,
+      "B": 37.24106752871867,
+      "RGB": 34.53496977424162
+    },
+    "constant_baseline_psnr_db": {
+      "R": 17.066077820357947,
+      "G": 16.536508241569198,
+      "B": 19.446491249347552,
+      "RGB": 17.51124457035488
+    },
+    "tsnc_bytes": 2169,
+    "self_rewrite_identical": true,
+    "note_float_psnr": "Quantization-free latent decode. This is NOT file quality.",
+    "tsnc_path": "/tmp/neutex-encoder-prototype/qat.tsnc"
+  },
+  "warning": "file_decode_psnr_db is the quality of the written .tsnc after BC1. float_latent_psnr_db is not file quality."
+}
+exit=0

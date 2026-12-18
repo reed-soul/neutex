@@ -1,0 +1,35 @@
+# NEUTEX_EVIDENCE_META commit=b7b3584393c1288db57dda074f5f8be90dc77c22 dirty=false
+
+## packages/cli/bin/neutex.mjs --help
+Usage: neutex <command> [options]
+
+Commands:
+  prepare <input.glb|input.gltf> -o <out-dir>
+      Scan PBR materials, merge shared texture sets, write mapping.json
+      and a Windows tsnc_encoder input manifest. Does not decode pixels
+      with native image libraries; embedded images are copied as-is.
+
+  pack <input.glb|input.gltf> -o <output.glb|output.gltf>
+      --bundle <file.tsnc>     Repeatable; order is the root bundles index
+      --map <mapping.json>     From `neutex prepare` or hand-written
+      [--storage embed|uri]    Default embed
+      [--required]             Also list NEUTEX_texture_neural in extensionsRequired
+      [--force]                Overwrite the output file
+
+  encode --input <img> [-I <img> ...] -o <out.tsnc>
+      [--quality preview|low|medium|high]
+      [--depth N] [--iterations N]
+      [--activation RELU|SILU|GELU]
+      [--generate-mip-chain]
+      [--encoder-bin <path>]
+      Windows only: execFile official tsnc_encoder.exe. Other platforms
+      print an error and exit 2 without writing an output file.
+
+  inspect <file.tsnc>
+      Parse a .tsnc v2 file in strict mode and print a JSON summary.
+
+Official tsnc_encoder requires Windows 11 + D3D12. Neutex does not
+emulate that encoder on macOS or Linux. Encode on Windows, then pack
+on any platform.
+
+exit=0

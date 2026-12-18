@@ -1,0 +1,12 @@
+# NEUTEX_EVIDENCE_META commit=b7b3584393c1288db57dda074f5f8be90dc77c22 dirty=false
+
+## git rev-parse HEAD
+b7b3584393c1288db57dda074f5f8be90dc77c22
+## git status --porcelain (excluding docs/delivery while logs/docs are rewritten)
+(clean except docs/delivery)
+## node / pnpm / python
+v22.24.0
+9.15.9
+Python 3.12.3
+## uname
+Linux cursor 6.12.115+ #1 SMP PREEMPT_DYNAMIC Wed Dec 16 20:30:50 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
