@@ -1,4 +1,4 @@
-# NEUTEX_EVIDENCE_META commit=e1ae2ebaa599fd5bdc1a13c758416d8de76791d8 dirty=false
+# NEUTEX_EVIDENCE_META commit=d7dbcee84517bbec8d8fc7140b6598e7fc08965c dirty=false
 
 ## prototype metrics (QAT vs PTQ, same 64x64 source, seed 7)
 wrote /tmp/neutex-encoder-prototype/metrics.json
@@ -7,7 +7,7 @@ wrote /tmp/neutex-encoder-prototype/metrics.json
   "source_bmp_bytes": 12342,
   "source_png": "/tmp/neutex-encoder-prototype/source.png",
   "source_bmp": "/tmp/neutex-encoder-prototype/source.bmp",
-  "wall_seconds": 9.244029588999865,
+  "wall_seconds": 8.998897225000292,
   "ptq": {
     "label": "ptq",
     "qat": false,
@@ -17,7 +17,7 @@ wrote /tmp/neutex-encoder-prototype/metrics.json
     "latent_height": 32,
     "hidden": 16,
     "steps": 400,
-    "seconds": 1.9311981360001482,
+    "seconds": 1.9138238159998764,
     "final_mse": 0.00015783554408699274,
     "float_latent_psnr_db": {
       "R": 34.89115305016118,
@@ -51,7 +51,7 @@ wrote /tmp/neutex-encoder-prototype/metrics.json
     "latent_height": 32,
     "hidden": 16,
     "steps": 400,
-    "seconds": 7.27416319200006,
+    "seconds": 7.047484867000094,
     "final_mse": 0.0003519223537296057,
     "float_latent_psnr_db": {
       "R": 34.89869456592761,

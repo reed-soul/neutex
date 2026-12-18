@@ -1,14 +1,15 @@
-# NEUTEX_EVIDENCE_META commit=e1ae2ebaa599fd5bdc1a13c758416d8de76791d8 dirty=false
+# NEUTEX_EVIDENCE_META commit=d7dbcee84517bbec8d8fc7140b6598e7fc08965c dirty=false
 
-## official test1.tsnc and test2.tsnc pack via CLI on ancestor e1ae2ebaa599fd5bdc1a13c758416d8de76791d8
-## code at this SHA equals commit A 2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808
+## official test1.tsnc and test2.tsnc pack via CLI on ancestor d7dbcee84517bbec8d8fc7140b6598e7fc08965c
+## after merging origin/master (PR #2 squash cbb63181e58cee973b580d07e2bf2fa7c27c1ad3)
+## CLI implementation is unchanged vs commit A 2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808
 
 
 ======== test1.tsnc ========
 ## command
-node packages/cli/bin/neutex.mjs pack /tmp/neutex-cli-evidence/test1.tsnc-model.glb -o /tmp/neutex-cli-evidence/test1.tsnc-packed.glb --bundle .cache/tsnc-samples/test1.tsnc --map /tmp/neutex-cli-evidence/test1.tsnc-map.json --force
+/exec-daemon/node /agent/repos/neutex/packages/cli/bin/neutex.mjs pack /tmp/neutex-cli-evidence/test1.tsnc-model.glb -o /tmp/neutex-cli-evidence/test1.tsnc-packed.glb --bundle /agent/repos/neutex/.cache/tsnc-samples/test1.tsnc --map /tmp/neutex-cli-evidence/test1.tsnc-map.json --force
 ## argv
-["node","packages/cli/bin/neutex.mjs","pack","/tmp/neutex-cli-evidence/test1.tsnc-model.glb","-o","/tmp/neutex-cli-evidence/test1.tsnc-packed.glb","--bundle",".cache/tsnc-samples/test1.tsnc","--map","/tmp/neutex-cli-evidence/test1.tsnc-map.json","--force"]
+["/exec-daemon/node","/agent/repos/neutex/packages/cli/bin/neutex.mjs","pack","/tmp/neutex-cli-evidence/test1.tsnc-model.glb","-o","/tmp/neutex-cli-evidence/test1.tsnc-packed.glb","--bundle","/agent/repos/neutex/.cache/tsnc-samples/test1.tsnc","--map","/tmp/neutex-cli-evidence/test1.tsnc-map.json","--force"]
 packed /tmp/neutex-cli-evidence/test1.tsnc-packed.glb (1 bundle(s), validator errors=0 warnings=0)
 pack_exit=0
 ## ajv schema (spec/schema additionalProperties:false)
@@ -83,9 +84,9 @@ gltf-validator numErrors=0 numWarnings=0 numInfos=6 numHints=0
 
 ======== test2.tsnc ========
 ## command
-node packages/cli/bin/neutex.mjs pack /tmp/neutex-cli-evidence/test2.tsnc-model.glb -o /tmp/neutex-cli-evidence/test2.tsnc-packed.glb --bundle .cache/tsnc-samples/test2.tsnc --map /tmp/neutex-cli-evidence/test2.tsnc-map.json --force
+/exec-daemon/node /agent/repos/neutex/packages/cli/bin/neutex.mjs pack /tmp/neutex-cli-evidence/test2.tsnc-model.glb -o /tmp/neutex-cli-evidence/test2.tsnc-packed.glb --bundle /agent/repos/neutex/.cache/tsnc-samples/test2.tsnc --map /tmp/neutex-cli-evidence/test2.tsnc-map.json --force
 ## argv
-["node","packages/cli/bin/neutex.mjs","pack","/tmp/neutex-cli-evidence/test2.tsnc-model.glb","-o","/tmp/neutex-cli-evidence/test2.tsnc-packed.glb","--bundle",".cache/tsnc-samples/test2.tsnc","--map","/tmp/neutex-cli-evidence/test2.tsnc-map.json","--force"]
+["/exec-daemon/node","/agent/repos/neutex/packages/cli/bin/neutex.mjs","pack","/tmp/neutex-cli-evidence/test2.tsnc-model.glb","-o","/tmp/neutex-cli-evidence/test2.tsnc-packed.glb","--bundle","/agent/repos/neutex/.cache/tsnc-samples/test2.tsnc","--map","/tmp/neutex-cli-evidence/test2.tsnc-map.json","--force"]
 packed /tmp/neutex-cli-evidence/test2.tsnc-packed.glb (1 bundle(s), validator errors=0 warnings=0)
 pack_exit=0
 ## ajv schema (spec/schema additionalProperties:false)

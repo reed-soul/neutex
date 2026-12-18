@@ -1,11 +1,11 @@
-# NEUTEX_EVIDENCE_META commit=e1ae2ebaa599fd5bdc1a13c758416d8de76791d8 dirty=false
+# NEUTEX_EVIDENCE_META commit=d7dbcee84517bbec8d8fc7140b6598e7fc08965c dirty=false
 
-Logs and CI evidence are bound to ancestor e1ae2ebaa599fd5bdc1a13c758416d8de76791d8.
-That tree is code-identical to commit A 2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808 (only docs/delivery/** changed after A).
-CI on the bound tree: https://github.com/reed-soul/neutex/actions/runs/50048799324 (head_sha=e1ae2ebaa599fd5bdc1a13c758416d8de76791d8).
+Logs and CI evidence are bound to ancestor d7dbcee84517bbec8d8fc7140b6598e7fc08965c.
+That tree includes: merge of origin/master cbb63181e58cee973b580d07e2bf2fa7c27c1ad3 (a21ed225187e2d6c981acb0e724f9baf3c21a5c5), lockfile regen, and the evidence-SHA verifier extension.
+CLI / encoder-prototype implementation is unchanged vs commit A 2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808.
 This follow-up commit only changes docs/delivery/**.
 
-## git diff --stat 07bef7be3ad7c673286469b7b52a93b6fe2445e9...2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808  (commit A)
+## git diff --stat 07bef7be3ad7c673286469b7b52a93b6fe2445e9...2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808  (commit A, original CLI work)
  docs/delivery/t6-contract.md                       | 132 +++++++++
  docs/delivery/t6-encoder-feasibility.md            | 132 +++++++++
  docs/delivery/t6-evidence.md                       | 130 ++++++++
@@ -69,51 +69,122 @@ This follow-up commit only changes docs/delivery/**.
  pnpm-lock.yaml                                     |  39 +++
  61 files changed, 5273 insertions(+)
 
-## git diff --stat 2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808...e1ae2ebaa599fd5bdc1a13c758416d8de76791d8  (commit B, docs only)
- docs/delivery/t6-evidence.md            | 18 ++++----
- docs/delivery/t6-logs/git-diff-stat.txt | 76 +++++----------------------------
- docs/delivery/t6-status.md              | 26 +++++------
- 3 files changed, 34 insertions(+), 86 deletions(-)
-
-## git diff --stat e1ae2ebaa599fd5bdc1a13c758416d8de76791d8  (this docs-only working tree vs bound ancestor)
- docs/delivery/t6-evidence.md                       | 211 +++++++++++++++++----
+## git diff --stat 2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808...d7dbcee84517bbec8d8fc7140b6598e7fc08965c  (merge master + lockfile + verifier + t5 SHA rebind)
+ .github/workflows/ci.yml                           |   5 +
+ .gitignore                                         |   1 +
+ README.md                                          |  30 +-
+ apps/playground/index.html                         |  62 ++
+ apps/playground/package.json                       |  29 +
+ apps/playground/public/favicon.svg                 |   4 +
+ apps/playground/src/main.ts                        | 297 +++++++++
+ apps/playground/src/scene.ts                       |  95 +++
+ apps/playground/src/style.css                      | 143 +++++
+ apps/playground/tsconfig.json                      |  11 +
+ apps/playground/vite.config.ts                     |  60 ++
+ docs/delivery/t5-contract.md                       |  80 +++
+ docs/delivery/t5-evidence.md                       | 324 ++++++++++
+ docs/delivery/t5-logs/format-spec.diff             |   0
+ docs/delivery/t5-logs/git-diff-stat.txt            |  77 +++
+ docs/delivery/t5-logs/git-ls-files-tsnc.txt        |   0
+ docs/delivery/t5-logs/playground-vite-build.txt    |  22 +
+ docs/delivery/t5-logs/pnpm-install-frozen.txt      |   5 +
+ docs/delivery/t5-logs/pnpm-test-webgpu.log         | 672 +++++++++++++++++++++
+ docs/delivery/t5-logs/pnpm-test.txt                | 267 ++++++++
+ docs/delivery/t5-logs/pnpm-typecheck.txt           |   9 +
+ docs/delivery/t5-research.md                       |  93 +++
+ .../t5-screenshots/playground-fallback.png         | Bin 0 -> 80149 bytes
+ docs/delivery/t5-screenshots/playground-test1.png  | Bin 0 -> 221660 bytes
+ docs/delivery/t5-screenshots/playground-test2.png  | Bin 0 -> 215586 bytes
+ docs/delivery/t5-status.md                         |  34 ++
+ docs/delivery/t6-evidence.md                       | 213 +++++--
  docs/delivery/t6-logs/cli-help.txt                 |   2 +-
  docs/delivery/t6-logs/encode-linux.txt             |   6 +-
  docs/delivery/t6-logs/environment.txt              |  13 +-
  docs/delivery/t6-logs/git-diff-format-spec.txt     |   2 +-
- docs/delivery/t6-logs/git-diff-stat.txt            |  21 +-
+ docs/delivery/t6-logs/git-diff-stat.txt            | 122 ++--
  docs/delivery/t6-logs/git-ls-files-tsnc.txt        |   2 +-
- docs/delivery/t6-logs/official-pack-cli.txt        | 164 +++++++++++++++-
+ docs/delivery/t6-logs/official-pack-cli.txt        | 164 ++++-
  docs/delivery/t6-logs/pnpm-fetch-samples.txt       |   3 +-
  docs/delivery/t6-logs/pnpm-install.txt             |   4 +-
- docs/delivery/t6-logs/pnpm-test.txt                |  58 +++---
+ docs/delivery/t6-logs/pnpm-test.txt                |  58 +-
  docs/delivery/t6-logs/pnpm-typecheck.txt           |   4 +-
- docs/delivery/t6-logs/prepare-pack-cli.txt         |  46 +----
- docs/delivery/t6-logs/prototype-inspect.txt        |  77 +-------
+ docs/delivery/t6-logs/prepare-pack-cli.txt         |  46 +-
+ docs/delivery/t6-logs/prototype-inspect.txt        |  77 +--
  docs/delivery/t6-logs/prototype-metrics.txt        |  12 +-
  .../t6-logs/prototype-official-roundtrip.txt       |   2 +-
  docs/delivery/t6-logs/prototype-sizes.txt          |  10 +-
- docs/delivery/t6-logs/prototype-strict-parse.txt   | 159 ++--------------
- docs/delivery/t6-status.md                         |  20 +-
- 19 files changed, 449 insertions(+), 367 deletions(-)
+ docs/delivery/t6-logs/prototype-strict-parse.txt   | 159 +----
+ docs/delivery/t6-status.md                         |  36 +-
+ package.json                                       |   4 +
+ packages/three/README.md                           |   7 +
+ packages/three/package.json                        |  38 ++
+ packages/three/src/heatmap.ts                      |  93 +++
+ packages/three/src/index.ts                        |  21 +
+ packages/three/src/material.ts                     | 196 ++++++
+ packages/three/src/plugin.ts                       | 188 ++++++
+ packages/three/src/textures.ts                     | 159 +++++
+ packages/three/test/plugin.test.ts                 |  28 +
+ packages/three/tsconfig.json                       |  11 +
+ packages/webgpu/README.md                          |  21 +
+ packages/webgpu/package.json                       |  35 ++
+ packages/webgpu/src/capabilities.ts                | 172 ++++++
+ packages/webgpu/src/conventions.ts                 |  27 +
+ packages/webgpu/src/cpu/bc1.ts                     | 132 ++++
+ packages/webgpu/src/cpu/decode.ts                  |  65 ++
+ packages/webgpu/src/cpu/mlp.ts                     | 157 +++++
+ packages/webgpu/src/cpu/sample.ts                  |  58 ++
+ packages/webgpu/src/errors.ts                      |  23 +
+ packages/webgpu/src/gpu/chrome.ts                  |  76 +++
+ packages/webgpu/src/gpu/decode.ts                  | 398 ++++++++++++
+ packages/webgpu/src/gpu/resources.ts               | 205 +++++++
+ packages/webgpu/src/gpu/spec.ts                    |  68 +++
+ packages/webgpu/src/gpu/wgsl.ts                    | 462 ++++++++++++++
+ packages/webgpu/src/index.ts                       |  61 ++
+ packages/webgpu/src/metrics.ts                     |  73 +++
+ packages/webgpu/src/require.ts                     |  14 +
+ packages/webgpu/src/reserved-words.ts              | 203 +++++++
+ packages/webgpu/test/bc1.test.ts                   |  34 ++
+ packages/webgpu/test/browser/index.html            |  12 +
+ packages/webgpu/test/browser/main.ts               | 136 +++++
+ packages/webgpu/test/capabilities.test.ts          |  41 ++
+ packages/webgpu/test/conventions.test.ts           |  33 +
+ packages/webgpu/test/gpu.webgpu.test.ts            | 186 ++++++
+ packages/webgpu/test/helpers/build.ts              | 155 +++++
+ packages/webgpu/test/helpers/canvas-pixels.ts      | 102 ++++
+ packages/webgpu/test/helpers/harness.ts            | 108 ++++
+ packages/webgpu/test/helpers/png-rgba.ts           | 390 ++++++++++++
+ packages/webgpu/test/mlp.test.ts                   |  65 ++
+ packages/webgpu/test/playground.webgpu.test.ts     | 234 +++++++
+ packages/webgpu/test/png-rgba.test.ts              | 106 ++++
+ packages/webgpu/test/reserved-words.test.ts        |  34 ++
+ packages/webgpu/tsconfig.json                      |  10 +
+ pnpm-lock.yaml                                     | 383 ++++++++----
+ pnpm-workspace.yaml                                |   1 +
+ scripts/evidence-meta.mjs                          |  26 +
+ scripts/run-webgpu-tests.mjs                       |  28 +
+ scripts/verify-evidence-sha.mjs                    | 251 ++++++++
+ vitest.config.ts                                   |   1 +
+ vitest.webgpu.config.ts                            |  12 +
+ 95 files changed, 8040 insertions(+), 558 deletions(-)
 
-## git diff --name-only e1ae2ebaa599fd5bdc1a13c758416d8de76791d8  (must be only docs/delivery/**)
-docs/delivery/t6-evidence.md
-docs/delivery/t6-logs/cli-help.txt
-docs/delivery/t6-logs/encode-linux.txt
-docs/delivery/t6-logs/environment.txt
-docs/delivery/t6-logs/git-diff-format-spec.txt
-docs/delivery/t6-logs/git-diff-stat.txt
-docs/delivery/t6-logs/git-ls-files-tsnc.txt
-docs/delivery/t6-logs/official-pack-cli.txt
-docs/delivery/t6-logs/pnpm-fetch-samples.txt
-docs/delivery/t6-logs/pnpm-install.txt
-docs/delivery/t6-logs/pnpm-test.txt
-docs/delivery/t6-logs/pnpm-typecheck.txt
-docs/delivery/t6-logs/prepare-pack-cli.txt
-docs/delivery/t6-logs/prototype-inspect.txt
-docs/delivery/t6-logs/prototype-metrics.txt
-docs/delivery/t6-logs/prototype-official-roundtrip.txt
-docs/delivery/t6-logs/prototype-sizes.txt
-docs/delivery/t6-logs/prototype-strict-parse.txt
-docs/delivery/t6-status.md
+## git diff --stat d7dbcee84517bbec8d8fc7140b6598e7fc08965c  (this docs-only working tree vs bound ancestor)
+ docs/delivery/t6-evidence.md                       |  31 +++--
+ docs/delivery/t6-logs/cli-help.txt                 |   2 +-
+ docs/delivery/t6-logs/encode-linux.txt             |   2 +-
+ docs/delivery/t6-logs/environment.txt              |  10 +-
+ docs/delivery/t6-logs/git-diff-format-spec.txt     |   2 +-
+ docs/delivery/t6-logs/git-diff-stat.txt            | 133 ++++++++++++++-------
+ docs/delivery/t6-logs/git-ls-files-tsnc.txt        |   2 +-
+ docs/delivery/t6-logs/official-pack-cli.txt        |  15 +--
+ docs/delivery/t6-logs/pnpm-fetch-samples.txt       |   2 +-
+ docs/delivery/t6-logs/pnpm-install.txt             |   6 +-
+ docs/delivery/t6-logs/pnpm-test.txt                |  63 +++++-----
+ docs/delivery/t6-logs/pnpm-typecheck.txt           |  10 +-
+ docs/delivery/t6-logs/prepare-pack-cli.txt         |   8 +-
+ docs/delivery/t6-logs/prototype-inspect.txt        |   2 +-
+ docs/delivery/t6-logs/prototype-metrics.txt        |   8 +-
+ .../t6-logs/prototype-official-roundtrip.txt       |   2 +-
+ docs/delivery/t6-logs/prototype-sizes.txt          |  10 +-
+ docs/delivery/t6-logs/prototype-strict-parse.txt   |   2 +-
+ docs/delivery/t6-status.md                         |  28 ++---
+ 19 files changed, 200 insertions(+), 138 deletions(-)
