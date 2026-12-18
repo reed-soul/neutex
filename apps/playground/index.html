@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>neutex playground</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#views">Skip to views</a>
+    <header class="top">
+      <div class="brand">
+        <h1>neutex playground</h1>
+        <p class="lede">Hardware BC1, rg32uint software decode, and a difference heatmap. Geometry is procedural. Official samples stay out of git.</p>
+      </div>
+      <form class="toolbar" id="controls" aria-label="Decode controls">
+        <label>
+          Sample
+          <select id="sample" name="sample">
+            <option value="test1.tsnc">test1.tsnc</option>
+            <option value="test2.tsnc">test2.tsnc</option>
+          </select>
+        </label>
+        <label>
+          Geometry
+          <select id="geometry" name="geometry">
+            <option value="sphere">Sphere</option>
+            <option value="box">Box</option>
+            <option value="plane">Plane</option>
+            <option value="knot">Torus knot</option>
+          </select>
+        </label>
+        <label>
+          Path
+          <select id="path" name="path">
+            <option value="auto">Auto (capability tier)</option>
+            <option value="bc1">Force BC1 hardware</option>
+            <option value="rg32uint">Force rg32uint software</option>
+            <option value="fallback">Force core-texture fallback</option>
+          </select>
+        </label>
+        <p class="status" id="status" role="status">Starting…</p>
+      </form>
+    </header>
+    <main id="views" class="views">
+      <section class="view" aria-labelledby="label-bc1">
+        <h2 id="label-bc1">BC1 hardware</h2>
+        <canvas id="view-bc1" width="640" height="480"></canvas>
+      </section>
+      <section class="view" aria-labelledby="label-soft">
+        <h2 id="label-soft">rg32uint software</h2>
+        <canvas id="view-soft" width="640" height="480"></canvas>
+      </section>
+      <section class="view" aria-labelledby="label-heat">
+        <h2 id="label-heat">Difference heatmap</h2>
+        <canvas id="view-heat" width="640" height="480"></canvas>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

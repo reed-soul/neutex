@@ -1,0 +1,29 @@
+{
+  "name": "@neutex/playground",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Vite demo comparing neutex BC1 hardware decode, rg32uint software decode, and a difference heatmap",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@neutex/format": "workspace:*",
+    "@neutex/three": "workspace:*",
+    "@neutex/webgpu": "workspace:*",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "@webgpu/types": "0.1.74",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  }
+}

@@ -1,0 +1,9 @@
+Scope: 4 of 5 workspace projects
+packages/format typecheck$ tsc --noEmit
+packages/format typecheck: Done
+packages/webgpu typecheck$ tsc --noEmit
+packages/webgpu typecheck: Done
+packages/three typecheck$ tsc --noEmit
+packages/three typecheck: Done
+apps/playground typecheck$ tsc --noEmit
+apps/playground typecheck: Done

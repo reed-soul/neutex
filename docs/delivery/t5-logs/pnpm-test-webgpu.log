@@ -1,0 +1,672 @@
+# NEUTEX_EVIDENCE_META commit=c7a6a7d836efce002232ec58eb7e7146d1a3be10 dirty=false
+
+ RUN  v3.2.7 /agent/repos/neutex
+
+stdout | packages/webgpu/test/playground.webgpu.test.ts > playground WebGPURenderer > renders test1 and test2 comparison views without blank canvases or page errors
+PLAYGROUND_STATUS_TEST1 test1.tsnc layers=3 out=9 adapter=google/swiftshader software=true bc=true no pageerror/device.lost
+
+stdout | packages/webgpu/test/playground.webgpu.test.ts > playground WebGPURenderer > renders test1 and test2 comparison views without blank canvases or page errors
+CANVAS_PIXELS {"label":"test1 #view-bc1","width":488,"height":367,"background":{"r":7,"g":11,"b":22},"channelDelta":16,"pixelCount":179096,"nonBackgroundCount":80594,"nonBackgroundRatio":0.4500044668780989}
+CANVAS_PIXELS {"label":"test1 #view-soft","width":488,"height":367,"background":{"r":7,"g":11,"b":22},"channelDelta":16,"pixelCount":179096,"nonBackgroundCount":80594,"nonBackgroundRatio":0.4500044668780989}
+
+stdout | packages/webgpu/test/playground.webgpu.test.ts > playground WebGPURenderer > renders test1 and test2 comparison views without blank canvases or page errors
+PLAYGROUND_DEBUG_TEST1 {"lost":[],"pageErrors":[],"bc1Error":"","softError":"","bc1CompiledLen":6752,"softCompiledLen":8851,"bc1Calls":1,"softCalls":1,"bc1Snippet":"// Three.js r187 - Node System\n\n// global\ndiagnostic( off, derivative_uniformity );\n\n\n// directives\n\n\n// structs\n\nstruct OutputStruct {\n\t@location( 0 ) color: vec4<f32>\n};\nvar<private> output : OutputStruct;\n\n// uniforms\n@binding( 0 ) @group( 1 ) var nodeUniform0_sampler : sampler;\n@binding( 1 ) @group( 1 ) var nodeUniform0 : texture_2d<f32>;\n@binding( 2 ) @group( 1 ) var nodeUniform1_sampler : sa","consoleErrors":[]}
+
+stdout | packages/webgpu/test/playground.webgpu.test.ts > playground WebGPURenderer > renders test1 and test2 comparison views without blank canvases or page errors
+CANVAS_PIXELS {"label":"test2 #view-bc1","width":488,"height":367,"background":{"r":7,"g":11,"b":22},"channelDelta":16,"pixelCount":179096,"nonBackgroundCount":80583,"nonBackgroundRatio":0.44994304730423906}
+CANVAS_PIXELS {"label":"test2 #view-soft","width":488,"height":367,"background":{"r":7,"g":11,"b":22},"channelDelta":16,"pixelCount":179096,"nonBackgroundCount":80583,"nonBackgroundRatio":0.44994304730423906}
+
+stdout | packages/webgpu/test/playground.webgpu.test.ts > playground WebGPURenderer > renders test1 and test2 comparison views without blank canvases or page errors
+PLAYGROUND_STATUS_TEST2 test2.tsnc layers=3 out=9 adapter=google/swiftshader software=true bc=true no pageerror/device.lost
+
+stdout | packages/webgpu/test/playground.webgpu.test.ts > playground WebGPURenderer > degrades to core-texture fallback when forced
+PLAYGROUND_FALLBACK_TITLES ["Tier 3 fallback (core texture)","Tier 3 fallback (core texture)","Tier 3 fallback (core texture)"]
+
+stdout | packages/webgpu/test/playground.webgpu.test.ts > playground WebGPURenderer > loads a NEUTEX_texture_neural glTF through GLTFLoader.register
+GLTF_PLUGIN {"ok":true,"materialName":"neutex-gltf-fixture","path":"rg32uint"}
+
+ ✓ packages/webgpu/test/playground.webgpu.test.ts (3 tests) 92798ms
+   ✓ playground WebGPURenderer > renders test1 and test2 comparison views without blank canvases or page errors  84819ms
+   ✓ playground WebGPURenderer > degrades to core-texture fallback when forced  5809ms
+stdout | packages/webgpu/test/gpu.webgpu.test.ts > real WebGPU execution > compiles WGSL, reads back GPU results, and matches CPU on a synthetic bundle
+WEBGPU_ADAPTER {
+  "chromeVersion": "Google Chrome 157.0.8103.50",
+  "launch": [
+    "--no-sandbox",
+    "--enable-unsafe-webgpu",
+    "--enable-features=Vulkan",
+    "--use-angle=vulkan",
+    "--headless=new",
+    "--disable-dev-shm-usage"
+  ],
+  "icd": "/opt/google/chrome/vk_swiftshader_icd.json",
+  "adapter": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "isSoftwareAdapter": true,
+    "features": [
+      "depth32float-stencil8",
+      "rg11b10ufloat-renderable",
+      "bgra8unorm-storage",
+      "texture-compression-bc",
+      "core-features-and-limits",
+      "chromium-experimental-sampling-resource-table",
+      "chromium-experimental-timestamp-query-inside-passes",
+      "float32-filterable",
+      "indirect-first-instance",
+      "texture-compression-astc-sliced-3d",
+      "float32-blendable",
+      "subgroup-size-control",
+      "texture-compression-unaligned",
+      "texture-compression-astc",
+      "texture-compression-etc2",
+      "depth-clip-control",
+      "texture-compression-bc-sliced-3d",
+      "timestamp-query",
+      "clip-distances",
+      "texture-component-swizzle",
+      "subgroups"
+    ],
+    "hasBc": true,
+    "isFallbackAdapter": true
+  }
+}
+
+stdout | packages/webgpu/test/gpu.webgpu.test.ts > real WebGPU execution > compiles WGSL, reads back GPU results, and matches CPU on a synthetic bundle
+SYNTHETIC_BC1_VS_CPU {
+  "filter": "bilinear",
+  "mipLevel": 0,
+  "grid": "8x8",
+  "samples": 384,
+  "outputCount": 6,
+  "maxAbsErr": 0.00021284818649291992,
+  "mae": 0.00009939074516296387,
+  "psnr": 78.2486814257723,
+  "channels": [
+    {
+      "channel": 0,
+      "maxAbsErr": 0.0001016855239868164,
+      "mae": 0.0001016855239868164,
+      "psnr": 79.8548173820809
+    },
+    {
+      "channel": 1,
+      "maxAbsErr": 0.00014847517013549805,
+      "mae": 0.00014847517013549805,
+      "psnr": 76.56692336798085
+    },
+    {
+      "channel": 2,
+      "maxAbsErr": 0.00021284818649291992,
+      "mae": 0.00021284818649291992,
+      "psnr": 73.43860091485533
+    },
+    {
+      "channel": 3,
+      "maxAbsErr": 0.0001068115234375,
+      "mae": 0.0001068115234375,
+      "psnr": 79.42763781218885
+    },
+    {
+      "channel": 4,
+      "maxAbsErr": 0.000026524066925048828,
+      "mae": 0.000026524066925048828,
+      "psnr": 91.52719769909234
+    },
+    {
+      "channel": 5,
+      "maxAbsErr": 0,
+      "mae": 0,
+      "psnr": "Infinity"
+    }
+  ]
+}
+
+stdout | packages/webgpu/test/gpu.webgpu.test.ts > real WebGPU execution > uploads official 4096² / 2048² mip chains and reports reconstruction error
+TEST1_RG32UINT_VS_CPU {
+  "filter": "bilinear",
+  "mipLevel": 0,
+  "grid": "16x16",
+  "samples": 2304,
+  "outputCount": 9,
+  "maxAbsErr": 5.178153514862061e-7,
+  "mae": 4.460485393388404e-8,
+  "psnr": 142.5393083251058,
+  "channels": [
+    {
+      "channel": 0,
+      "maxAbsErr": 5.178153514862061e-7,
+      "mae": 1.1517840903252363e-7,
+      "psnr": 136.6786606259668
+    },
+    {
+      "channel": 1,
+      "maxAbsErr": 2.384185791015625e-7,
+      "mae": 5.8498699218034744e-8,
+      "psnr": 142.05252094982123
+    },
+    {
+      "channel": 2,
+      "maxAbsErr": 3.5762786865234375e-7,
+      "mae": 7.619382813572884e-8,
+      "psnr": 140.2665028206541
+    },
+    {
+      "channel": 3,
+      "maxAbsErr": 1.1920928955078125e-7,
+      "mae": 2.0954757928848267e-8,
+      "psnr": 149.82618493791247
+    },
+    {
+      "channel": 4,
+      "maxAbsErr": 1.1920928955078125e-7,
+      "mae": 3.7136487662792206e-8,
+      "psnr": 145.81792796881723
+    },
+    {
+      "channel": 5,
+      "maxAbsErr": 0,
+      "mae": 0,
+      "psnr": "Infinity"
+    },
+    {
+      "channel": 6,
+      "maxAbsErr": 2.980232238769531e-7,
+      "mae": 6.915070116519928e-8,
+      "psnr": 140.80252934793637
+    },
+    {
+      "channel": 7,
+      "maxAbsErr": 8.940696716308594e-8,
+      "mae": 2.4330802261829376e-8,
+      "psnr": 149.75439909164123
+    },
+    {
+      "channel": 8,
+      "maxAbsErr": 0,
+      "mae": 0,
+      "psnr": "Infinity"
+    }
+  ]
+}
+TEST1_BC1_VS_CPU {
+  "filter": "bilinear",
+  "mipLevel": 0,
+  "grid": "16x16",
+  "samples": 2304,
+  "outputCount": 9,
+  "maxAbsErr": 0.00024402141571044922,
+  "mae": 0.0000761415010654471,
+  "psnr": 79.52002372568737,
+  "channels": [
+    {
+      "channel": 0,
+      "maxAbsErr": 0.0002416372299194336,
+      "mae": 0.00010048867261502892,
+      "psnr": 78.04668870897675
+    },
+    {
+      "channel": 1,
+      "maxAbsErr": 0.00024312734603881836,
+      "mae": 0.00010017829481512308,
+      "psnr": 78.14679116615989
+    },
+    {
+      "channel": 2,
+      "maxAbsErr": 0.0002372264862060547,
+      "mae": 0.00010068906703963876,
+      "psnr": 78.34989720006152
+    },
+    {
+      "channel": 3,
+      "maxAbsErr": 0.00024276971817016602,
+      "mae": 0.00009356311056762934,
+      "psnr": 78.8529518179102
+    },
+    {
+      "channel": 4,
+      "maxAbsErr": 0.0002434849739074707,
+      "mae": 0.00010637345258146524,
+      "psnr": 77.86075130404426
+    },
+    {
+      "channel": 5,
+      "maxAbsErr": 0,
+      "mae": 0,
+      "psnr": "Infinity"
+    },
+    {
+      "channel": 6,
+      "maxAbsErr": 0.00024402141571044922,
+      "mae": 0.0001241401769220829,
+      "psnr": 76.83435829597067
+    },
+    {
+      "channel": 7,
+      "maxAbsErr": 0.00012201070785522461,
+      "mae": 0.00005984073504805565,
+      "psnr": 83.20853623649259
+    },
+    {
+      "channel": 8,
+      "maxAbsErr": 0,
+      "mae": 0,
+      "psnr": "Infinity"
+    }
+  ]
+}
+TEST1_BC1_VS_RG32UINT {
+  "filter": "bilinear",
+  "mipLevel": 0,
+  "grid": "16x16",
+  "samples": 2304,
+  "outputCount": 9,
+  "maxAbsErr": 0.00024402141571044922,
+  "mae": 0.00007614330388605595,
+  "psnr": 79.51995351439297,
+  "channels": [
+    {
+      "channel": 0,
+      "maxAbsErr": 0.0002416372299194336,
+      "mae": 0.00010049570119008422,
+      "psnr": 78.04660184480909
+    },
+    {
+      "channel": 1,
+      "maxAbsErr": 0.00024306774139404297,
+      "mae": 0.00010017940076068044,
+      "psnr": 78.14680796659142
+    },
+    {
+      "channel": 2,
+      "maxAbsErr": 0.00023704767227172852,
+      "mae": 0.00010069808922708035,
+      "psnr": 78.34957215925084
+    },
+    {
+      "channel": 3,
+      "maxAbsErr": 0.00024276971817016602,
+      "mae": 0.00009355961810797453,
+      "psnr": 78.85302835525995
+    },
+    {
+      "channel": 4,
+      "maxAbsErr": 0.0002435445785522461,
+      "mae": 0.00010637217201292515,
+      "psnr": 77.86081682454645
+    },
+    {
+      "channel": 5,
+      "maxAbsErr": 0,
+      "mae": 0,
+      "psnr": "Infinity"
+    },
+    {
+      "channel": 6,
+      "maxAbsErr": 0.00024402141571044922,
+      "mae": 0.0001241436693817377,
+      "psnr": 76.83421866470036
+    },
+    {
+      "channel": 7,
+      "maxAbsErr": 0.00012201070785522461,
+      "mae": 0.00005984108429402113,
+      "psnr": 83.20845782532513
+    },
+    {
+      "channel": 8,
+      "maxAbsErr": 0,
+      "mae": 0,
+      "psnr": "Infinity"
+    }
+  ]
+}
+
+stdout | packages/webgpu/test/gpu.webgpu.test.ts > real WebGPU execution > uploads official test1 tail mips 2x2 and 1x1
+TEST1_TAIL_MIPS {
+  "mip11": {
+    "uncapturedErrors": [],
+    "compare": {
+      "samples": 144,
+      "outputCount": 9,
+      "maxAbsErr": 2.384185791015625e-7,
+      "mae": 5.380974875556098e-8,
+      "psnr": 141.469044412098,
+      "channels": [
+        {
+          "channel": 0,
+          "maxAbsErr": 2.384185791015625e-7,
+          "mae": 9.685754776000977e-8,
+          "psnr": 138.08461734512764
+        },
+        {
+          "channel": 1,
+          "maxAbsErr": 2.384185791015625e-7,
+          "mae": 1.1548399925231934e-7,
+          "psnr": 136.94518382205928
+        },
+        {
+          "channel": 2,
+          "maxAbsErr": 1.7881393432617188e-7,
+          "mae": 5.960464477539063e-8,
+          "psnr": 142.06401743184801
+        },
+        {
+          "channel": 3,
+          "maxAbsErr": 5.960464477539063e-8,
+          "mae": 2.2351741790771484e-8,
+          "psnr": 148.75408524143378
+        },
+        {
+          "channel": 4,
+          "maxAbsErr": 1.1920928955078125e-7,
+          "mae": 7.078051567077637e-8,
+          "psnr": 141.35045834649137
+        },
+        {
+          "channel": 5,
+          "maxAbsErr": 0,
+          "mae": 0,
+          "psnr": "Infinity"
+        },
+        {
+          "channel": 6,
+          "maxAbsErr": 2.384185791015625e-7,
+          "mae": 8.568167686462402e-8,
+          "psnr": 139.29283904926234
+        },
+        {
+          "channel": 7,
+          "maxAbsErr": 5.960464477539063e-8,
+          "mae": 3.3527612686157227e-8,
+          "psnr": 147.5046978753508
+        },
+        {
+          "channel": 8,
+          "maxAbsErr": 0,
+          "mae": 0,
+          "psnr": "Infinity"
+        }
+      ]
+    }
+  },
+  "mip12": {
+    "uncapturedErrors": [],
+    "compare": {
+      "samples": 36,
+      "outputCount": 9,
+      "maxAbsErr": 5.960464477539063e-8,
+      "mae": 2.6490953233506943e-8,
+      "psnr": 148.59614256960145,
+      "channels": [
+        {
+          "channel": 0,
+          "maxAbsErr": 5.960464477539063e-8,
+          "mae": 5.960464477539063e-8,
+          "psnr": 144.49439791871097
+        },
+        {
+          "channel": 1,
+          "maxAbsErr": 5.960464477539063e-8,
+          "mae": 5.960464477539063e-8,
+          "psnr": 144.49439791871097
+        },
+        {
+          "channel": 2,
+          "maxAbsErr": 0,
+          "mae": 0,
+          "psnr": "Infinity"
+        },
+        {
+          "channel": 3,
+          "maxAbsErr": 2.9802322387695312e-8,
+          "mae": 2.9802322387695312e-8,
+          "psnr": 150.5149978319906
+        },
+        {
+          "channel": 4,
+          "maxAbsErr": 5.960464477539063e-8,
+          "mae": 5.960464477539063e-8,
+          "psnr": 144.49439791871097
+        },
+        {
+          "channel": 5,
+          "maxAbsErr": 0,
+          "mae": 0,
+          "psnr": "Infinity"
+        },
+        {
+          "channel": 6,
+          "maxAbsErr": 0,
+          "mae": 0,
+          "psnr": "Infinity"
+        },
+        {
+          "channel": 7,
+          "maxAbsErr": 2.9802322387695312e-8,
+          "mae": 2.9802322387695312e-8,
+          "psnr": 150.5149978319906
+        },
+        {
+          "channel": 8,
+          "maxAbsErr": 0,
+          "mae": 0,
+          "psnr": "Infinity"
+        }
+      ]
+    }
+  }
+}
+
+stdout | packages/webgpu/test/gpu.webgpu.test.ts > real WebGPU execution > reports reconstruction error for test2 on both paths
+TEST2_RG32UINT_VS_CPU {
+  "filter": "bilinear",
+  "mipLevel": 0,
+  "grid": "16x16",
+  "samples": 2304,
+  "outputCount": 9,
+  "maxAbsErr": 2.384185791015625e-7,
+  "mae": 3.0388441195504534e-8,
+  "psnr": 146.1329551305288,
+  "channels": [
+    {
+      "channel": 0,
+      "maxAbsErr": 2.384185791015625e-7,
+      "mae": 4.82905306853354e-8,
+      "psnr": 143.88296455228
+    },
+    {
+      "channel": 1,
+      "maxAbsErr": 2.384185791015625e-7,
+      "mae": 6.146728992462158e-8,
+      "psnr": 141.67705312516173
+    },
+    {
+      "channel": 2,
+      "maxAbsErr": 1.7881393432617188e-7,
+      "mae": 4.173489287495613e-8,
+      "psnr": 145.0949663050052
+    },
+    {
+      "channel": 3,
+      "maxAbsErr": 1.4901161193847656e-7,
+      "mae": 3.015156835317612e-8,
+      "psnr": 147.1388455333718
+    },
+    {
+      "channel": 4,
+      "maxAbsErr": 1.1920928955078125e-7,
+      "mae": 2.561137080192566e-8,
+      "psnr": 148.55513695426438
+    },
+    {
+      "channel": 5,
+      "maxAbsErr": 0,
+      "mae": 0,
+      "psnr": "Infinity"
+    },
+    {
+      "channel": 6,
+      "maxAbsErr": 1.7881393432617188e-7,
+      "mae": 4.237517714500427e-8,
+      "psnr": 144.49439791871097
+    },
+    {
+      "channel": 7,
+      "maxAbsErr": 8.940696716308594e-8,
+      "mae": 2.3865140974521637e-8,
+      "psnr": 149.72601373033723
+    },
+    {
+      "channel": 8,
+      "maxAbsErr": 0,
+      "mae": 0,
+      "psnr": "Infinity"
+    }
+  ]
+}
+TEST2_BC1_VS_CPU {
+  "filter": "bilinear",
+  "mipLevel": 0,
+  "grid": "16x16",
+  "samples": 2304,
+  "outputCount": 9,
+  "maxAbsErr": 0.00024330615997314453,
+  "mae": 0.0000729262125484335,
+  "psnr": 79.9178827714792,
+  "channels": [
+    {
+      "channel": 0,
+      "maxAbsErr": 0.00024235248565673828,
+      "mae": 0.00009716634667711332,
+      "psnr": 78.2765466714202
+    },
+    {
+      "channel": 1,
+      "maxAbsErr": 0.00024330615997314453,
+      "mae": 0.00009647739352658391,
+      "psnr": 78.43629203937982
+    },
+    {
+      "channel": 2,
+      "maxAbsErr": 0.00024324655532836914,
+      "mae": 0.0000906062196008861,
+      "psnr": 79.00520001171425
+    },
+    {
+      "channel": 3,
+      "maxAbsErr": 0.00024139881134033203,
+      "mae": 0.00009576848242431879,
+      "psnr": 78.74347722265567
+    },
+    {
+      "channel": 4,
+      "maxAbsErr": 0.00024330615997314453,
+      "mae": 0.00010284548625349998,
+      "psnr": 78.2880005920519
+    },
+    {
+      "channel": 5,
+      "maxAbsErr": 0.00007474422454833984,
+      "mae": 0.000006918096914887428,
+      "psnr": 95.26822357470975
+    },
+    {
+      "channel": 6,
+      "maxAbsErr": 0.00024181604385375977,
+      "mae": 0.00010491814464330673,
+      "psnr": 77.81759619841183
+    },
+    {
+      "channel": 7,
+      "maxAbsErr": 0.00012195110321044922,
+      "mae": 0.00006163574289530516,
+      "psnr": 83.07582169389607
+    },
+    {
+      "channel": 8,
+      "maxAbsErr": 0,
+      "mae": 0,
+      "psnr": "Infinity"
+    }
+  ]
+}
+TEST2_BC1_VS_RG32UINT {
+  "filter": "bilinear",
+  "mipLevel": 0,
+  "grid": "16x16",
+  "samples": 2304,
+  "outputCount": 9,
+  "maxAbsErr": 0.00024330615997314453,
+  "mae": 0.00007292627479829307,
+  "psnr": 79.91778603580279,
+  "channels": [
+    {
+      "channel": 0,
+      "maxAbsErr": 0.0002422928810119629,
+      "mae": 0.00009716591739561409,
+      "psnr": 78.27669101613924
+    },
+    {
+      "channel": 1,
+      "maxAbsErr": 0.00024330615997314453,
+      "mae": 0.00009647250408306718,
+      "psnr": 78.43663393442803
+    },
+    {
+      "channel": 2,
+      "maxAbsErr": 0.00024324655532836914,
+      "mae": 0.0000906053464859724,
+      "psnr": 79.00475704987342
+    },
+    {
+      "channel": 3,
+      "maxAbsErr": 0.00024145841598510742,
+      "mae": 0.0000957702286541462,
+      "psnr": 78.74345421274968
+    },
+    {
+      "channel": 4,
+      "maxAbsErr": 0.00024330615997314453,
+      "mae": 0.0001028433907777071,
+      "psnr": 78.2880584288117
+    },
+    {
+      "channel": 5,
+      "maxAbsErr": 0.00007474422454833984,
+      "mae": 0.000006918096914887428,
+      "psnr": 95.26822357470975
+    },
+    {
+      "channel": 6,
+      "maxAbsErr": 0.00024181604385375977,
+      "mae": 0.00010492280125617981,
+      "psnr": 77.81704385515718
+    },
+    {
+      "channel": 7,
+      "maxAbsErr": 0.00012192130088806152,
+      "mae": 0.00006163818761706352,
+      "psnr": 83.07546236258284
+    },
+    {
+      "channel": 8,
+      "maxAbsErr": 0,
+      "mae": 0,
+      "psnr": "Infinity"
+    }
+  ]
+}
+
+ ✓ packages/webgpu/test/gpu.webgpu.test.ts (6 tests) 5162ms
+   ✓ real WebGPU execution > compiles WGSL, reads back GPU results, and matches CPU on a synthetic bundle  361ms
+   ✓ real WebGPU execution > uploads synthetic tail mips 2x2 and 1x1 on both paths  637ms
+   ✓ real WebGPU execution > uploads official 4096² / 2048² mip chains and reports reconstruction error  1060ms
+   ✓ real WebGPU execution > uploads official test1 tail mips 2x2 and 1x1  841ms
+   ✓ real WebGPU execution > reports reconstruction error for test2 on both paths  1086ms
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  11:25:49
+   Duration  98.93s (transform 130ms, setup 0ms, collect 675ms, tests 97.96s, environment 0ms, prepare 89ms)
+

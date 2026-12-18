@@ -15,12 +15,15 @@ This repository targets the official Intel TSNC file format as published in [`in
 This repository currently ships:
 
 - a pnpm workspace skeleton and GitHub Actions CI
-- `@neutex/format`: a pure TypeScript, zero-copy `.tsnc` v2 parser and validator (browser and Node, no runtime dependencies, no C++ bridge)
-- a **project draft** of the unregistered glTF extension `NEUTEX_texture_neural` (JSON Schema, fallback rules, container byte layout)
+- `@neutex/format`: a pure TypeScript, zero-copy `.tsnc` v2 parser and validator
+- `@neutex/webgpu`: capability tiers, official 3-layer MLP math, hardware BC1 and rg32uint software decode
+- `@neutex/three`: TSL node materials and a `GLTFLoader` plugin for `NEUTEX_texture_neural`
+- `apps/playground`: a Vite demo that compares the two decode paths on procedural geometry
+- a **project draft** of the unregistered glTF extension `NEUTEX_texture_neural`
 
 The extension is **not** a multi-vendor `EXT_*` extension, is **not** registered with Khronos, and is **not** an Intel specification.
 
-Out of scope for this stage: `@neutex/webgpu`, `@neutex/three`, playground, `@neutex/cli`, GPU weight swizzling, 256-byte row padding, Zstd, and CRC32.
+Out of scope for this stage: `@neutex/cli`, GPU weight swizzling, 256-byte row padding, Zstd, and CRC32. Tier 2 compute-decode cache is detected but not implemented.
 
 Official `.tsnc` sample binaries are **not** stored in git. Tests and CI download them from the pinned Intel commit via `media.githubusercontent.com` and verify sha256.
 
@@ -29,6 +32,9 @@ Official `.tsnc` sample binaries are **not** stored in git. Tests and CI downloa
 | Package | Role |
 | --- | --- |
 | [`@neutex/format`](packages/format) | Parse / validate `.tsnc` v2; glTF extension types and semantic checks |
+| [`@neutex/webgpu`](packages/webgpu) | WebGPU runtime, CPU reference, WGSL generators |
+| [`@neutex/three`](packages/three) | Three.js TSL materials and `GLTFLoader` plugin |
+| [`apps/playground`](apps/playground) | Local Vite comparison demo |
 
 ## Specification
 
@@ -43,6 +49,24 @@ pnpm install
 pnpm fetch-samples
 pnpm -r typecheck
 pnpm test
+pnpm --filter @neutex/playground dev
+```
+
+WebGPU evidence tests need headless Chrome with SwiftShader Vulkan:
+
+```bash
+pnpm -s test:webgpu
+```
+
+The first line of that log is `# NEUTEX_EVIDENCE_META commit=<sha> dirty=<true|false>`. Use `pnpm -s` (or `node scripts/run-webgpu-tests.mjs`) so pnpm's script banner does not precede the header.
+
+Playground screenshots written by that command go to a temp directory unless `UPDATE_SCREENSHOTS=1` is set (then they update `docs/delivery/t5-screenshots/`).
+
+Launch flags (do **not** use `--use-angle=swiftshader`):
+
+```
+VK_DRIVER_FILES=<chrome>/vk_swiftshader_icd.json
+--no-sandbox --enable-unsafe-webgpu --enable-features=Vulkan --use-angle=vulkan
 ```
 
 ## License
