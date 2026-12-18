@@ -1,11 +1,10 @@
-# NEUTEX_EVIDENCE_META commit=d7dbcee84517bbec8d8fc7140b6598e7fc08965c dirty=false
+# NEUTEX_EVIDENCE_META commit=b7b3584393c1288db57dda074f5f8be90dc77c22 dirty=false
 
-Logs and CI evidence are bound to ancestor d7dbcee84517bbec8d8fc7140b6598e7fc08965c.
-That tree includes: merge of origin/master cbb63181e58cee973b580d07e2bf2fa7c27c1ad3 (a21ed225187e2d6c981acb0e724f9baf3c21a5c5), lockfile regen, and the evidence-SHA verifier extension.
-CLI / encoder-prototype implementation is unchanged vs commit A 2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808.
+Logs and CI evidence are bound to ancestor b7b3584393c1288db57dda074f5f8be90dc77c22.
+That tree restores t5-* to cbb63181e58cee973b580d07e2bf2fa7c27c1ad3, tightens verify-evidence-sha, and adds regression tests.
 This follow-up commit only changes docs/delivery/**.
 
-## git diff --stat 07bef7be3ad7c673286469b7b52a93b6fe2445e9...2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808  (commit A, original CLI work)
+## git diff --stat 07bef7be3ad7c673286469b7b52a93b6fe2445e9...2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808  (original CLI work)
  docs/delivery/t6-contract.md                       | 132 +++++++++
  docs/delivery/t6-encoder-feasibility.md            | 132 +++++++++
  docs/delivery/t6-evidence.md                       | 130 ++++++++
@@ -69,7 +68,7 @@ This follow-up commit only changes docs/delivery/**.
  pnpm-lock.yaml                                     |  39 +++
  61 files changed, 5273 insertions(+)
 
-## git diff --stat 2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808...d7dbcee84517bbec8d8fc7140b6598e7fc08965c  (merge master + lockfile + verifier + t5 SHA rebind)
+## git diff --stat 2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808...b7b3584393c1288db57dda074f5f8be90dc77c22  (merge master + verifier fix + t5 restore)
  .github/workflows/ci.yml                           |   5 +
  .gitignore                                         |   1 +
  README.md                                          |  30 +-
@@ -96,18 +95,18 @@ This follow-up commit only changes docs/delivery/**.
  docs/delivery/t5-screenshots/playground-test1.png  | Bin 0 -> 221660 bytes
  docs/delivery/t5-screenshots/playground-test2.png  | Bin 0 -> 215586 bytes
  docs/delivery/t5-status.md                         |  34 ++
- docs/delivery/t6-evidence.md                       | 213 +++++--
+ docs/delivery/t6-evidence.md                       | 218 +++++--
  docs/delivery/t6-logs/cli-help.txt                 |   2 +-
  docs/delivery/t6-logs/encode-linux.txt             |   6 +-
- docs/delivery/t6-logs/environment.txt              |  13 +-
+ docs/delivery/t6-logs/environment.txt              |  11 +-
  docs/delivery/t6-logs/git-diff-format-spec.txt     |   2 +-
- docs/delivery/t6-logs/git-diff-stat.txt            | 122 ++--
+ docs/delivery/t6-logs/git-diff-stat.txt            | 193 ++++--
  docs/delivery/t6-logs/git-ls-files-tsnc.txt        |   2 +-
- docs/delivery/t6-logs/official-pack-cli.txt        | 164 ++++-
+ docs/delivery/t6-logs/official-pack-cli.txt        | 165 ++++-
  docs/delivery/t6-logs/pnpm-fetch-samples.txt       |   3 +-
- docs/delivery/t6-logs/pnpm-install.txt             |   4 +-
- docs/delivery/t6-logs/pnpm-test.txt                |  58 +-
- docs/delivery/t6-logs/pnpm-typecheck.txt           |   4 +-
+ docs/delivery/t6-logs/pnpm-install.txt             |   6 +-
+ docs/delivery/t6-logs/pnpm-test.txt                |  67 +-
+ docs/delivery/t6-logs/pnpm-typecheck.txt           |  12 +-
  docs/delivery/t6-logs/prepare-pack-cli.txt         |  46 +-
  docs/delivery/t6-logs/prototype-inspect.txt        |  77 +--
  docs/delivery/t6-logs/prototype-metrics.txt        |  12 +-
@@ -116,6 +115,7 @@ This follow-up commit only changes docs/delivery/**.
  docs/delivery/t6-logs/prototype-strict-parse.txt   | 159 +----
  docs/delivery/t6-status.md                         |  36 +-
  package.json                                       |   4 +
+ packages/cli/test/verify-evidence-sha.test.ts      | 380 ++++++++++++
  packages/three/README.md                           |   7 +
  packages/three/package.json                        |  38 ++
  packages/three/src/heatmap.ts                      |  93 +++
@@ -162,29 +162,29 @@ This follow-up commit only changes docs/delivery/**.
  pnpm-workspace.yaml                                |   1 +
  scripts/evidence-meta.mjs                          |  26 +
  scripts/run-webgpu-tests.mjs                       |  28 +
- scripts/verify-evidence-sha.mjs                    | 251 ++++++++
+ scripts/verify-evidence-sha.mjs                    | 417 +++++++++++++
  vitest.config.ts                                   |   1 +
  vitest.webgpu.config.ts                            |  12 +
- 95 files changed, 8040 insertions(+), 558 deletions(-)
+ 96 files changed, 8674 insertions(+), 564 deletions(-)
 
-## git diff --stat d7dbcee84517bbec8d8fc7140b6598e7fc08965c  (this docs-only working tree vs bound ancestor)
- docs/delivery/t6-evidence.md                       |  31 +++--
+## git diff --stat b7b3584393c1288db57dda074f5f8be90dc77c22  (this docs-only working tree vs bound ancestor)
+ docs/delivery/t6-evidence.md                       |  34 +++----
  docs/delivery/t6-logs/cli-help.txt                 |   2 +-
  docs/delivery/t6-logs/encode-linux.txt             |   2 +-
- docs/delivery/t6-logs/environment.txt              |  10 +-
+ docs/delivery/t6-logs/environment.txt              |   4 +-
  docs/delivery/t6-logs/git-diff-format-spec.txt     |   2 +-
- docs/delivery/t6-logs/git-diff-stat.txt            | 133 ++++++++++++++-------
+ docs/delivery/t6-logs/git-diff-stat.txt            |  52 +++-------
  docs/delivery/t6-logs/git-ls-files-tsnc.txt        |   2 +-
- docs/delivery/t6-logs/official-pack-cli.txt        |  15 +--
+ docs/delivery/t6-logs/official-pack-cli.txt        |   4 +-
  docs/delivery/t6-logs/pnpm-fetch-samples.txt       |   2 +-
- docs/delivery/t6-logs/pnpm-install.txt             |   6 +-
- docs/delivery/t6-logs/pnpm-test.txt                |  63 +++++-----
- docs/delivery/t6-logs/pnpm-typecheck.txt           |  10 +-
+ docs/delivery/t6-logs/pnpm-install.txt             |   4 +-
+ docs/delivery/t6-logs/pnpm-test.txt                | 111 ++++++++++++++-------
+ docs/delivery/t6-logs/pnpm-typecheck.txt           |   2 +-
  docs/delivery/t6-logs/prepare-pack-cli.txt         |   8 +-
  docs/delivery/t6-logs/prototype-inspect.txt        |   2 +-
  docs/delivery/t6-logs/prototype-metrics.txt        |   8 +-
  .../t6-logs/prototype-official-roundtrip.txt       |   2 +-
  docs/delivery/t6-logs/prototype-sizes.txt          |  10 +-
  docs/delivery/t6-logs/prototype-strict-parse.txt   |   2 +-
- docs/delivery/t6-status.md                         |  28 ++---
- 19 files changed, 200 insertions(+), 138 deletions(-)
+ docs/delivery/t6-status.md                         |  33 +++---
+ 19 files changed, 149 insertions(+), 137 deletions(-)

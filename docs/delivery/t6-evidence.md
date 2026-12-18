@@ -1,26 +1,26 @@
 # T-6 证据
 
-NEUTEX_EVIDENCE_COMMIT=d7dbcee84517bbec8d8fc7140b6598e7fc08965c
+NEUTEX_EVIDENCE_COMMIT=b7b3584393c1288db57dda074f5f8be90dc77c22
 
 基线 `07bef7be3ad7c673286469b7b52a93b6fe2445e9`。日志在 `docs/delivery/t6-logs/`，首行均为：
 
 ```
-# NEUTEX_EVIDENCE_META commit=d7dbcee84517bbec8d8fc7140b6598e7fc08965c dirty=false
+# NEUTEX_EVIDENCE_META commit=b7b3584393c1288db57dda074f5f8be90dc77c22 dirty=false
 ```
 
-日志在合入 `origin/master`（PR #2 squash `cbb63181e58cee973b580d07e2bf2fa7c27c1ad3`）并重生成锁文件之后，绑到真实祖先 `d7dbcee84517bbec8d8fc7140b6598e7fc08965c`。CLI / encoder-prototype 实现相对提交 A `2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808` 未改。本文件所在提交仅改动 `docs/delivery/**`。
+日志绑到真实祖先 `b7b3584393c1288db57dda074f5f8be90dc77c22`（严格证据门禁、回归测试、还原 `t5-*`）。CLI / encoder-prototype 实现相对最初 CLI 提交 `2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808` 未改。本文件所在提交仅改动 `docs/delivery/**`。
 
 ## 提交绑定
 
 | 项 | 值 |
 | --- | --- |
-| 提交 A SHA | `2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808`（代码、测试、原型、初版文档/日志） |
-| 提交 A CI | [actions/runs/50048378411](https://github.com/reed-soul/neutex/actions/runs/50048378411)（`pull_request`，`conclusion=success`，`head_sha=2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808`） |
-| Node 20 job（A） | https://github.com/reed-soul/neutex/actions/runs/50048378411/job/154288174835 |
-| Node 22 job（A） | https://github.com/reed-soul/neutex/actions/runs/50048378411/job/154288175404 |
-| 证据祖先 SHA | `d7dbcee84517bbec8d8fc7140b6598e7fc08965c`（merge master + 锁文件 + `verify-evidence-sha` 扩展 + T-5 squash SHA 重绑；CLI 实现未改） |
-| 本提交范围 | 仅 `docs/delivery/**`（把 t6 日志 META 重绑到 `d7dbcee` 并更新测试统计） |
-| 最终 HEAD | 本提交。`git merge-base --is-ancestor d7dbcee84517bbec8d8fc7140b6598e7fc08965c HEAD` 为 0 |
+| 提交 A SHA | `b7b3584393c1288db57dda074f5f8be90dc77c22`（还原 t5-*、严格 `verify-evidence-sha`、回归测试） |
+| 最初 CLI 实现 | `2e3c7ff4eef8fbe0a6f2ef9c7fb935e37f042808` |
+| 既有 CI 记录 | [actions/runs/50048378411](https://github.com/reed-soul/neutex/actions/runs/50048378411) |
+| Node 20 job（既有） | https://github.com/reed-soul/neutex/actions/runs/50048378411/job/154288174835 |
+| Node 22 job（既有） | https://github.com/reed-soul/neutex/actions/runs/50048378411/job/154288175404 |
+| 本提交范围 | 仅 `docs/delivery/**`（把 t6 日志 META 绑到提交 A） |
+| 最终 HEAD | 本提交。`git merge-base --is-ancestor b7b3584393c1288db57dda074f5f8be90dc77c22 HEAD` 为 0 |
 
 ## DONE WHEN 对照
 
@@ -35,7 +35,7 @@ NEUTEX_EVIDENCE_COMMIT=d7dbcee84517bbec8d8fc7140b6598e7fc08965c
 
 ### 2. 官方 `test1.tsnc` 的 `neutex pack`
 
-在祖先 `d7dbcee84517bbec8d8fc7140b6598e7fc08965c` 上对 intel/tsnc@36d994a `test1.tsnc` **单独**执行 `neutex pack`。全文：`t6-logs/official-pack-cli.txt`。
+在祖先 `b7b3584393c1288db57dda074f5f8be90dc77c22` 上对 intel/tsnc@36d994a `test1.tsnc` **单独**执行 `neutex pack`。全文：`t6-logs/official-pack-cli.txt`。
 
 命令原文：
 
@@ -228,7 +228,7 @@ platform=linux
 
 ### 17. 文档与提交
 
-本目录 `t6-*.md` + `t6-logs/*.txt`。提交 A = 代码/测试/原型/日志；合入 PR #2 之后把日志 META 绑到真实祖先 `d7dbcee84517bbec8d8fc7140b6598e7fc08965c`。本提交仅 `docs/delivery/**`。
+本目录 `t6-*.md` + `t6-logs/*.txt`。提交 A = 还原 t5-*、严格门禁与回归测试；本提交仅 `docs/delivery/**`，把日志 META 绑到 `b7b3584393c1288db57dda074f5f8be90dc77c22`。
 
 ### 18. 硬边界
 
@@ -242,13 +242,13 @@ platform=linux
 
 ## `pnpm test` 原文（必须与 PR 描述一致）
 
-摘自 `t6-logs/pnpm-test.txt`（在祖先 `d7dbcee84517bbec8d8fc7140b6598e7fc08965c` 上重跑，含 PR #2 的 webgpu/three 单测）：
+摘自 `t6-logs/pnpm-test.txt`（在祖先 `b7b3584393c1288db57dda074f5f8be90dc77c22` 上重跑，含门禁回归测试 19 例）：
 
 ```
- Test Files  21 passed (21)
-      Tests  86 passed (86)
-   Start at  08:46:32
-   Duration  2.79s (transform 700ms, setup 0ms, collect 1.50s, tests 2.78s, environment 3ms, prepare 1.27s)
+ Test Files  22 passed (22)
+      Tests  105 passed (105)
+   Start at  09:07:27
+   Duration  4.13s (transform 766ms, setup 0ms, collect 1.57s, tests 5.78s, environment 3ms, prepare 1.34s)
 ```
 
 `pnpm install --frozen-lockfile`：`Lockfile is up to date` / `exit=0`（`pnpm-install.txt`）。

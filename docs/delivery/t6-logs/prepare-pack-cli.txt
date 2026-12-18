@@ -1,12 +1,12 @@
-# NEUTEX_EVIDENCE_META commit=d7dbcee84517bbec8d8fc7140b6598e7fc08965c dirty=false
+# NEUTEX_EVIDENCE_META commit=b7b3584393c1288db57dda074f5f8be90dc77c22 dirty=false
 
 ## write synthetic glb + tiny tsnc
 wrote /tmp/neutex-cli-evidence/model.glb
 glb_exit=0
 wrote /tmp/neutex-cli-evidence/atlas.tsnc bytes=341 outputCount=16
 tsnc_exit=0
--rw-r--r-- 1 ubuntu ubuntu  341 Dec 18 08:46 /tmp/neutex-cli-evidence/atlas.tsnc
--rw-r--r-- 1 ubuntu ubuntu 1588 Dec 18 08:46 /tmp/neutex-cli-evidence/model.glb
+-rw-r--r-- 1 ubuntu ubuntu  341 Dec 18 09:07 /tmp/neutex-cli-evidence/atlas.tsnc
+-rw-r--r-- 1 ubuntu ubuntu 1588 Dec 18 09:07 /tmp/neutex-cli-evidence/model.glb
 
 ## prepare
 prepared 1 atlas(es) and 2 material mapping(s) in /tmp/neutex-cli-evidence/prepared
@@ -108,4 +108,4 @@ prepare_exit=0
 ## pack with prepare mapping.json
 packed /tmp/neutex-cli-evidence/packed.glb (1 bundle(s), validator errors=0 warnings=0)
 pack_exit=0
--rw-r--r-- 1 ubuntu ubuntu 2508 Dec 18 08:46 /tmp/neutex-cli-evidence/packed.glb
+-rw-r--r-- 1 ubuntu ubuntu 2508 Dec 18 09:07 /tmp/neutex-cli-evidence/packed.glb
